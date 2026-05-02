@@ -747,88 +747,207 @@ export default function Home() {
       </section>
 
       {/* PRODUCT TOUR */}
-      <section ref={tourRef} className="relative" style={{ height: `${productScreens.length * 100}vh` }}>
-        <div className="sticky top-0 h-screen bg-[#001232] flex items-center overflow-hidden">
-          <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              {/* Left text */}
-              <div>
-                <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">The product</p>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeScreen}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.4 }}
-                  >
-                    <h2 className="font-display text-4xl sm:text-5xl text-white mb-6">{productScreens[activeScreen].label}</h2>
-                    <p className="text-white/60 text-xl leading-relaxed mb-8">{productScreens[activeScreen].desc}</p>
-                  </motion.div>
-                </AnimatePresence>
-                {/* Progress dots */}
-                <div className="flex gap-2">
-                  {productScreens.map((_, i) => (
-                    <div
-                      key={i}
-                      className="h-1 rounded-full transition-all duration-300"
-                      style={{
-                        width: i === activeScreen ? 32 : 8,
-                        backgroundColor: i === activeScreen ? "#E8610A" : "rgba(255,255,255,0.2)",
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
+      <section ref={tourRef} className="relative" style={{ height: `${productScreens.length * 75}vh` }}>
+        <div className="sticky top-0 h-screen bg-[#001232] overflow-hidden">
+          {/* Background layers — fill the dead space */}
+          <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "radial-gradient(ellipse 80% 70% at 50% 50%, black, transparent)" }} />
+          <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-[#CDAB30]/10 rounded-full blur-[140px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-[36rem] h-[36rem] bg-[#CDAB30]/8 rounded-full blur-[140px] pointer-events-none" />
 
-              {/* Right mockup */}
-              <div className="flex justify-center">
-                <div className="bg-[#1A1A1A] rounded-3xl p-2 shadow-2xl border border-white/10 w-72">
-                  <div className="bg-[#F2EDE8] rounded-lg overflow-hidden" style={{ height: 480 }}>
-                    <div className="bg-[#001232] px-4 py-3 flex items-center gap-1.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/70" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-green-400/70" />
-                    </div>
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activeScreen}
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 1.05 }}
-                        transition={{ duration: 0.4 }}
-                        className="p-5 flex flex-col items-center justify-center h-full"
-                      >
+          {/* Sticky top step indicator — always visible so users know it's a tour */}
+          <div className="absolute top-24 left-1/2 -translate-x-1/2 z-30">
+            <div className="inline-flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 bg-[#CDAB30]/15 text-[#CDAB30] text-[10px] font-semibold px-2 py-1 rounded-full uppercase tracking-widest">
+                <span className="w-1 h-1 rounded-full bg-[#CDAB30] animate-pulse" />
+                Tour
+              </span>
+              <span className="text-white/70 text-xs font-medium tabular-nums">
+                Step {activeScreen + 1} of {productScreens.length} &middot; keep scrolling
+              </span>
+            </div>
+          </div>
+
+          <div className="relative h-full flex items-center pt-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                {/* Left text */}
+                <div className="lg:col-span-6">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeScreen}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -20 }}
+                      transition={{ duration: 0.4 }}
+                    >
+                      <p className="text-[#CDAB30]/80 text-[11px] font-semibold uppercase tracking-[0.25em] mb-4 tabular-nums">
+                        0{activeScreen + 1} &mdash; {productScreens[activeScreen].label}
+                      </p>
+                      <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-[-0.02em] mb-6">
+                        {productScreens[activeScreen].label}
+                      </h2>
+                      <p className="text-white/60 text-lg leading-relaxed mb-8 max-w-xl">{productScreens[activeScreen].desc}</p>
+
+                      {/* Per-screen feature pills */}
+                      <div className="flex flex-wrap gap-2 mb-8">
                         {(() => {
-                          const Icon = productScreens[activeScreen].icon;
-                          return (
-                            <div className="text-center">
-                              <div className="w-16 h-16 rounded-lg bg-[#CDAB30] flex items-center justify-center mx-auto mb-4">
-                                <Icon className="w-8 h-8 text-white" />
-                              </div>
-                              <div className="font-display text-xl font-bold text-[#1A1A1A] mb-2">{productScreens[activeScreen].label}</div>
-                              <div className="text-sm text-[#1A1A1A]/50 max-w-xs text-center">{productScreens[activeScreen].desc}</div>
-                              <div className="mt-6 bg-[#CDAB30]/10 rounded-xl p-3">
-                                <div className="text-xs text-[#CDAB30] font-semibold">Live data</div>
-                                <div className="text-2xl font-display font-bold text-[#1A1A1A]">
-                                  {activeScreen === 0 && "$68,420"}
-                                  {activeScreen === 1 && "28 days"}
-                                  {activeScreen === 2 && "4,821 km"}
-                                  {activeScreen === 3 && "12 active"}
-                                  {activeScreen === 4 && "Within range"}
-                                  {activeScreen === 5 && "3 specialists"}
-                                </div>
-                              </div>
-                            </div>
-                          );
+                          const pillsByScreen: string[][] = [
+                            ["Live tax-aware P&L", "GST tracking", "Per-job cashflow"],
+                            ["28-day countdown", "One-tap lodge", "ATO-ready"],
+                            ["GPS auto-log", "12-week rule", "Compliance built-in"],
+                            ["Quotes & invoices", "SOPA compliant", "Subbie tracking"],
+                            ["Trade benchmarks", "Risk rating", "Margin analysis"],
+                            ["Mortgage broker", "Property advice", "Equipment finance"],
+                          ];
+                          return pillsByScreen[activeScreen]?.map((p) => (
+                            <span key={p} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/65 text-xs font-medium">
+                              <Check className="w-3 h-3 text-[#CDAB30]" />
+                              {p}
+                            </span>
+                          ));
                         })()}
-                      </motion.div>
-                    </AnimatePresence>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Progress dots */}
+                  <div className="flex items-center gap-2">
+                    {productScreens.map((_, i) => (
+                      <div
+                        key={i}
+                        className="h-1 rounded-full transition-all duration-500"
+                        style={{
+                          width: i === activeScreen ? 36 : 14,
+                          backgroundColor: i === activeScreen ? "#CDAB30" : i < activeScreen ? "rgba(205,171,48,0.4)" : "rgba(255,255,255,0.12)",
+                        }}
+                      />
+                    ))}
+                    <span className="ml-3 text-white/40 text-[11px] font-mono tabular-nums">
+                      {String(activeScreen + 1).padStart(2, "0")} / {String(productScreens.length).padStart(2, "0")}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Right: phone mockup with rich per-screen content */}
+                <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
+                  {/* Decorative ring filling the dead space around the mockup */}
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="w-[30rem] h-[30rem] rounded-full border border-white/5" />
+                    <div className="absolute w-[22rem] h-[22rem] rounded-full border border-[#CDAB30]/10" />
+                  </div>
+
+                  <div className="relative z-10">
+                    {/* Phone shell */}
+                    <div className="bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] rounded-[2.5rem] p-2.5 shadow-2xl shadow-black/50 border border-white/10 w-[19rem]">
+                      <div className="bg-[#F2EDE8] rounded-[2rem] overflow-hidden relative" style={{ height: 540 }}>
+                        {/* Notch */}
+                        <div className="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-full z-10" />
+                        {/* Status bar */}
+                        <div className="bg-[#001232] px-6 pt-3 pb-3 flex items-center justify-between">
+                          <span className="text-white text-[10px] font-semibold tabular-nums">9:41</span>
+                          <span className="text-white/70 text-[10px]">●●●● 5G</span>
+                        </div>
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={activeScreen}
+                            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 1.02, y: -8 }}
+                            transition={{ duration: 0.4 }}
+                            className="px-5 pt-4 pb-5 h-full flex flex-col"
+                          >
+                            {(() => {
+                              const Icon = productScreens[activeScreen].icon;
+                              const headlines = ["What you keep", "Next BAS due", "Vehicle log", "Active jobs", "Benchmark check", "Specialists"];
+                              const values = ["$68,420", "28 days", "4,821 km", "12 active", "Within range", "3 specialists"];
+                              const subValues = ["After all tax & expenses", "Estimated $4,280 GST", "78% business use", "$84,200 total value", "Margin: 24% (avg 22%)", "Tax · Property · Finance"];
+                              return (
+                                <>
+                                  <div className="flex items-center gap-3 mb-4">
+                                    <div className="w-10 h-10 rounded-xl bg-[#001232] flex items-center justify-center">
+                                      <Icon className="w-5 h-5 text-[#CDAB30]" />
+                                    </div>
+                                    <div className="leading-tight flex-1 min-w-0">
+                                      <div className="text-[10px] uppercase tracking-widest text-[#001232]/40 font-semibold">{headlines[activeScreen]}</div>
+                                      <div className="font-display text-base font-bold text-[#001232] truncate">{productScreens[activeScreen].label}</div>
+                                    </div>
+                                  </div>
+
+                                  <div className="bg-gradient-to-br from-[#001232] to-[#001a4a] rounded-2xl p-4 mb-3 text-white relative overflow-hidden">
+                                    <div className="absolute -top-8 -right-8 w-24 h-24 bg-[#CDAB30]/20 rounded-full blur-2xl" />
+                                    <div className="relative">
+                                      <div className="text-[10px] text-[#CDAB30] font-semibold uppercase tracking-widest mb-1">Live data</div>
+                                      <div className="font-display text-3xl font-bold leading-none mb-1.5">{values[activeScreen]}</div>
+                                      <div className="text-[11px] text-white/60">{subValues[activeScreen]}</div>
+                                    </div>
+                                  </div>
+
+                                  {/* Mini chart bars */}
+                                  <div className="bg-white rounded-2xl p-4 mb-3">
+                                    <div className="flex items-center justify-between mb-2">
+                                      <span className="text-[10px] uppercase tracking-widest text-[#001232]/40 font-semibold">Last 6 months</span>
+                                      <span className="text-[10px] text-emerald-600 font-semibold">+18%</span>
+                                    </div>
+                                    <div className="flex items-end gap-1.5 h-12">
+                                      {[35, 52, 41, 68, 58, 84].map((h, i) => (
+                                        <motion.div
+                                          key={`${activeScreen}-${i}`}
+                                          initial={{ height: 0 }}
+                                          animate={{ height: `${h}%` }}
+                                          transition={{ duration: 0.6, delay: 0.2 + i * 0.06, ease: "easeOut" }}
+                                          className="flex-1 rounded-sm"
+                                          style={{ backgroundColor: i === 5 ? "#CDAB30" : "#001232", opacity: i === 5 ? 1 : 0.15 + i * 0.1 }}
+                                        />
+                                      ))}
+                                    </div>
+                                  </div>
+
+                                  {/* Bottom row */}
+                                  <div className="grid grid-cols-2 gap-2 mt-auto">
+                                    <div className="bg-white rounded-xl p-2.5">
+                                      <div className="text-[9px] uppercase tracking-wider text-[#001232]/40 font-semibold">Status</div>
+                                      <div className="text-[11px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                        On track
+                                      </div>
+                                    </div>
+                                    <div className="bg-[#CDAB30] rounded-xl p-2.5">
+                                      <div className="text-[9px] uppercase tracking-wider text-[#001232]/60 font-semibold">CPA</div>
+                                      <div className="text-[11px] font-bold text-[#001232] mt-0.5">Reviewed</div>
+                                    </div>
+                                  </div>
+                                </>
+                              );
+                            })()}
+                          </motion.div>
+                        </AnimatePresence>
+                      </div>
+                    </div>
+
+                    {/* Floating step counter beside the phone */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      key={`badge-${activeScreen}`}
+                      transition={{ duration: 0.4 }}
+                      className="absolute -left-6 lg:-left-10 top-8 hidden sm:block"
+                    >
+                      <div className="bg-white/95 backdrop-blur-xl rounded-2xl px-3 py-2 shadow-xl shadow-black/30 border border-white/40">
+                        <div className="text-[9px] font-semibold uppercase tracking-widest text-[#001232]/50">Feature</div>
+                        <div className="font-display text-sm font-bold text-[#001232] tabular-nums">{String(activeScreen + 1).padStart(2, "0")} / {String(productScreens.length).padStart(2, "0")}</div>
+                      </div>
+                    </motion.div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Bottom hint */}
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/30 text-[11px] uppercase tracking-[0.25em] font-medium flex items-center gap-2">
+            <ChevronDown className="w-3 h-3" />
+            scroll
+            <ChevronDown className="w-3 h-3" />
           </div>
         </div>
       </section>
