@@ -4,7 +4,7 @@ import { motion, useInView, AnimatePresence, useReducedMotion, useScroll, useTra
 import MagneticButton from "@/components/effects/MagneticButton";
 import AnimatedNumber from "@/components/effects/AnimatedNumber";
 import RevealText from "@/components/effects/RevealText";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Star, Shield, Clock, TrendingUp, FileText, Truck, BarChart2, Briefcase, Wallet, Zap, Sparkles, Receipt, PieChart } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Star, Shield, Clock, TrendingUp, FileText, Truck, BarChart2, Briefcase, Wallet, Zap, Sparkles, Receipt, PieChart, Wrench, Hammer, Paintbrush, Triangle, Brush, Layers, Grid3x3, Trees, Wind, Square, BrickWall, Key, HardHat } from "lucide-react";
 // (X icon removed with comparison table)
 import GBSLockup from "@/components/brand/GBSLockup";
 
@@ -635,15 +635,33 @@ export default function Home() {
               className="flex gap-3 whitespace-nowrap"
               animate={prefersReducedMotion ? undefined : { x: [0, "-50%"] }}
               transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+              style={{ willChange: "transform" }}
             >
               {[...Array(2)].flatMap((_, dup) => (
-                ["Electricians", "Plumbers", "Builders", "Carpenters", "Painters", "Roofers", "Plasterers", "Concreters", "Tilers", "Landscapers", "HVAC", "Glaziers", "Bricklayers", "Locksmiths"].map(t => (
+                [
+                  { name: "Electricians", icon: Zap },
+                  { name: "Plumbers", icon: Wrench },
+                  { name: "Builders", icon: HardHat },
+                  { name: "Carpenters", icon: Hammer },
+                  { name: "Painters", icon: Paintbrush },
+                  { name: "Roofers", icon: Triangle },
+                  { name: "Plasterers", icon: Brush },
+                  { name: "Concreters", icon: Layers },
+                  { name: "Tilers", icon: Grid3x3 },
+                  { name: "Landscapers", icon: Trees },
+                  { name: "HVAC", icon: Wind },
+                  { name: "Glaziers", icon: Square },
+                  { name: "Bricklayers", icon: BrickWall },
+                  { name: "Locksmiths", icon: Key },
+                ].map(({ name, icon: TradeIcon }) => (
                   <span
-                    key={`${dup}-${t}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.02] text-white/60 text-sm font-medium"
+                    key={`${dup}-${name}`}
+                    className="group inline-flex items-center gap-2.5 pl-1.5 pr-5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-white/70 text-sm font-medium hover:border-[#CDAB30]/40 hover:bg-white/[0.06] hover:text-white transition-colors"
                   >
-                    <span className="w-1 h-1 rounded-full bg-[#CDAB30]" />
-                    {t}
+                    <span className="w-7 h-7 rounded-full bg-[#CDAB30]/10 border border-[#CDAB30]/20 flex items-center justify-center group-hover:bg-[#CDAB30]/20 transition-colors">
+                      <TradeIcon className="w-3.5 h-3.5 text-[#CDAB30]" strokeWidth={2} />
+                    </span>
+                    {name}
                   </span>
                 ))
               ))}
