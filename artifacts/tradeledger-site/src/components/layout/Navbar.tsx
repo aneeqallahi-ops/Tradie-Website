@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import GBSLockup from "@/components/brand/GBSLockup";
+import TradieLogo from "@/components/brand/TradieLogo";
 
 const navLinks = [
   { href: "/product", label: "Features" },
@@ -43,20 +44,8 @@ export default function Navbar() {
           }`}
         >
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 pl-1 group flex-shrink-0" data-testid="link-home-logo">
-            <span className="relative w-8 h-8 rounded-full bg-[#001232] flex items-center justify-center shadow-inner overflow-hidden">
-              <span className="absolute inset-0 bg-gradient-to-br from-[#CDAB30]/0 via-transparent to-[#CDAB30]/30" />
-              <span className="relative text-[#CDAB30] font-display font-bold text-xs tracking-tight">TL</span>
-              <span className="absolute -right-0.5 -bottom-0.5 w-2 h-2 rounded-full bg-[#CDAB30] ring-2 ring-white" />
-            </span>
-            <span className="hidden sm:flex flex-col leading-none">
-              <span className="text-[15px] font-display font-semibold tracking-tight text-[#001232]">
-                TradeLedger
-              </span>
-              <span className="text-[9px] text-[#001232]/50 mt-0.5 tracking-wide">
-                a GBS Accountants product
-              </span>
-            </span>
+          <Link to="/" className="flex items-center pl-1 group flex-shrink-0" data-testid="link-home-logo">
+            <TradieLogo variant="dark" size="md" showTagline testId="logo-navbar" />
           </Link>
 
           {/* Desktop nav */}

@@ -19,39 +19,39 @@ const team = [
     initials: "JC",
     name: "James Chen",
     role: "Managing Director, GBS Accountants",
-    bio: "CPA Australia member with 22 years in construction accounting. Founded GBS Accountants in 2003 after identifying a consistent gap in financial literacy across the trades sector. Led the development of TradeLedger after years of watching tradies undercount their deductions and overpay their BAS.",
+    bio: "CPA Australia member with 22 years in construction accounting. Founded GBS Accountants in 2003 after identifying a consistent gap in financial literacy across the trades sector. Led the development of Tradie after years of watching tradies undercount their deductions and overpay their BAS.",
     credentials: ["CPA Australia", "Tax Agent Reg. 00000000", "Construction industry specialist"],
   },
   {
     initials: "SR",
     name: "Sarah Rawlings",
     role: "Head of Tax Services",
-    bio: "Former ATO senior officer turned private practice CPA. 15 years advising sole traders and small businesses in the construction and property sectors. Leads the tax lodgment and advisory team at GBS and oversees all TradeLedger CPA engagement.",
+    bio: "Former ATO senior officer turned private practice CPA. 15 years advising sole traders and small businesses in the construction and property sectors. Leads the tax lodgment and advisory team at GBS and oversees all Tradie CPA engagement.",
     credentials: ["CPA Australia", "Ex-ATO senior officer", "15+ years in practice"],
   },
   {
     initials: "MT",
     name: "Michael Tran",
-    role: "Head of Product, TradeLedger",
-    bio: "Software engineer turned trades-sector specialist. Built the TradeLedger platform architecture and led the integration of GBS's CPA workflows into the software. Spent three years on-site with tradie clients to understand the real day-to-day before writing a line of code.",
+    role: "Head of Product, Tradie",
+    bio: "Software engineer turned trades-sector specialist. Built the Tradie platform architecture and led the integration of GBS's CPA workflows into the software. Spent three years on-site with tradie clients to understand the real day-to-day before writing a line of code.",
     credentials: ["Software architect", "3 years on-site research", "Trades sector specialist"],
   },
   {
     initials: "KP",
     name: "Kate Papadopoulos",
     role: "Client Relations & Advisory",
-    bio: "Specialises in mortgage broking and property advisory for trade business owners. Helps TradeLedger clients leverage their business assets to build long-term wealth — from refinancing work vehicles to accessing equity for investment property.",
+    bio: "Specialises in mortgage broking and property advisory for trade business owners. Helps Tradie clients leverage their business assets to build long-term wealth, from refinancing work vehicles to accessing equity for investment property.",
     credentials: ["Mortgage broker", "Property advisory", "Business wealth specialist"],
   },
 ];
 
 const timeline = [
   { year: "2003", event: "GBS Accountants founded in Sydney, specialising in construction-sector clients." },
-  { year: "2009", event: "Launch of dedicated trades accounting division — BAS lodgment and tax returns for sole traders and small builders." },
+  { year: "2009", event: "Launch of dedicated trades accounting division, BAS lodgment and tax returns for sole traders and small builders." },
   { year: "2016", event: "First internal job management tracking tool built for client use. 47 tradies onboard within 6 months." },
   { year: "2020", event: "ATO construction industry benchmark review prompts GBS to accelerate software development." },
-  { year: "2022", event: "TradeLedger v1 launched to GBS clients. Real-time tax dashboard and BAS countdown added in Q3." },
-  { year: "2024", event: "TradeLedger v2 — full job management, vehicle logbook, advisory marketplace, and TPAR management." },
+  { year: "2022", event: "Tradie v1 launched to GBS clients. Real-time tax dashboard and BAS countdown added in Q3." },
+  { year: "2024", event: "Tradie v2, full job management, vehicle logbook, advisory marketplace, and TPAR management." },
   { year: "2025", event: "500+ active tradie accounts. Expansion across NSW, VIC, QLD, and WA." },
 ];
 
@@ -65,7 +65,7 @@ export default function About() {
             <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30] animate-pulse" />
-                <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">About TradeLedger</p>
+                <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">About Tradie</p>
               </div>
               <h1 className="font-display text-5xl sm:text-6xl text-white mb-6 leading-[1.05]">
                 We're not a startup.<br />
@@ -124,7 +124,7 @@ export default function About() {
           <div className="space-y-6 text-[#1A1A1A]/70 leading-relaxed text-lg">
             <FadeIn delay={0.1}>
               <p>
-                Every year, we'd sit across the table from a tradie who'd had a massive year — busy, profitable, more work than they could handle — and watch the energy drain from their face when we told them their tax bill.
+                Every year, we'd sit across the table from a tradie who'd had a massive year, busy, profitable, more work than they could handle, and watch the energy drain from their face when we told them their tax bill.
               </p>
             </FadeIn>
             <FadeIn delay={0.15}>
@@ -134,17 +134,17 @@ export default function About() {
             </FadeIn>
             <FadeIn delay={0.2}>
               <p>
-                We tried pointing clients to existing tools. Xero is excellent accounting software — but it doesn't tell a sparky in Penrith what his BAS will be in 28 days. MYOB is robust — but it doesn't show a plumber in Geelong how her margins compare to ATO benchmarks for her trade type. Tradify tracks jobs brilliantly. It doesn't lodge BAS.
+                We tried pointing clients to existing tools. Xero is excellent accounting software, but it doesn't tell a sparky in Penrith what his BAS will be in 28 days. MYOB is robust, but it doesn't show a plumber in Geelong how her margins compare to ATO benchmarks for her trade type. Tradify tracks jobs brilliantly. It doesn't lodge BAS.
               </p>
             </FadeIn>
             <FadeIn delay={0.25}>
               <p>
-                So we built TradeLedger. Not as a side project. As the actual thing we use with clients. The real-time tax dashboard is what our CPAs look at when they're reviewing a tradie's position. The BAS countdown is the same logic our team uses to prepare lodgments. The ATO benchmark comparison is the same data set we've been referencing for audit preparation since 2016.
+                So we built Tradie. Not as a side project. As the actual thing we use with clients. The real-time tax dashboard is what our CPAs look at when they're reviewing a tradie's position. The BAS countdown is the same logic our team uses to prepare lodgments. The ATO benchmark comparison is the same data set we've been referencing for audit preparation since 2016.
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
               <p className="text-[#1A1A1A] font-semibold">
-                TradeLedger isn't software that got accounting bolted on. It's an accounting firm that built software. That's a different thing entirely.
+                Tradie isn't software that got accounting bolted on. It's an accounting firm that built software. That's a different thing entirely.
               </p>
             </FadeIn>
           </div>

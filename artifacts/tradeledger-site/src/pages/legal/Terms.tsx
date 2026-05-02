@@ -4,15 +4,15 @@ import { Link } from "react-router-dom";
 const sections = [
   {
     title: "1. About These Terms",
-    content: `These Terms of Service ("Terms") govern your use of the TradeLedger platform, website, and all associated services provided by TradeLedger Pty Ltd (ABN 00 000 000 000) ("TradeLedger", "we", "us", "our").
+    content: `These Terms of Service ("Terms") govern your use of the Tradie platform, website, and all associated services provided by Tradie Pty Ltd (ABN 00 000 000 000) ("Tradie", "we", "us", "our").
 
-By accessing or using TradeLedger, you agree to be bound by these Terms. If you are accessing TradeLedger on behalf of a business, you represent that you have the authority to bind that business.
+By accessing or using Tradie, you agree to be bound by these Terms. If you are accessing Tradie on behalf of a business, you represent that you have the authority to bind that business.
 
 Tax agent services are provided by GBS Accountants Pty Ltd (Tax Agent Registration No. 00000000) and are subject to the Tax Agent Services Act 2009 (Cth).`,
   },
   {
     title: "2. Your Account",
-    content: `You must be at least 18 years of age and hold an Australian Business Number (ABN) to register for a TradeLedger account.
+    content: `You must be at least 18 years of age and hold an Australian Business Number (ABN) to register for a Tradie account.
 
 You are responsible for maintaining the confidentiality of your login credentials and for all activity that occurs under your account. Notify us immediately if you suspect unauthorised access.
 
@@ -20,7 +20,7 @@ You may not share your account credentials with other individuals or use a singl
   },
   {
     title: "3. Services",
-    content: `TradeLedger provides software tools for job management, expense tracking, invoicing, BAS preparation, vehicle logbook management, and related services. Tax agent services — including BAS lodgment and tax return filing — are provided by GBS Accountants Pty Ltd as registered tax agents.
+    content: `Tradie provides software tools for job management, expense tracking, invoicing, BAS preparation, vehicle logbook management, and related services. Tax agent services, including BAS lodgment and tax return filing, are provided by GBS Accountants Pty Ltd as registered tax agents.
 
 The specific services available to you depend on your subscription plan. We reserve the right to modify, suspend, or discontinue any feature with reasonable notice.
 
@@ -38,7 +38,7 @@ Refunds: Annual subscriptions are not refunded except where required by Australi
   },
   {
     title: "5. Acceptable Use",
-    content: `You agree to use TradeLedger only for lawful purposes and in accordance with our Acceptable Use Policy. You must not use TradeLedger:
+    content: `You agree to use Tradie only for lawful purposes and in accordance with our Acceptable Use Policy. You must not use Tradie:
 
 To submit false or fraudulent information to the ATO or any other authority.
 To provide services to third parties without appropriate professional registrations.
@@ -49,21 +49,21 @@ Please refer to our Acceptable Use Policy for the full list of prohibited conduc
   },
   {
     title: "6. Tax & Financial Information",
-    content: `TradeLedger provides tools to assist you in understanding your financial position, preparing tax records, and managing your BAS obligations. This is not financial or tax advice for the purposes of the Tax Agent Services Act 2009, except where explicitly provided by a registered tax agent at GBS Accountants Pty Ltd.
+    content: `Tradie provides tools to assist you in understanding your financial position, preparing tax records, and managing your BAS obligations. This is not financial or tax advice for the purposes of the Tax Agent Services Act 2009, except where explicitly provided by a registered tax agent at GBS Accountants Pty Ltd.
 
-The accuracy of any calculations, estimates, or reports in TradeLedger depends on the accuracy of the information you provide. We are not liable for errors or omissions arising from incorrect input data.
+The accuracy of any calculations, estimates, or reports in Tradie depends on the accuracy of the information you provide. We are not liable for errors or omissions arising from incorrect input data.
 
-ATO assessments and tax liabilities remain your legal responsibility. TradeLedger assists you in managing these obligations but does not guarantee any particular tax outcome.`,
+ATO assessments and tax liabilities remain your legal responsibility. Tradie assists you in managing these obligations but does not guarantee any particular tax outcome.`,
   },
   {
     title: "7. Intellectual Property",
-    content: `TradeLedger and all associated software, design, content, trademarks, and trade names are owned by TradeLedger Pty Ltd or its licensors. You are granted a limited, non-exclusive, non-transferable licence to use the platform for your own business purposes.
+    content: `Tradie and all associated software, design, content, trademarks, and trade names are owned by Tradie Pty Ltd or its licensors. You are granted a limited, non-exclusive, non-transferable licence to use the platform for your own business purposes.
 
-You retain ownership of all data and content you upload to TradeLedger. By uploading content, you grant us a licence to process and store that content solely for the purpose of providing our services.`,
+You retain ownership of all data and content you upload to Tradie. By uploading content, you grant us a licence to process and store that content solely for the purpose of providing our services.`,
   },
   {
     title: "8. Limitation of Liability",
-    content: `To the extent permitted by Australian law, TradeLedger's total liability to you for any claim arising from these Terms or your use of our services is limited to the total fees paid by you in the 12 months preceding the claim.
+    content: `To the extent permitted by Australian law, Tradie's total liability to you for any claim arising from these Terms or your use of our services is limited to the total fees paid by you in the 12 months preceding the claim.
 
 We are not liable for indirect, consequential, incidental, or special damages, including loss of profit or data, except where such liability cannot be excluded under Australian Consumer Law.
 
@@ -89,7 +89,7 @@ Before initiating legal proceedings, both parties agree to attempt to resolve di
   },
   {
     title: "12. Changes to These Terms",
-    content: `We may update these Terms from time to time. Material changes will be notified to registered users at least 14 days before taking effect. Your continued use of TradeLedger after the effective date constitutes acceptance of the updated Terms.
+    content: `We may update these Terms from time to time. Material changes will be notified to registered users at least 14 days before taking effect. Your continued use of Tradie after the effective date constitutes acceptance of the updated Terms.
 
 These Terms were last updated on 1 May 2025.`,
   },
@@ -103,7 +103,7 @@ export default function Terms() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Legal</p>
             <h1 className="font-display text-5xl text-white mb-4">Terms of Service</h1>
-            <p className="text-white/50 text-sm">Last updated: 1 May 2025 &mdash; TradeLedger Pty Ltd (ABN 00 000 000 000)</p>
+            <p className="text-white/50 text-sm">Last updated: 1 May 2025, Tradie Pty Ltd (ABN 00 000 000 000)</p>
           </motion.div>
         </div>
       </section>

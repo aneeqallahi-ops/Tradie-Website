@@ -23,7 +23,7 @@ function DashboardMockup() {
         <div className="w-3 h-3 rounded-full bg-red-400" />
         <div className="w-3 h-3 rounded-full bg-yellow-400" />
         <div className="w-3 h-3 rounded-full bg-green-400" />
-        <span className="ml-3 text-white/40 text-xs font-mono">TradeLedger</span>
+        <span className="ml-3 text-white/40 text-xs font-mono">Tradie</span>
       </div>
       {/* What you keep */}
       <div className="bg-[#F2EDE8] px-5 pt-5 pb-3">
@@ -104,14 +104,14 @@ const problems = [
     icon: Clock,
     title: "Admin Burnout",
     stat: "6+ hours/week",
-    desc: "Chasing invoices, logging receipts, reconciling bank feeds — tradies are running their books at midnight after a 10-hour day on site. This is not why you started your own business.",
+    desc: "Chasing invoices, logging receipts, reconciling bank feeds, tradies are running their books at midnight after a 10-hour day on site. This is not why you started your own business.",
     color: "#CDAB30",
   },
   {
     icon: FileText,
     title: "The Tax Surprise",
     stat: "7,000+ ATO tip-offs",
-    desc: "Construction workers were reported to the ATO in 2024–25. Tax bills that arrive as a surprise aren't just stressful — they can shut down a business. Yours shouldn't be one of them.",
+    desc: "Construction workers were reported to the ATO in 2024–25. Tax bills that arrive as a surprise aren't just stressful, they can shut down a business. Yours shouldn't be one of them.",
     color: "#1A1A1A",
   },
 ];
@@ -175,12 +175,12 @@ const bentoFeatures: Array<{
 ];
 
 const productScreens = [
-  { label: "Dashboard", desc: "See exactly what you keep after tax. Every job, every expense, every dollar — accounted for in real time.", icon: BarChart2 },
+  { label: "Dashboard", desc: "See exactly what you keep after tax. Every job, every expense, every dollar, accounted for in real time.", icon: BarChart2 },
   { label: "BAS Countdown", desc: "Never be caught off guard by a BAS bill again. Know your liability weeks before it's due, with one-tap lodgment when you're ready.", icon: Clock },
   { label: "Vehicle Logbook", desc: "The ATO's 12-week logbook rule, automated. Log trips from your phone, claim the maximum deduction, stress less.", icon: Truck },
-  { label: "Job Management", desc: "Quotes, jobs, invoices, SOPA compliance — all in one place. Built for tradies, not accountants.", icon: Briefcase },
+  { label: "Job Management", desc: "Quotes, jobs, invoices, SOPA compliance, all in one place. Built for tradies, not accountants.", icon: Briefcase },
   { label: "Benchmarking", desc: "See how your margins stack up against ATO benchmarks for your trade. Know when you're being compared before the ATO asks.", icon: TrendingUp },
-  { label: "Advisory", desc: "Tax strategy, mortgage broking, property advice, business funding — connect with specialists who understand the trades.", icon: Shield },
+  { label: "Advisory", desc: "Tax strategy, mortgage broking, property advice, business funding, connect with specialists who understand the trades.", icon: Shield },
 ];
 
 const pricingTiers = [
@@ -220,7 +220,7 @@ const pricingTiers = [
 ];
 
 const testimonials = [
-  { name: "Dave Hennessy", trade: "Electrician", location: "Penrith, NSW", quote: "Had a $19,000 BAS bill ambush me last June. Set up TradeLedger in July and I've known my liability to within a few hundred dollars every quarter since. Game over for the surprises.", avatar: "DH" },
+  { name: "Dave Hennessy", trade: "Electrician", location: "Penrith, NSW", quote: "Had a $19,000 BAS bill ambush me last June. Set up Tradie in July and I've known my liability to within a few hundred dollars every quarter since. Game over for the surprises.", avatar: "DH" },
   { name: "Bec Turner", trade: "Plumber", location: "Geelong, VIC", quote: "My old accountant was great but we only talked once a year. Now I can see my numbers whenever I want. The BAS countdown alone is worth the subscription.", avatar: "BT" },
   { name: "Matty Kowalski", trade: "Builder", location: "Sunshine Coast, QLD", quote: "Switched from ServiceM8 for the job management, stayed for the tax dashboard. The vehicle logbook alone saved me $4,200 on my last return.", avatar: "MK" },
   { name: "Sharon Wu", trade: "Painter", location: "Brunswick, VIC", quote: "As a sole trader with no admin staff, I was spending half my Sunday nights on receipts. Now it takes me 20 minutes a week. The rest is handled.", avatar: "SW" },
@@ -228,17 +228,17 @@ const testimonials = [
 
 const faqs = [
   { q: "Is my data safe?", a: "Yes. All data is encrypted in transit and at rest using AES-256. We're hosted on Australian servers and comply with the Australian Privacy Principles (APPs) under the Privacy Act 1988. Your financial data is never sold or shared with third parties." },
-  { q: "Do I have to switch from Xero?", a: "No. TradeLedger connects with Xero, MYOB, and other major accounting platforms via API. You can keep your existing setup and use TradeLedger as the layer that gives you real-time visibility and CPA oversight." },
-  { q: "What if I already have an accountant?", a: "TradeLedger complements your existing accountant — it doesn't replace them. That said, if you're only seeing your accountant at tax time, you're missing out on proactive planning. Our CPAs are available year-round." },
-  { q: "Is this a software company or an accounting firm?", a: "Both. That's the point. TradeLedger is built and operated by GBS Accountants — a registered Australian accounting firm with 20+ years in the construction sector. The software is ours. The CPAs are ours. The liability sits with us." },
+  { q: "Do I have to switch from Xero?", a: "No. Tradie connects with Xero, MYOB, and other major accounting platforms via API. You can keep your existing setup and use Tradie as the layer that gives you real-time visibility and CPA oversight." },
+  { q: "What if I already have an accountant?", a: "Tradie complements your existing accountant, it doesn't replace them. That said, if you're only seeing your accountant at tax time, you're missing out on proactive planning. Our CPAs are available year-round." },
+  { q: "Is this a software company or an accounting firm?", a: "Both. That's the point. Tradie is built and operated by GBS Accountants, a registered Australian accounting firm with 20+ years in the construction sector. The software is ours. The CPAs are ours. The liability sits with us." },
   { q: "What does the BAS lodgment service actually include?", a: "We prepare and lodge your Business Activity Statement with the ATO on your behalf. A registered CPA reviews your figures, checks for common errors, and signs off before lodgment. The $99 à la carte price includes one BAS lodgment. Growth and Premium subscribers get this included." },
-  { q: "How is this different from a standard accounting app?", a: "Standard apps track what happened. TradeLedger tells you what's coming. The BAS countdown, real-time tax liability view, and ATO benchmark comparisons are built for proactive management — not just record-keeping." },
+  { q: "How is this different from a standard accounting app?", a: "Standard apps track what happened. Tradie tells you what's coming. The BAS countdown, real-time tax liability view, and ATO benchmark comparisons are built for proactive management, not just record-keeping." },
 ];
 
 const survivalPackDays = [
-  { day: 1, title: "The BAS Trap", desc: "Why most tradies get their BAS liability wrong — and the one setting that fixes it instantly." },
+  { day: 1, title: "The BAS Trap", desc: "Why most tradies get their BAS liability wrong, and the one setting that fixes it instantly." },
   { day: 2, title: "The Vehicle Deduction You're Missing", desc: "The ATO's 12-week logbook rule explained in plain English. Worth $3,000–$8,000 for most tradies." },
-  { day: 3, title: "Subcontractor Traps & TPAR", desc: "Paying subbies? Here's what you're legally required to report — and how to do it without pain." },
+  { day: 3, title: "Subcontractor Traps & TPAR", desc: "Paying subbies? Here's what you're legally required to report, and how to do it without pain." },
   { day: 4, title: "The Benchmark Test", desc: "How the ATO decides who to audit. Check your numbers against the official benchmarks for your trade." },
   { day: 5, title: "Your Tax Minimisation Plan", desc: "Five strategies a CPA would tell you at your first session. Implement before 30 June." },
 ];
@@ -431,7 +431,7 @@ export default function Home() {
                   <span className="w-1 h-1 rounded-full bg-[#CDAB30] animate-pulse" />
                   New
                 </span>
-                <span className="text-white/70 text-xs">Tax Survival Pack &mdash; 5 free lessons in your inbox</span>
+                <span className="text-white/70 text-xs">Tax Survival Pack, 5 free lessons in your inbox</span>
                 <ArrowUpRight className="w-3 h-3 text-white/50" />
               </motion.div>
 
@@ -458,7 +458,7 @@ export default function Home() {
               </h1>
 
               <p className="text-white/60 text-lg lg:text-xl leading-relaxed mb-10 max-w-xl">
-                The first platform built by accountants for Australian tradies. Live tax dashboard, BAS countdown, and a real CPA on your account &mdash; not a chatbot.
+                The first platform built by accountants for Australian tradies. Live tax dashboard, BAS countdown, and a real CPA on your account, not a chatbot.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 mb-12">
@@ -496,7 +496,7 @@ export default function Home() {
                   </div>
                   <div className="text-white/60 text-sm leading-tight">
                     <div className="text-white font-semibold">500+ tradies</div>
-                    <div className="text-xs text-white/40">already on TradeLedger</div>
+                    <div className="text-xs text-white/40">already on Tradie</div>
                   </div>
                 </div>
                 <div className="hidden sm:block w-px h-10 bg-white/10" />
@@ -642,7 +642,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BENTO — what's inside */}
+      {/* BENTO, what's inside */}
       <section className="relative py-24 bg-[#F2EDE8] overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60rem] h-px bg-gradient-to-r from-transparent via-[#CDAB30]/30 to-transparent" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -659,7 +659,7 @@ export default function Home() {
                 </h2>
               </div>
               <p className="text-[#001232]/60 text-base lg:text-lg max-w-md leading-relaxed">
-                Six tools, one platform, one CPA. Built around the rhythm of running a trade business &mdash; not adapted from generic small-business software.
+                Six tools, one platform, one CPA. Built around the rhythm of running a trade business, not adapted from generic small-business software.
               </p>
             </div>
           </FadeInSection>
@@ -746,7 +746,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PRODUCT TOUR — interactive feature showcase (auto-cycling, click-to-select) */}
+      {/* PRODUCT TOUR, interactive feature showcase (auto-cycling, click-to-select) */}
       <section
         className="relative bg-[#001232] py-24 lg:py-32 overflow-hidden"
         onMouseEnter={() => setTourPaused(true)}
@@ -868,62 +868,309 @@ export default function Home() {
                       >
                         {(() => {
                           const Icon = productScreens[activeScreen].icon;
-                          const headlines = ["What you keep", "Next BAS due", "Vehicle log", "Active jobs", "Benchmark check", "Specialists"];
-                          const values = ["$68,420", "28 days", "4,821 km", "12 active", "Within range", "3 specialists"];
-                          const subValues = ["After all tax & expenses", "Estimated $4,280 GST", "78% business use", "$84,200 total value", "Margin: 24% (avg 22%)", "Tax · Property · Finance"];
+                          const headlines = ["Dashboard", "BAS Countdown", "Vehicle Logbook", "Job Pipeline", "ATO Benchmarks", "Advisory Network"];
+                          const headerEl = (
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-xl bg-[#001232] flex items-center justify-center shrink-0">
+                                <Icon className="w-5 h-5 text-[#CDAB30]" />
+                              </div>
+                              <div className="leading-tight flex-1 min-w-0">
+                                <div className="text-[10px] uppercase tracking-widest text-[#001232]/40 font-semibold">{headlines[activeScreen]}</div>
+                                <div className="font-display text-base font-bold text-[#001232] truncate">{productScreens[activeScreen].label}</div>
+                              </div>
+                              <div className="text-[9px] uppercase tracking-wider text-emerald-600 font-bold flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                Live
+                              </div>
+                            </div>
+                          );
+
+                          if (activeScreen === 0) {
+                            // DASHBOARD: hero $ + bar chart + expense categories
+                            return (
+                              <>
+                                {headerEl}
+                                <div className="bg-gradient-to-br from-[#001232] to-[#001a4a] rounded-2xl p-4 text-white relative overflow-hidden">
+                                  <div className="absolute -top-8 -right-8 w-24 h-24 bg-[#CDAB30]/20 rounded-full blur-2xl" />
+                                  <div className="relative">
+                                    <div className="text-[10px] text-[#CDAB30] font-semibold uppercase tracking-widest mb-1">After-tax income</div>
+                                    <div className="font-display text-3xl font-bold leading-none mb-1.5 tabular-nums">$68,420</div>
+                                    <div className="text-[11px] text-white/60">YTD &middot; +18% vs last year</div>
+                                  </div>
+                                </div>
+                                <div className="bg-white rounded-2xl p-4">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <span className="text-[10px] uppercase tracking-widest text-[#001232]/40 font-semibold">Monthly P&amp;L</span>
+                                    <span className="text-[10px] text-emerald-600 font-semibold">+18%</span>
+                                  </div>
+                                  <div className="flex items-end gap-1.5 h-14">
+                                    {[35, 52, 41, 68, 58, 84].map((h, i) => (
+                                      <motion.div
+                                        key={`d-${i}`}
+                                        initial={{ height: 0 }}
+                                        animate={{ height: `${h}%` }}
+                                        transition={{ duration: 0.5, delay: 0.15 + i * 0.05, ease: "easeOut" }}
+                                        className="flex-1 rounded-sm"
+                                        style={{ backgroundColor: i === 5 ? "#CDAB30" : "#001232", opacity: i === 5 ? 1 : 0.15 + i * 0.1 }}
+                                      />
+                                    ))}
+                                  </div>
+                                </div>
+                                <div className="bg-white rounded-2xl p-3 space-y-2">
+                                  {[
+                                    { label: "Materials", value: "$12,400", pct: 72 },
+                                    { label: "Vehicle", value: "$3,820", pct: 38 },
+                                    { label: "Subbies", value: "$8,600", pct: 54 },
+                                  ].map((row, i) => (
+                                    <div key={row.label} className="flex items-center gap-2">
+                                      <span className="text-[10px] font-semibold text-[#001232]/70 w-16">{row.label}</span>
+                                      <div className="flex-1 h-1.5 bg-[#001232]/8 rounded-full overflow-hidden">
+                                        <motion.div initial={{ width: 0 }} animate={{ width: `${row.pct}%` }} transition={{ duration: 0.6, delay: 0.2 + i * 0.08 }} className="h-full bg-[#CDAB30]" />
+                                      </div>
+                                      <span className="text-[10px] tabular-nums font-bold text-[#001232]">{row.value}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </>
+                            );
+                          }
+
+                          if (activeScreen === 1) {
+                            // BAS COUNTDOWN: calendar + days + lodge button
+                            const cells = Array.from({ length: 35 }, (_, i) => i - 2);
+                            return (
+                              <>
+                                {headerEl}
+                                <div className="bg-gradient-to-br from-[#001232] to-[#001a4a] rounded-2xl p-4 text-white relative overflow-hidden">
+                                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#CDAB30]/25 rounded-full blur-2xl" />
+                                  <div className="relative flex items-center gap-3">
+                                    <div className="flex-1">
+                                      <div className="text-[10px] text-[#CDAB30] font-semibold uppercase tracking-widest mb-1">Q4 BAS due</div>
+                                      <div className="font-display text-3xl font-bold leading-none mb-1 tabular-nums">28 days</div>
+                                      <div className="text-[11px] text-white/60">28 May 2026 &middot; est. $4,280 GST</div>
+                                    </div>
+                                    <svg width="56" height="56" viewBox="0 0 56 56" className="shrink-0">
+                                      <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="4" />
+                                      <motion.circle
+                                        cx="28" cy="28" r="22" fill="none" stroke="#CDAB30" strokeWidth="4" strokeLinecap="round"
+                                        strokeDasharray={2 * Math.PI * 22} transform="rotate(-90 28 28)"
+                                        initial={{ strokeDashoffset: 2 * Math.PI * 22 }}
+                                        animate={{ strokeDashoffset: 2 * Math.PI * 22 * (1 - 0.69) }}
+                                        transition={{ duration: 1, ease: "easeOut" }}
+                                      />
+                                      <text x="28" y="32" textAnchor="middle" fill="white" fontSize="11" fontWeight="700">69%</text>
+                                    </svg>
+                                  </div>
+                                </div>
+                                <div className="bg-white rounded-2xl p-3">
+                                  <div className="grid grid-cols-7 gap-1 text-[8px] text-[#001232]/40 font-bold uppercase mb-1.5 text-center">
+                                    {["S","M","T","W","T","F","S"].map((d, i) => <div key={`${d}-${i}`}>{d}</div>)}
+                                  </div>
+                                  <div className="grid grid-cols-7 gap-1">
+                                    {cells.map((d, i) => {
+                                      const isDay = d > 0 && d <= 31;
+                                      const isDue = d === 28;
+                                      const isToday = d === 2;
+                                      return (
+                                        <div key={i} className={`aspect-square rounded text-[9px] font-semibold flex items-center justify-center tabular-nums ${
+                                          !isDay ? "text-transparent" :
+                                          isDue ? "bg-[#CDAB30] text-[#001232] ring-2 ring-[#CDAB30]/40" :
+                                          isToday ? "bg-[#001232] text-white" :
+                                          "text-[#001232]/50"
+                                        }`}>
+                                          {isDay ? d : "·"}
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                                <button className="bg-[#001232] text-white text-[11px] font-semibold py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+                                  Lodge in 1 tap
+                                  <span className="w-4 h-4 rounded-full bg-[#CDAB30] flex items-center justify-center text-[#001232] text-[9px] font-bold">→</span>
+                                </button>
+                              </>
+                            );
+                          }
+
+                          if (activeScreen === 2) {
+                            // VEHICLE LOGBOOK: map gradient + trip list + biz % gauge
+                            const trips = [
+                              { from: "Penrith", to: "Parramatta site", km: "32.4", biz: true },
+                              { from: "Bunnings", to: "Job #142", km: "8.1", biz: true },
+                              { from: "Home", to: "Coffee", km: "2.6", biz: false },
+                            ];
+                            return (
+                              <>
+                                {headerEl}
+                                <div className="rounded-2xl overflow-hidden relative h-28 bg-gradient-to-br from-[#001232] via-[#001a4a] to-[#0a2d6e]">
+                                  <svg className="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 100 60" preserveAspectRatio="none">
+                                    <path d="M0,40 Q25,20 50,30 T100,15" stroke="#CDAB30" strokeWidth="0.7" fill="none" strokeDasharray="2,2" />
+                                    <path d="M0,55 L100,45" stroke="white" strokeOpacity="0.15" strokeWidth="0.4" fill="none" />
+                                    <path d="M10,60 L90,5" stroke="white" strokeOpacity="0.1" strokeWidth="0.4" fill="none" />
+                                  </svg>
+                                  <div className="absolute top-3 left-3">
+                                    <div className="text-[9px] text-[#CDAB30] font-semibold uppercase tracking-widest">This week</div>
+                                    <div className="font-display text-2xl font-bold text-white leading-none tabular-nums mt-0.5">4,821 km</div>
+                                  </div>
+                                  <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                                    <div className="bg-white/15 backdrop-blur-md rounded-lg px-2 py-1">
+                                      <div className="text-[8px] text-white/60 uppercase tracking-wider">Business</div>
+                                      <div className="text-[12px] font-bold text-[#CDAB30] tabular-nums">78%</div>
+                                    </div>
+                                    <div className="bg-white/15 backdrop-blur-md rounded-lg px-2 py-1">
+                                      <div className="text-[8px] text-white/60 uppercase tracking-wider">Claimable</div>
+                                      <div className="text-[12px] font-bold text-white tabular-nums">$1,840</div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="bg-white rounded-2xl p-3 space-y-2">
+                                  <div className="text-[10px] uppercase tracking-widest text-[#001232]/40 font-semibold mb-1">Recent trips</div>
+                                  {trips.map((t, i) => (
+                                    <motion.div key={i} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.08 }} className="flex items-center gap-2">
+                                      <div className={`w-1.5 h-1.5 rounded-full ${t.biz ? "bg-[#CDAB30]" : "bg-[#001232]/20"}`} />
+                                      <div className="flex-1 min-w-0">
+                                        <div className="text-[10px] font-semibold text-[#001232] truncate">{t.from} <span className="text-[#001232]/40">→</span> {t.to}</div>
+                                      </div>
+                                      <div className="text-[10px] tabular-nums font-bold text-[#001232]">{t.km} km</div>
+                                    </motion.div>
+                                  ))}
+                                </div>
+                              </>
+                            );
+                          }
+
+                          if (activeScreen === 3) {
+                            // JOB PIPELINE: kanban-style 3 columns
+                            const cols = [
+                              { title: "Quoted", count: 5, color: "bg-[#001232]/8", text: "text-[#001232]", jobs: [{ name: "Smith reno", val: "$8.2k" }, { name: "Lewis ext.", val: "$14k" }] },
+                              { title: "Active", count: 4, color: "bg-[#CDAB30]", text: "text-[#001232]", jobs: [{ name: "Park kitchen", val: "$22k" }, { name: "Tate bath", val: "$11k" }] },
+                              { title: "Done", count: 3, color: "bg-emerald-500", text: "text-white", jobs: [{ name: "Hill deck", val: "$6.8k" }, { name: "Cox tile", val: "$4.4k" }] },
+                            ];
+                            return (
+                              <>
+                                {headerEl}
+                                <div className="bg-gradient-to-br from-[#001232] to-[#001a4a] rounded-2xl p-4 text-white relative overflow-hidden">
+                                  <div className="absolute -top-8 -right-8 w-24 h-24 bg-[#CDAB30]/20 rounded-full blur-2xl" />
+                                  <div className="relative flex items-end justify-between">
+                                    <div>
+                                      <div className="text-[10px] text-[#CDAB30] font-semibold uppercase tracking-widest mb-1">Pipeline value</div>
+                                      <div className="font-display text-3xl font-bold leading-none tabular-nums">$84.2k</div>
+                                    </div>
+                                    <div className="text-right">
+                                      <div className="text-[10px] text-white/50 uppercase tracking-wider">Active</div>
+                                      <div className="font-display text-xl font-bold text-[#CDAB30] tabular-nums">12</div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="grid grid-cols-3 gap-1.5">
+                                  {cols.map((c, i) => (
+                                    <motion.div key={c.title} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.07 }} className="bg-white rounded-xl p-2 flex flex-col gap-1.5">
+                                      <div className={`flex items-center justify-between ${c.color} rounded-md px-1.5 py-0.5`}>
+                                        <span className={`text-[8px] uppercase font-bold tracking-wide ${c.text}`}>{c.title}</span>
+                                        <span className={`text-[9px] font-bold tabular-nums ${c.text}`}>{c.count}</span>
+                                      </div>
+                                      {c.jobs.map((j) => (
+                                        <div key={j.name} className="border border-[#001232]/8 rounded-md p-1.5">
+                                          <div className="text-[8px] font-semibold text-[#001232] truncate">{j.name}</div>
+                                          <div className="text-[8px] tabular-nums font-bold text-[#CDAB30] mt-0.5">{j.val}</div>
+                                        </div>
+                                      ))}
+                                    </motion.div>
+                                  ))}
+                                </div>
+                                <div className="bg-[#CDAB30]/15 border border-[#CDAB30]/30 rounded-xl px-3 py-2 flex items-center gap-2">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30]" />
+                                  <span className="text-[10px] font-semibold text-[#001232]">3 invoices ready to send</span>
+                                </div>
+                              </>
+                            );
+                          }
+
+                          if (activeScreen === 4) {
+                            // BENCHMARKS: half-circle gauge + comparison bars
+                            const rows = [
+                              { label: "Your margin", value: 24, color: "#CDAB30", strong: true },
+                              { label: "Trade avg", value: 22, color: "#001232" },
+                              { label: "Top 25%", value: 31, color: "#001232" },
+                            ];
+                            const max = 35;
+                            return (
+                              <>
+                                {headerEl}
+                                <div className="bg-gradient-to-br from-[#001232] to-[#001a4a] rounded-2xl p-4 text-white relative overflow-hidden">
+                                  <div className="absolute -top-8 -right-8 w-24 h-24 bg-[#CDAB30]/20 rounded-full blur-2xl" />
+                                  <div className="relative flex items-center gap-3">
+                                    <svg width="100" height="60" viewBox="0 0 100 60" className="shrink-0">
+                                      <path d="M10,55 A40,40 0 0,1 90,55" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="6" strokeLinecap="round" />
+                                      <motion.path
+                                        d="M10,55 A40,40 0 0,1 90,55" fill="none" stroke="#CDAB30" strokeWidth="6" strokeLinecap="round"
+                                        strokeDasharray="125.6" initial={{ strokeDashoffset: 125.6 }} animate={{ strokeDashoffset: 125.6 * (1 - 0.68) }} transition={{ duration: 1, ease: "easeOut" }}
+                                      />
+                                      <circle cx="68" cy="38" r="3" fill="#CDAB30" />
+                                    </svg>
+                                    <div className="flex-1">
+                                      <div className="text-[10px] text-[#CDAB30] font-semibold uppercase tracking-widest mb-1">Your position</div>
+                                      <div className="font-display text-2xl font-bold leading-none tabular-nums">24%</div>
+                                      <div className="text-[10px] text-emerald-400 font-semibold mt-1">Within ATO range</div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="bg-white rounded-2xl p-3 space-y-2.5">
+                                  <div className="text-[10px] uppercase tracking-widest text-[#001232]/40 font-semibold">Net margin vs cohort</div>
+                                  {rows.map((r, i) => (
+                                    <div key={r.label} className="space-y-1">
+                                      <div className="flex items-center justify-between">
+                                        <span className={`text-[10px] ${r.strong ? "font-bold text-[#001232]" : "font-semibold text-[#001232]/60"}`}>{r.label}</span>
+                                        <span className={`text-[10px] tabular-nums ${r.strong ? "font-bold text-[#CDAB30]" : "font-semibold text-[#001232]/60"}`}>{r.value}%</span>
+                                      </div>
+                                      <div className="h-1.5 bg-[#001232]/8 rounded-full overflow-hidden">
+                                        <motion.div initial={{ width: 0 }} animate={{ width: `${(r.value / max) * 100}%` }} transition={{ duration: 0.6, delay: 0.15 + i * 0.08 }} className="h-full rounded-full" style={{ backgroundColor: r.color, opacity: r.strong ? 1 : 0.5 }} />
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                                <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center gap-2">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                  <span className="text-[10px] font-semibold text-emerald-700">Audit risk: low</span>
+                                </div>
+                              </>
+                            );
+                          }
+
+                          // activeScreen === 5: ADVISORY NETWORK
+                          const specialists = [
+                            { initials: "MG", name: "Michelle G.", role: "Tax strategy CPA", tag: "Available" },
+                            { initials: "RT", name: "Ryan T.", role: "Mortgage broker", tag: "2 spots" },
+                            { initials: "SK", name: "Sarah K.", role: "Property advisor", tag: "Booked Wed" },
+                          ];
                           return (
                             <>
-                              <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-[#001232] flex items-center justify-center shrink-0">
-                                  <Icon className="w-5 h-5 text-[#CDAB30]" />
-                                </div>
-                                <div className="leading-tight flex-1 min-w-0">
-                                  <div className="text-[10px] uppercase tracking-widest text-[#001232]/40 font-semibold">{headlines[activeScreen]}</div>
-                                  <div className="font-display text-base font-bold text-[#001232] truncate">{productScreens[activeScreen].label}</div>
-                                </div>
-                              </div>
-
+                              {headerEl}
                               <div className="bg-gradient-to-br from-[#001232] to-[#001a4a] rounded-2xl p-4 text-white relative overflow-hidden">
                                 <div className="absolute -top-8 -right-8 w-24 h-24 bg-[#CDAB30]/20 rounded-full blur-2xl" />
                                 <div className="relative">
-                                  <div className="text-[10px] text-[#CDAB30] font-semibold uppercase tracking-widest mb-1">Live data</div>
-                                  <div className="font-display text-3xl font-bold leading-none mb-1.5">{values[activeScreen]}</div>
-                                  <div className="text-[11px] text-white/60">{subValues[activeScreen]}</div>
+                                  <div className="text-[10px] text-[#CDAB30] font-semibold uppercase tracking-widest mb-1">Vetted by GBS</div>
+                                  <div className="font-display text-2xl font-bold leading-tight">Specialists who understand the trades.</div>
                                 </div>
                               </div>
-
-                              <div className="bg-white rounded-2xl p-4">
-                                <div className="flex items-center justify-between mb-2">
-                                  <span className="text-[10px] uppercase tracking-widest text-[#001232]/40 font-semibold">Last 6 months</span>
-                                  <span className="text-[10px] text-emerald-600 font-semibold">+18%</span>
-                                </div>
-                                <div className="flex items-end gap-1.5 h-14">
-                                  {[35, 52, 41, 68, 58, 84].map((h, i) => (
-                                    <motion.div
-                                      key={`${activeScreen}-${i}`}
-                                      initial={{ height: 0 }}
-                                      animate={{ height: `${h}%` }}
-                                      transition={{ duration: 0.5, delay: 0.15 + i * 0.05, ease: "easeOut" }}
-                                      className="flex-1 rounded-sm"
-                                      style={{ backgroundColor: i === 5 ? "#CDAB30" : "#001232", opacity: i === 5 ? 1 : 0.15 + i * 0.1 }}
-                                    />
-                                  ))}
-                                </div>
+                              <div className="bg-white rounded-2xl p-2.5 space-y-2">
+                                {specialists.map((sp, i) => (
+                                  <motion.div key={sp.initials} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.08 }} className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#001232]/3">
+                                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#CDAB30] to-[#a8881f] flex items-center justify-center text-[10px] font-bold text-[#001232] shrink-0">
+                                      {sp.initials}
+                                    </div>
+                                    <div className="flex-1 min-w-0 leading-tight">
+                                      <div className="text-[11px] font-bold text-[#001232] truncate">{sp.name}</div>
+                                      <div className="text-[9px] text-[#001232]/55 truncate">{sp.role}</div>
+                                    </div>
+                                    <div className="text-[8px] uppercase tracking-wider font-semibold text-[#001232]/50 px-1.5 py-0.5 bg-[#001232]/5 rounded">{sp.tag}</div>
+                                  </motion.div>
+                                ))}
                               </div>
-
-                              <div className="grid grid-cols-2 gap-2">
-                                <div className="bg-white rounded-xl p-2.5">
-                                  <div className="text-[9px] uppercase tracking-wider text-[#001232]/40 font-semibold">Status</div>
-                                  <div className="text-[11px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                    On track
-                                  </div>
-                                </div>
-                                <div className="bg-[#CDAB30] rounded-xl p-2.5">
-                                  <div className="text-[9px] uppercase tracking-wider text-[#001232]/60 font-semibold">CPA</div>
-                                  <div className="text-[11px] font-bold text-[#001232] mt-0.5">Reviewed</div>
-                                </div>
-                              </div>
+                              <button className="bg-[#001232] text-white text-[11px] font-semibold py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+                                Book intro call
+                                <span className="w-4 h-4 rounded-full bg-[#CDAB30] flex items-center justify-center text-[#001232] text-[9px] font-bold">→</span>
+                              </button>
                             </>
                           );
                         })()}
@@ -951,7 +1198,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TRUST — BACKED BY GBS */}
+      {/* TRUST, BACKED BY GBS */}
       <section className="py-24 bg-[#F2EDE8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -959,7 +1206,7 @@ export default function Home() {
               <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Trust anchor</p>
               <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A] mb-6">Your tax return isn't lodged by an algorithm.</h2>
               <p className="text-xl text-[#1A1A1A]/70 mb-6 leading-relaxed">
-                It's lodged by a registered CPA whose name is on it. GBS Accountants has been in the construction and trades sector for over 20 years. TradeLedger is what we built when we got tired of watching our clients get blindsided.
+                It's lodged by a registered CPA whose name is on it. GBS Accountants has been in the construction and trades sector for over 20 years. Tradie is what we built when we got tired of watching our clients get blindsided.
               </p>
               <div className="flex items-center gap-4 mb-8">
                 <img
@@ -997,7 +1244,7 @@ export default function Home() {
                 <h3 className="font-display text-xl font-bold text-[#1A1A1A] mb-1">Senior CPA, GBS Accountants</h3>
                 <p className="text-[#CDAB30] text-sm mb-4">Registered Tax Agent &middot; CPA Australia member</p>
                 <p className="text-[#1A1A1A]/70 text-sm leading-relaxed mb-6">
-                  "We've been lodging BAS for tradies since 2004. The same mistakes kept showing up — vehicle claims missed, BAS calculated wrong, ATO benchmarks ignored. We built TradeLedger so our clients could see what we see. Now the whole industry can."
+                  "We've been lodging BAS for tradies since 2004. The same mistakes kept showing up, vehicle claims missed, BAS calculated wrong, ATO benchmarks ignored. We built Tradie so our clients could see what we see. Now the whole industry can."
                 </p>
                 <div className="flex gap-2 flex-wrap">
                   {["Tax Agent", "CPA Australia", "20+ years", "Construction specialist"].map(tag => (
@@ -1100,7 +1347,7 @@ export default function Home() {
             <FadeInSection>
               <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Free resource</p>
               <h2 className="font-display text-4xl sm:text-5xl text-white mb-4">The Tradie Tax Survival Pack</h2>
-              <p className="text-white/60 text-xl mb-8">Five days. Five lessons. The tax knowledge your accountant charges $200/hour to tell you — delivered free to your inbox.</p>
+              <p className="text-white/60 text-xl mb-8">Five days. Five lessons. The tax knowledge your accountant charges $200/hour to tell you, delivered free to your inbox.</p>
               <div className="space-y-3 mb-8">
                 {survivalPackDays.map((d) => (
                   <div key={d.day} className="flex gap-4 items-start">

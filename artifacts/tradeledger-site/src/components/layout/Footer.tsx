@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import GBSLockup from "@/components/brand/GBSLockup";
+import TradieLogo from "@/components/brand/TradieLogo";
 
 const footerLinks = {
   Product: [
@@ -9,7 +10,7 @@ const footerLinks = {
     { href: "/contact", label: "Book a CPA call" },
   ],
   Company: [
-    { href: "/about", label: "About TradeLedger" },
+    { href: "/about", label: "About Tradie" },
     { href: "/resources", label: "Resources & Blog" },
     { href: "/contact", label: "Contact" },
     { href: "https://gbsaccountants.com.au", label: "GBS Accountants" },
@@ -27,14 +28,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-[#E8610A] flex items-center justify-center">
-                <span className="text-white font-bold text-sm font-display">TL</span>
-              </div>
-              <div>
-                <div className="text-white font-display text-xl font-semibold">TradeLedger</div>
-                <div className="text-[#CDAB30] text-xs">A GBS Accountants company</div>
-              </div>
+            <div className="mb-4">
+              <TradieLogo variant="light" size="lg" showTagline testId="logo-footer" />
             </div>
 
             <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-xs">
@@ -95,15 +90,15 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="text-white/40 text-xs space-y-1">
-              <div>TradeLedger Pty Ltd — ABN 00 000 000 000 — Tax Agent Registration: 00000000</div>
-              <div>Level 1, 123 George Street, Sydney NSW 2000 — (02) 0000 0000 — hello@tradeledger.com.au</div>
+              <div>Tradie Pty Ltd &middot; ABN 00 000 000 000 &middot; Tax Agent Registration: 00000000</div>
+              <div>Level 1, 123 George Street, Sydney NSW 2000 &middot; (02) 0000 0000 &middot; hello@tradie.com.au</div>
             </div>
             <div className="flex items-center gap-4">
               <span className="text-white/30 text-xs">Made in Australia</span>
             </div>
           </div>
           <div className="mt-4 text-white/25 text-xs leading-relaxed max-w-3xl">
-            TradeLedger is not a registered tax agent. Tax agent services are provided by GBS Accountants Pty Ltd (Tax Agent Registration: 00000000). General information on this site is not financial or tax advice. Please consult a registered tax professional for advice specific to your situation.
+            Tradie is not a registered tax agent. Tax agent services are provided by GBS Accountants Pty Ltd (Tax Agent Registration: 00000000). General information on this site is not financial or tax advice. Please consult a registered tax professional for advice specific to your situation.
           </div>
         </div>
       </div>

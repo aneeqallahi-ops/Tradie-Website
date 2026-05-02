@@ -17,12 +17,12 @@ function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 const contactMethods = [
   { icon: MapPin, label: "Office", value: "Level 1, 123 George Street\nSydney NSW 2000" },
   { icon: Phone, label: "Phone", value: "(02) 0000 0000" },
-  { icon: Mail, label: "Email", value: "hello@tradeledger.com.au" },
+  { icon: Mail, label: "Email", value: "hello@tradie.com.au" },
   { icon: Clock, label: "Hours", value: "Mon–Fri, 8:30am–5:30pm AEST\nEmergency tax support: see online portal" },
 ];
 
 const callTypes = [
-  { id: "onboarding", label: "Getting started call", desc: "Walk through TradeLedger with a CPA. 30 minutes." },
+  { id: "onboarding", label: "Getting started call", desc: "Walk through Tradie with a CPA. 30 minutes." },
   { id: "bas", label: "BAS preparation & lodgment", desc: "One-off BAS service. $99 incl. GST." },
   { id: "taxreturn", label: "Individual tax return", desc: "Sole trader tax return with a CPA. $285 incl. GST." },
   { id: "strategy", label: "Tax strategy session", desc: "60-minute deep-dive with a senior CPA." },
@@ -64,7 +64,7 @@ export default function Contact() {
                 Talk to a <em className="italic text-[#CDAB30]">real</em> CPA.
               </h1>
               <p className="text-white/60 text-lg max-w-xl leading-relaxed mb-8">
-                No offshore call centres. No chatbots. Every enquiry is handled by a CPA at GBS Accountants &mdash; the firm behind TradeLedger.
+                No offshore call centres. No chatbots. Every enquiry is handled by a CPA at GBS Accountants, the firm behind Tradie.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 {[
@@ -144,7 +144,7 @@ export default function Contact() {
                   </div>
                   <h2 className="font-display text-3xl text-white mb-3">Book a free call</h2>
                   <p className="text-white/60 text-sm leading-relaxed mb-8">
-                    Pick a time and speak directly with a CPA at GBS Accountants. No scripts, no sales pitch — just a plain-English conversation about your tax situation.
+                    Pick a time and speak directly with a CPA at GBS Accountants. No scripts, no sales pitch, just a plain-English conversation about your tax situation.
                   </p>
                   <div className="space-y-3">
                     {[
@@ -180,7 +180,7 @@ export default function Contact() {
                     ))}
                   </div>
 
-                  {/* Date grid — May 2026 starts Thursday (offset 3) */}
+                  {/* Date grid, May 2026 starts Thursday (offset 3) */}
                   <div className="grid grid-cols-7 gap-1">
                     {Array.from({ length: 35 }, (_, i) => {
                       const day = i - 3;
@@ -206,7 +206,7 @@ export default function Contact() {
 
                   {/* Time slots */}
                   <div className="mt-6 border-t border-white/10 pt-6">
-                    <p className="text-white/40 text-xs uppercase tracking-widest mb-3">Available times — Wednesday 13 May</p>
+                    <p className="text-white/40 text-xs uppercase tracking-widest mb-3">Available times, Wednesday 13 May</p>
                     <div className="flex flex-wrap gap-2">
                       {["9:00 am", "9:30 am", "10:00 am", "11:00 am", "1:30 pm", "2:00 pm", "3:00 pm"].map((time, i) => (
                         <button
@@ -292,7 +292,7 @@ export default function Contact() {
                   <div className="relative">
                     <GBSLockup variant="light" size="md" labelText="GBS Accountants" testId="img-gbs-logo-contact" />
                     <p className="text-white/60 text-sm leading-relaxed mt-4">
-                      TradeLedger is a product of GBS Accountants Pty Ltd &mdash; a registered Australian accounting firm.
+                      Tradie is a product of GBS Accountants Pty Ltd, a registered Australian accounting firm.
                     </p>
                     <div className="mt-3 inline-flex items-center gap-2 text-[10px] font-mono text-white/30 uppercase tracking-widest">
                       <span className="w-1 h-1 rounded-full bg-[#CDAB30]" />
@@ -316,7 +316,7 @@ export default function Contact() {
                     <p className="text-[#1A1A1A]/40 text-sm">
                       In the meantime, download the{" "}
                       <Link to="/tax-survival-pack" className="text-[#CDAB30] underline">Tax Survival Pack</Link>{" "}
-                      — it's free and takes 30 seconds to sign up.
+                     , it's free and takes 30 seconds to sign up.
                     </p>
                   </div>
                 ) : (
@@ -381,7 +381,7 @@ export default function Contact() {
                       <div>
                         <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Message</label>
                         <textarea
-                          placeholder="Tell us a bit about your situation — trade, estimated annual turnover, and what you're looking for. The more detail the better."
+                          placeholder="Tell us a bit about your situation, trade, estimated annual turnover, and what you're looking for. The more detail the better."
                           value={form.message}
                           onChange={set("message")}
                           rows={5}

@@ -23,13 +23,13 @@ For each subcontractor you paid during the financial year, you report: their nam
 
 **The 28 August deadline**
 
-The TPAR is due on 28 August each year for the financial year ending 30 June. Missing this deadline can result in penalties — the ATO issues automatic failure-to-lodge penalties.
+The TPAR is due on 28 August each year for the financial year ending 30 June. Missing this deadline can result in penalties, the ATO issues automatic failure-to-lodge penalties.
 
 **What if a subcontractor didn't give you their ABN?**
 
-If a subcontractor didn't quote an ABN, you should have withheld 47% of the payment (ABN withholding). Report what you have — the ATO can match from their end.
+If a subcontractor didn't quote an ABN, you should have withheld 47% of the payment (ABN withholding). Report what you have, the ATO can match from their end.
 
-**Placeholder — full article coming soon**
+**Placeholder, full article coming soon**
 
 Our CPAs are completing the detailed version including a step-by-step guide to lodging TPAR through the ATO Business Portal.`,
 };

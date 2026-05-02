@@ -125,7 +125,7 @@ function ROICalculator() {
   return (
     <div className="bg-[#001232] rounded-lg p-8 text-white">
       <h3 className="font-display text-2xl mb-2">ROI Calculator</h3>
-      <p className="text-white/50 text-sm mb-6">Tell us your monthly turnover. We'll tell you what TradeLedger pays for itself in.</p>
+      <p className="text-white/50 text-sm mb-6">Tell us your monthly turnover. We'll tell you what Tradie pays for itself in.</p>
 
       <div className="mb-6">
         <div className="flex justify-between mb-2">
@@ -372,7 +372,7 @@ export default function Pricing() {
           <FadeIn>
             <h2 className="font-display text-5xl text-white mb-6">Start free. Upgrade when you're ready.</h2>
             <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-lg hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg" data-testid="button-pricing-bottom-cta">
-              Get started — it's free <ArrowRight className="w-5 h-5" />
+              Get started, it's free <ArrowRight className="w-5 h-5" />
             </Link>
           </FadeIn>
         </div>

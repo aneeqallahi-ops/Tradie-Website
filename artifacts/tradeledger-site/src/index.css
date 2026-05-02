@@ -58,7 +58,7 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* TradeLedger warm cream palette */
+  /* Tradie warm cream palette */
   --background: 30 24% 93%; /* #F2EDE8 */
   --foreground: 0 0% 10%; /* #1A1A1A */
   --border: 30 26% 85%;
@@ -88,7 +88,7 @@
   --muted: 30 26% 90%;
   --muted-foreground: 0 0% 40%;
 
-  /* TradeLedger gold accent */
+  /* Tradie gold accent */
   --accent: 44 72% 49%; /* #CDAB30 */
   --accent-foreground: 220 95% 10%; /* #001232 navy */
 

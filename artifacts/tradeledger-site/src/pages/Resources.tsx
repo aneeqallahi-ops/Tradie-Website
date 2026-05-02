@@ -51,7 +51,7 @@ export default function Resources() {
                 <em className="italic text-[#CDAB30]">plain</em> English.
               </h1>
               <p className="text-white/60 text-lg max-w-xl leading-relaxed mb-8">
-                Written by CPAs who spend their days in the construction and trades sector. No generic accounting blog content &mdash; everything here is specific to Australian tradies.
+                Written by CPAs who spend their days in the construction and trades sector. No generic accounting blog content, everything here is specific to Australian tradies.
               </p>
               <div className="flex flex-wrap gap-3 text-sm">
                 <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/60">
@@ -216,7 +216,7 @@ export default function Resources() {
           {filtered.length === 0 && (
             <div className="text-center py-20 text-[#1A1A1A]/40">
               <p className="font-display text-2xl mb-2">No articles in this category yet.</p>
-              <p className="text-sm">Check back soon — we publish weekly.</p>
+              <p className="text-sm">Check back soon, we publish weekly.</p>
             </div>
           )}
         </div>

@@ -18,7 +18,7 @@ const days = [
     day: 1,
     title: "The BAS Trap",
     subtitle: "Why most tradies get their BAS wrong",
-    desc: "Most sole traders calculate their BAS by looking at their bank account. The ATO calculates it differently. In Day 1, we explain the gap — and the one setting change that closes it immediately.",
+    desc: "Most sole traders calculate their BAS by looking at their bank account. The ATO calculates it differently. In Day 1, we explain the gap, and the one setting change that closes it immediately.",
     outcome: "Know your exact GST position in real time, not at quarter-end.",
     value: "$2,000–$5,000",
     valueLabel: "Average BAS overpayment fixed",
@@ -36,7 +36,7 @@ const days = [
     day: 3,
     title: "Subcontractor Traps",
     subtitle: "TPAR, ABN obligations, and how to pay subbies correctly",
-    desc: "Paying subcontractors without lodging a Taxable Payments Annual Report (TPAR) can result in ATO penalties of $270 per statement. In Day 3, we explain who needs to lodge, what information is required, and how to avoid the most common mistake — paying a subbie who gives you the wrong ABN.",
+    desc: "Paying subcontractors without lodging a Taxable Payments Annual Report (TPAR) can result in ATO penalties of $270 per statement. In Day 3, we explain who needs to lodge, what information is required, and how to avoid the most common mistake, paying a subbie who gives you the wrong ABN.",
     outcome: "TPAR-compliant from day one. No penalties.",
     value: "$270+",
     valueLabel: "Per-statement penalty avoided",
@@ -45,7 +45,7 @@ const days = [
     day: 4,
     title: "The Benchmark Test",
     subtitle: "How the ATO decides who to audit",
-    desc: "The ATO uses financial benchmarks to identify businesses with unusual income or expense patterns. In Day 4, we give you the benchmark ranges for the most common Australian trades — and show you how to check your own figures before the ATO does.",
+    desc: "The ATO uses financial benchmarks to identify businesses with unusual income or expense patterns. In Day 4, we give you the benchmark ranges for the most common Australian trades, and show you how to check your own figures before the ATO does.",
     outcome: "Know where you sit relative to ATO benchmarks before you lodge.",
     value: "Risk reduction",
     valueLabel: "Audit risk awareness",
@@ -99,7 +99,7 @@ export default function TaxSurvivalPack() {
                 <em className="italic text-[#CDAB30]">Survival</em> Pack
               </h1>
               <p className="text-white/60 text-lg mb-8 leading-relaxed max-w-lg">
-                Five days. Five lessons. The tax knowledge your accountant charges $500 an hour to explain &mdash; delivered free to your inbox, in plain English.
+                Five days. Five lessons. The tax knowledge your accountant charges $500 an hour to explain, delivered free to your inbox, in plain English.
               </p>
               <div className="space-y-3 mb-8">
                 {["No credit card required", "Delivered over 5 days", "Written by GBS Accountants CPAs", "Australian tax law only"].map(item => (
@@ -131,9 +131,9 @@ export default function TaxSurvivalPack() {
                       <Check className="w-8 h-8 text-white" />
                     </div>
                     <h3 className="font-display text-2xl text-[#1A1A1A] mb-2">You're in.</h3>
-                    <p className="text-[#1A1A1A]/60 mb-4">Check your inbox — Day 1 lands in the next 5 minutes.</p>
+                    <p className="text-[#1A1A1A]/60 mb-4">Check your inbox, Day 1 lands in the next 5 minutes.</p>
                     <div className="bg-[#F2EDE8] rounded-xl p-4 text-sm text-[#1A1A1A]/60">
-                      <strong>Day 1:</strong> The BAS Trap — why most tradies get their BAS wrong.
+                      <strong>Day 1:</strong> The BAS Trap, why most tradies get their BAS wrong.
                     </div>
                   </div>
                 ) : (
@@ -278,7 +278,7 @@ export default function TaxSurvivalPack() {
               className="inline-flex items-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-lg hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg"
               data-testid="button-survival-scroll-top"
             >
-              Get the pack — it's free <ArrowRight className="w-5 h-5" />
+              Get the pack, it's free <ArrowRight className="w-5 h-5" />
             </button>
           </FadeIn>
         </div>

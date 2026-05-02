@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "TradeLedger Marketing Website"
+title = "Tradie Marketing Website"
 version = "1.0.0"
 id = "artifacts/tradeledger-site"
 router = "path"

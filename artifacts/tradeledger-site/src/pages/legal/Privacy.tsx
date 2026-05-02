@@ -4,9 +4,9 @@ import { Link } from "react-router-dom";
 const sections = [
   {
     title: "1. About This Policy",
-    content: `This Privacy Policy explains how TradeLedger Pty Ltd (ABN 00 000 000 000) and GBS Accountants Pty Ltd (ABN 00 000 000 000) ("we", "us", "our") collect, use, disclose, and manage your personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles (APPs).
+    content: `This Privacy Policy explains how Tradie Pty Ltd (ABN 00 000 000 000) and GBS Accountants Pty Ltd (ABN 00 000 000 000) ("we", "us", "our") collect, use, disclose, and manage your personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles (APPs).
 
-By using the TradeLedger platform, website, or services, you consent to the collection and use of your personal information as described in this policy.`,
+By using the Tradie platform, website, or services, you consent to the collection and use of your personal information as described in this policy.`,
   },
   {
     title: "2. Personal Information We Collect",
@@ -42,7 +42,7 @@ From the ATO: Where you have authorised us to access your ATO records via myGov 
 
 Provide accounting, tax preparation, BAS lodgment, and advisory services.
 
-Operate and improve the TradeLedger software platform.
+Operate and improve the Tradie software platform.
 
 Communicate with you about your account, services, and relevant regulatory updates.
 
@@ -68,7 +68,7 @@ We do not sell, rent, or otherwise trade your personal information to third part
   },
   {
     title: "6. Overseas Disclosure",
-    content: `TradeLedger services are hosted on Australian servers. Where we engage overseas service providers (for example, cloud infrastructure or software vendors), we take reasonable steps to ensure they comply with privacy standards comparable to the APPs. By using our services, you consent to these disclosures.`,
+    content: `Tradie services are hosted on Australian servers. Where we engage overseas service providers (for example, cloud infrastructure or software vendors), we take reasonable steps to ensure they comply with privacy standards comparable to the APPs. By using our services, you consent to these disclosures.`,
   },
   {
     title: "7. Data Security",
@@ -96,7 +96,7 @@ Complaint: Lodge a complaint with us or with the OAIC if you believe we have bre
 
 Withdrawal of consent: Withdraw consent to optional data collection (such as GPS logbook tracking) at any time.
 
-To exercise these rights, contact us at privacy@tradeledger.com.au.`,
+To exercise these rights, contact us at privacy@tradie.com.au.`,
   },
   {
     title: "9. Cookies & Analytics",
@@ -115,7 +115,7 @@ We use analytics tools (including privacy-compliant alternatives to Google Analy
 Privacy Officer
 GBS Accountants Pty Ltd
 Level 1, 123 George Street, Sydney NSW 2000
-Email: privacy@tradeledger.com.au
+Email: privacy@tradie.com.au
 Phone: (02) 0000 0000
 
 If you are not satisfied with our response, you may lodge a complaint with the Office of the Australian Information Commissioner (OAIC) at www.oaic.gov.au.`,
@@ -136,7 +136,7 @@ export default function Privacy() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Legal</p>
             <h1 className="font-display text-5xl text-white mb-4">Privacy Policy</h1>
-            <p className="text-white/50 text-sm">Last updated: 1 May 2025 &mdash; TradeLedger Pty Ltd &amp; GBS Accountants Pty Ltd</p>
+            <p className="text-white/50 text-sm">Last updated: 1 May 2025, Tradie Pty Ltd &amp; GBS Accountants Pty Ltd</p>
           </motion.div>
         </div>
       </section>
@@ -178,8 +178,8 @@ export default function Privacy() {
 
           <div className="mt-10 p-6 bg-[#001232] rounded-lg text-white/60 text-sm">
             <p className="font-semibold text-white mb-1">Contact our Privacy Officer</p>
-            <p>GBS Accountants Pty Ltd &mdash; Level 1, 123 George Street, Sydney NSW 2000</p>
-            <p>privacy@tradeledger.com.au &mdash; (02) 0000 0000</p>
+            <p>GBS Accountants Pty Ltd, Level 1, 123 George Street, Sydney NSW 2000</p>
+            <p>privacy@tradie.com.au, (02) 0000 0000</p>
           </div>
 
           <div className="mt-6 flex gap-4 text-sm">
