@@ -315,8 +315,18 @@ function BenchmarkMock() {
   return (
     <Chrome title="Tradie · Benchmarks" dark={false}>
       <div className="p-5 bg-white">
-        <div className="relative w-full h-28 mb-4 flex items-end justify-center overflow-hidden">
-          <svg viewBox="0 0 200 120" className="w-full h-full">
+        <div className="flex items-center justify-between mb-3">
+          <div>
+            <div className="text-[9px] uppercase tracking-widest text-[#1A1A1A]/40 font-semibold mb-0.5">Your business</div>
+            <div className="text-[11px] font-bold text-[#001232]">Plumber · $400–800k turnover</div>
+          </div>
+          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#2D6A4F]/10 text-[#2D6A4F] text-[10px] font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2D6A4F]" />
+            Within range
+          </span>
+        </div>
+        <div className="relative w-full h-24 mb-4 flex items-center justify-center">
+          <svg viewBox="0 0 200 110" className="w-full h-full">
             <defs>
               <linearGradient id="gauge" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#E8610A" />
@@ -324,9 +334,9 @@ function BenchmarkMock() {
                 <stop offset="100%" stopColor="#2D6A4F" />
               </linearGradient>
             </defs>
-            <path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#E8E3DC" strokeWidth="14" strokeLinecap="round" />
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#F2EDE8" strokeWidth="14" strokeLinecap="round" />
             <motion.path
-              d="M 20 110 A 80 80 0 0 1 180 110"
+              d="M 20 100 A 80 80 0 0 1 180 100"
               fill="none"
               stroke="url(#gauge)"
               strokeWidth="14"
@@ -337,48 +347,50 @@ function BenchmarkMock() {
               viewport={{ once: true }}
               transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
             />
-            <motion.line
-              x1="100"
-              y1="110"
-              x2="100"
-              y2="40"
-              stroke="#001232"
-              strokeWidth="3"
-              strokeLinecap="round"
-              initial={{ rotate: -85, transformOrigin: "100px 110px" }}
-              whileInView={{ rotate: 18, transformOrigin: "100px 110px" }}
+            <motion.g
+              style={{ originX: "100px", originY: "100px" }}
+              initial={{ rotate: -85 }}
+              whileInView={{ rotate: 28 }}
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <circle cx="100" cy="110" r="5" fill="#001232" />
+            >
+              <line x1="100" y1="100" x2="100" y2="38" stroke="#001232" strokeWidth="3" strokeLinecap="round" />
+            </motion.g>
+            <circle cx="100" cy="100" r="6" fill="#001232" />
+            <circle cx="100" cy="100" r="2.5" fill="#CDAB30" />
+            <text x="20" y="108" textAnchor="middle" className="fill-[#1A1A1A]/40" style={{ fontSize: "8px", fontWeight: 600 }}>Low</text>
+            <text x="100" y="22" textAnchor="middle" className="fill-[#1A1A1A]/40" style={{ fontSize: "8px", fontWeight: 600 }}>Target</text>
+            <text x="180" y="108" textAnchor="middle" className="fill-[#1A1A1A]/40" style={{ fontSize: "8px", fontWeight: 600 }}>High</text>
           </svg>
-          <div className="absolute bottom-1 inset-x-0 text-center">
-            <div className="font-display text-lg font-bold text-[#2D6A4F] leading-none">Within range</div>
-            <div className="text-[9px] uppercase tracking-widest text-[#1A1A1A]/40 mt-0.5">Plumber · $400–800k turnover</div>
-          </div>
         </div>
-        <div className="space-y-3">
-          {bars.map((b, i) => (
-            <div key={b.label}>
-              <div className="flex items-center justify-between text-[10px] mb-1">
-                <span className="text-[#1A1A1A]/70 font-medium">{b.label}</span>
-                <span className="text-[#001232] font-bold">{b.you}%</span>
+        <div className="space-y-2.5 pt-2 border-t border-[#E8E3DC]">
+          {bars.map((b, i) => {
+            const inRange = b.you >= b.low && b.you <= b.high;
+            return (
+              <div key={b.label}>
+                <div className="flex items-center justify-between text-[10px] mb-1">
+                  <span className="text-[#1A1A1A]/70 font-medium">{b.label}</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[9px] text-[#1A1A1A]/40 tabular-nums">{b.low}–{b.high}%</span>
+                    <span className={`font-bold tabular-nums ${inRange ? "text-[#2D6A4F]" : "text-[#E8610A]"}`}>{b.you}%</span>
+                  </div>
+                </div>
+                <div className="relative h-2 rounded-full bg-[#F2EDE8] overflow-hidden">
+                  <div
+                    className="absolute top-0 h-full bg-[#CDAB30]/25"
+                    style={{ left: `${b.low}%`, width: `${b.high - b.low}%` }}
+                  />
+                  <motion.div
+                    initial={{ left: "0%", opacity: 0 }}
+                    whileInView={{ left: `${b.you}%`, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.3 + i * 0.15 }}
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#001232] border-2 border-white shadow-md"
+                  />
+                </div>
               </div>
-              <div className="relative h-2 rounded-full bg-[#F2EDE8] overflow-hidden">
-                <div
-                  className="absolute top-0 h-full bg-[#CDAB30]/20"
-                  style={{ left: `${b.low}%`, width: `${b.high - b.low}%` }}
-                />
-                <motion.div
-                  initial={{ left: "0%" }}
-                  whileInView={{ left: `${b.you}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1, delay: 0.3 + i * 0.15 }}
-                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#001232] border-2 border-white shadow"
-                />
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </Chrome>
