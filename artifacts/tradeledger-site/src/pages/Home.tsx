@@ -535,10 +535,11 @@ export default function Home() {
                   <motion.div
                     animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
                     transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    className="bg-white/95 backdrop-blur-xl rounded-2xl px-4 py-3 shadow-2xl shadow-black/30 border border-white/40 w-44"
+                    style={{ willChange: "transform", transform: "translateZ(0)" }}
+                    className="bg-white rounded-2xl px-4 py-3 shadow-2xl shadow-black/30 border border-white/40 w-44"
                   >
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
                       <span className="text-[10px] font-semibold uppercase tracking-widest text-emerald-700">Tax saved</span>
                     </div>
                     <div className="font-display text-2xl font-bold text-[#001232] leading-none">$4,280</div>
@@ -556,7 +557,8 @@ export default function Home() {
                   <motion.div
                     animate={prefersReducedMotion ? undefined : { y: [0, 8, 0] }}
                     transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-                    className="bg-[#001232]/95 backdrop-blur-xl rounded-2xl px-4 py-3 shadow-2xl shadow-black/40 border border-white/10 w-52"
+                    style={{ willChange: "transform", transform: "translateZ(0)" }}
+                    className="bg-[#001232] rounded-2xl px-4 py-3 shadow-2xl shadow-black/40 border border-white/10 w-52"
                   >
                     <div className="flex items-center gap-2 mb-2">
                       <span className="w-7 h-7 rounded-lg bg-[#CDAB30]/20 flex items-center justify-center">
@@ -586,7 +588,8 @@ export default function Home() {
                   <motion.div
                     animate={prefersReducedMotion ? undefined : { y: [0, -5, 0] }}
                     transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-                    className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-xl rounded-full pl-1.5 pr-4 py-1.5 shadow-2xl shadow-black/30 border border-white/40"
+                    style={{ willChange: "transform", transform: "translateZ(0)" }}
+                    className="inline-flex items-center gap-2 bg-white rounded-full pl-1.5 pr-4 py-1.5 shadow-2xl shadow-black/30 border border-white/40"
                   >
                     <span className="w-7 h-7 rounded-full bg-[#001232] flex items-center justify-center text-[#CDAB30] text-[9px] font-bold font-display">CPA</span>
                     <span className="text-xs text-[#001232] font-medium">Reviewed by Sarah R. &middot; <span className="text-emerald-600">live</span></span>
