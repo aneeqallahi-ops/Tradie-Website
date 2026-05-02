@@ -166,7 +166,7 @@ export default function Product() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30] animate-pulse" />
               <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">The product</p>
             </div>
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
+            <h1 className="font-display text-[2.5rem] sm:text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
               Every feature.<br />
               Built for <em className="italic text-[#CDAB30]">tradies</em>.
             </h1>

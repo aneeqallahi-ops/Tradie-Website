@@ -67,10 +67,12 @@ export default function About() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30] animate-pulse" />
                 <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">About Tradie</p>
               </div>
-              <h1 className="font-display text-5xl sm:text-6xl text-white mb-6 leading-[1.05]">
-                We're not a startup.<br />
-                We're <em className="font-display italic text-[#CDAB30]">accountants</em><br />
-                who wrote code.
+              <h1 className="font-display text-[2.5rem] sm:text-5xl lg:text-6xl text-white mb-6 leading-[1.05] tracking-[-0.01em]">
+                We're not a startup.{" "}
+                <span className="block sm:inline">
+                  We're <em className="font-display italic text-[#CDAB30]">accountants</em>{" "}
+                </span>
+                <span className="block sm:inline">who wrote code.</span>
               </h1>
               <p className="text-white/60 text-xl leading-relaxed mb-8 max-w-lg">
                 GBS Accountants has been lodging BAS for Australian tradies since 2003. After 20 years of watching the same mistakes cost our clients thousands of dollars a year, we stopped waiting for someone else to fix it.

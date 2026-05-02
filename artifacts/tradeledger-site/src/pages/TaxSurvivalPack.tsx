@@ -94,7 +94,7 @@ export default function TaxSurvivalPack() {
                 </span>
                 <span className="text-white/70 text-xs">5 days &middot; 5 lessons &middot; written by CPAs</span>
               </div>
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
+              <h1 className="font-display text-[2.5rem] sm:text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
                 The Tradie Tax<br />
                 <em className="italic text-[#CDAB30]">Survival</em> Pack
               </h1>

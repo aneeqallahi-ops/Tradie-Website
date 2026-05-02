@@ -555,7 +555,7 @@ export default function Home() {
                   initial={{ opacity: 0, x: -30, y: 20 }}
                   animate={heroInView ? { opacity: 1, x: 0, y: 0 } : {}}
                   transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute -left-6 lg:-left-16 top-12 z-20"
+                  className="absolute left-2 sm:-left-2 lg:-left-16 top-12 z-20 hidden sm:block"
                 >
                   <motion.div
                     animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
@@ -577,7 +577,7 @@ export default function Home() {
                   initial={{ opacity: 0, x: 30, y: -10 }}
                   animate={heroInView ? { opacity: 1, x: 0, y: 0 } : {}}
                   transition={{ duration: 0.7, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute -right-4 lg:-right-12 top-1/2 z-20"
+                  className="absolute right-2 sm:-right-2 lg:-right-12 top-1/2 z-20 hidden sm:block"
                 >
                   <motion.div
                     animate={prefersReducedMotion ? undefined : { y: [0, 8, 0] }}

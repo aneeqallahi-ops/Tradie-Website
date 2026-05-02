@@ -185,7 +185,7 @@ export default function Pricing() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30] animate-pulse" />
               <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">Pricing</p>
             </div>
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
+            <h1 className="font-display text-[2.5rem] sm:text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
               Honest pricing.<br />
               <em className="italic text-[#CDAB30]">No hidden</em> extras.
             </h1>
@@ -241,11 +241,11 @@ export default function Pricing() {
                       animate={{ opacity: 1, y: 0 }}
                       className={`text-4xl font-display font-bold ${tier.highlighted ? "text-white" : "text-[#1A1A1A]"}`}
                     >
-                      {(annual ? tier.annual : tier.monthly) === 0 ? "Free" : `$${annual ? tier.annual : tier.monthly}`}
+                      {`$${annual ? tier.annual : tier.monthly}`}
                     </motion.span>
-                    {(annual ? tier.annual : tier.monthly) > 0 && (
-                      <span className={`text-sm ml-1 ${tier.highlighted ? "text-white/40" : "text-[#1A1A1A]/40"}`}>/mo</span>
-                    )}
+                    <span className={`text-sm ml-1 ${tier.highlighted ? "text-white/40" : "text-[#1A1A1A]/40"}`}>
+                      {(annual ? tier.annual : tier.monthly) === 0 ? "forever" : "/mo"}
+                    </span>
                     {annual && tier.annual > 0 && (
                       <div className="text-xs mt-1" style={{ color: "#CDAB30" }}>
                         Billed ${tier.annual * 12}/yr (save ${(tier.monthly - tier.annual) * 12})
