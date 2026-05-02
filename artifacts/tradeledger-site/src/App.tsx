@@ -13,6 +13,7 @@ import Contact from "@/pages/Contact";
 import Privacy from "@/pages/legal/Privacy";
 import Terms from "@/pages/legal/Terms";
 import AcceptableUse from "@/pages/legal/AcceptableUse";
+import ArticleDetail from "@/pages/ArticleDetail";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ function Router() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/about" element={<About />} />
         <Route path="/resources" element={<Resources />} />
+        <Route path="/resources/:slug" element={<ArticleDetail />} />
         <Route path="/tax-survival-pack" element={<TaxSurvivalPack />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/legal/privacy" element={<Privacy />} />
