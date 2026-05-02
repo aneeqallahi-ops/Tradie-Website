@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { motion, useInView, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useInView, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import MagneticButton from "@/components/effects/MagneticButton";
+import AnimatedNumber from "@/components/effects/AnimatedNumber";
+import RevealText from "@/components/effects/RevealText";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Star, Shield, Clock, TrendingUp, FileText, Truck, BarChart2, Briefcase, Wallet, Zap, Sparkles, Receipt, PieChart } from "lucide-react";
 // (X icon removed with comparison table)
 import GBSLockup from "@/components/brand/GBSLockup";
@@ -385,6 +388,13 @@ export default function Home() {
 
   const heroRef = useRef<HTMLDivElement>(null);
   const heroInView = useInView(heroRef, { once: true });
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const mockupParallaxY = useTransform(heroScrollProgress, [0, 1], [0, 120]);
+  const mockupParallaxScale = useTransform(heroScrollProgress, [0, 1], [1, 0.94]);
+  const mockupParallaxOpacity = useTransform(heroScrollProgress, [0, 0.6, 1], [1, 0.9, 0.55]);
   const prefersReducedMotion = useReducedMotion();
 
   const [tourPaused, setTourPaused] = useState(false);
@@ -462,23 +472,29 @@ export default function Home() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 mb-12">
-                <Link
-                  to="/tax-survival-pack"
-                  className="group inline-flex items-center justify-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold pl-7 pr-2 py-2.5 rounded-full hover:bg-white transition-all hover:shadow-2xl hover:shadow-[#CDAB30]/30 hover:-translate-y-0.5"
-                  data-testid="button-hero-primary"
-                >
-                  <span className="text-[15px]">Get the Tax Survival Pack</span>
-                  <span className="w-9 h-9 rounded-full bg-[#001232] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
-                    <ArrowUpRight className="w-4 h-4 text-[#CDAB30]" strokeWidth={2.5} />
-                  </span>
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center gap-2 bg-white/5 text-white font-medium px-6 py-3.5 rounded-full hover:bg-white/10 transition-all border border-white/15 backdrop-blur-sm text-[15px]"
-                  data-testid="button-hero-secondary"
-                >
-                  Book a call with a CPA
-                </Link>
+                <MagneticButton strength={0.3}>
+                  <Link
+                    to="/tax-survival-pack"
+                    className="group inline-flex items-center justify-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold pl-7 pr-2 py-2.5 rounded-full hover:bg-white transition-colors hover:shadow-2xl hover:shadow-[#CDAB30]/30"
+                    data-testid="button-hero-primary"
+                    data-cursor-label="Get"
+                  >
+                    <span className="text-[15px]">Get the Tax Survival Pack</span>
+                    <span className="w-9 h-9 rounded-full bg-[#001232] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
+                      <ArrowUpRight className="w-4 h-4 text-[#CDAB30]" strokeWidth={2.5} />
+                    </span>
+                  </Link>
+                </MagneticButton>
+                <MagneticButton strength={0.25}>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-center gap-2 bg-white/5 text-white font-medium px-6 py-3.5 rounded-full hover:bg-white/10 transition-colors border border-white/15 backdrop-blur-sm text-[15px]"
+                    data-testid="button-hero-secondary"
+                    data-cursor-label="Talk"
+                  >
+                    Book a call with a CPA
+                  </Link>
+                </MagneticButton>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -495,13 +511,23 @@ export default function Home() {
                     ))}
                   </div>
                   <div className="text-white/60 text-sm leading-tight">
-                    <div className="text-white font-semibold">500+ tradies</div>
+                    <div className="text-white font-semibold">
+                      <AnimatedNumber value={500} suffix="+ tradies" />
+                    </div>
                     <div className="text-xs text-white/40">already on Tradie</div>
                   </div>
                 </div>
                 <div className="hidden sm:block w-px h-10 bg-white/10" />
                 <div className="text-sm leading-tight">
-                  <div className="text-white font-semibold">$2.4M+ saved</div>
+                  <div className="text-white font-semibold">
+                    <AnimatedNumber
+                      value={2.4}
+                      decimals={1}
+                      prefix="$"
+                      suffix="M+ saved"
+                      format={(n) => n.toFixed(1)}
+                    />
+                  </div>
                   <div className="text-xs text-white/40">in tax for clients</div>
                 </div>
                 <div className="hidden sm:block w-px h-10 bg-white/10" />
@@ -514,6 +540,7 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.92, y: 20 }}
               animate={heroInView ? { opacity: 1, scale: 1, y: 0 } : {}}
               transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              style={prefersReducedMotion ? undefined : { y: mockupParallaxY, scale: mockupParallaxScale, opacity: mockupParallaxOpacity }}
               className="lg:col-span-5 relative flex justify-center lg:justify-end"
             >
               {/* Decorative ring */}
@@ -619,6 +646,47 @@ export default function Home() {
                   >
                     <span className="w-1 h-1 rounded-full bg-[#CDAB30]" />
                     {t}
+                  </span>
+                ))
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* KINETIC TYPOGRAPHY: oversized scrolling statement */}
+      <section className="relative bg-[#001232] py-16 lg:py-24 overflow-hidden border-t border-white/5">
+        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(205,171,48,0.08), transparent)" }} />
+        <div className="relative space-y-3 lg:space-y-5" data-cursor="text">
+          <div className="overflow-hidden" style={{ maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)" }}>
+            <motion.div
+              className="flex gap-12 whitespace-nowrap font-display text-[14vw] lg:text-[10vw] xl:text-[9rem] leading-[0.9] tracking-[-0.04em] text-white"
+              animate={prefersReducedMotion ? undefined : { x: ["0%", "-50%"] }}
+              transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+              style={{ willChange: "transform" }}
+            >
+              {[...Array(2)].flatMap((_, dup) => (
+                ["Tax handled.", "BAS sorted.", "Books done.", "Logbook live.", "CPA on call."].map((t, i) => (
+                  <span key={`${dup}-${i}`} className="inline-flex items-center gap-12">
+                    <em className="italic text-[#CDAB30] font-normal">{t}</em>
+                    <span className="text-white/15">·</span>
+                  </span>
+                ))
+              ))}
+            </motion.div>
+          </div>
+          <div className="overflow-hidden" style={{ maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)" }}>
+            <motion.div
+              className="flex gap-12 whitespace-nowrap font-display text-[14vw] lg:text-[10vw] xl:text-[9rem] leading-[0.9] tracking-[-0.04em] text-white/15"
+              animate={prefersReducedMotion ? undefined : { x: ["-50%", "0%"] }}
+              transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+              style={{ willChange: "transform" }}
+            >
+              {[...Array(2)].flatMap((_, dup) => (
+                ["Built for tradies.", "Backed by CPAs.", "Made in Australia.", "Run on real numbers."].map((t, i) => (
+                  <span key={`${dup}-${i}`} className="inline-flex items-center gap-12">
+                    <span>{t}</span>
+                    <span className="text-[#CDAB30]/40">·</span>
                   </span>
                 ))
               ))}

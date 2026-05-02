@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Layout from "@/components/layout/Layout";
+import CustomCursor from "@/components/effects/CustomCursor";
 import Home from "@/pages/Home";
 import Product from "@/pages/Product";
 import Pricing from "@/pages/Pricing";
@@ -41,6 +42,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <CustomCursor />
         <Router />
       </BrowserRouter>
     </QueryClientProvider>
