@@ -1,0 +1,237 @@
+import { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { MapPin, Phone, Mail, Clock, Check, ArrowRight } from "lucide-react";
+
+function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-60px 0px" });
+  return (
+    <motion.div ref={ref} initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}>
+      {children}
+    </motion.div>
+  );
+}
+
+const contactMethods = [
+  { icon: MapPin, label: "Office", value: "Level 1, 123 George Street\nSydney NSW 2000" },
+  { icon: Phone, label: "Phone", value: "(02) 0000 0000" },
+  { icon: Mail, label: "Email", value: "hello@tradeledger.com.au" },
+  { icon: Clock, label: "Hours", value: "Mon–Fri, 8:30am–5:30pm AEST\nEmergency tax support: see online portal" },
+];
+
+const callTypes = [
+  { id: "onboarding", label: "Getting started call", desc: "Walk through TradeLedger with a CPA. 30 minutes." },
+  { id: "bas", label: "BAS preparation & lodgment", desc: "One-off BAS service. $99 incl. GST." },
+  { id: "taxreturn", label: "Individual tax return", desc: "Sole trader tax return with a CPA. $285 incl. GST." },
+  { id: "strategy", label: "Tax strategy session", desc: "60-minute deep-dive with a senior CPA." },
+  { id: "general", label: "General enquiry", desc: "Any other question." },
+];
+
+export default function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", phone: "", type: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const [bookingType, setBookingType] = useState<string | null>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (form.name && form.email) setSubmitted(true);
+  };
+
+  const set = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm(f => ({ ...f, [field]: e.target.value }));
+
+  return (
+    <div className="pt-16">
+      {/* Header */}
+      <section className="bg-[#001232] py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">Contact</p>
+            <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">Talk to a real CPA.</h1>
+            <p className="text-white/60 text-xl max-w-2xl">
+              No offshore call centres. No chatbots. Every enquiry is handled by a CPA at GBS Accountants — the firm behind TradeLedger.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-[#F2EDE8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            {/* Left: Contact info + booking type */}
+            <div className="lg:col-span-1 space-y-8">
+              {/* Contact details */}
+              <FadeIn>
+                <div className="bg-white rounded-2xl p-6 border border-[#E8E3DC]">
+                  <h3 className="font-display text-xl text-[#1A1A1A] mb-5">GBS Accountants Sydney</h3>
+                  <div className="space-y-4">
+                    {contactMethods.map(({ icon: Icon, label, value }) => (
+                      <div key={label} className="flex gap-3">
+                        <div className="w-9 h-9 bg-[#E8610A]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Icon className="w-4 h-4 text-[#E8610A]" />
+                        </div>
+                        <div>
+                          <div className="text-xs text-[#1A1A1A]/40 font-medium uppercase tracking-wider mb-0.5">{label}</div>
+                          <div className="text-[#1A1A1A] text-sm whitespace-pre-line">{value}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </FadeIn>
+
+              {/* What type of call? */}
+              <FadeIn delay={0.1}>
+                <div className="bg-white rounded-2xl p-6 border border-[#E8E3DC]">
+                  <h3 className="font-semibold text-[#1A1A1A] mb-4">What brings you here?</h3>
+                  <div className="space-y-2">
+                    {callTypes.map(ct => (
+                      <button
+                        key={ct.id}
+                        onClick={() => setBookingType(bookingType === ct.id ? null : ct.id)}
+                        className={`w-full text-left px-4 py-3 rounded-xl border transition-all text-sm ${
+                          bookingType === ct.id
+                            ? "border-[#E8610A] bg-[#E8610A]/5 text-[#1A1A1A]"
+                            : "border-[#E8E3DC] text-[#1A1A1A]/70 hover:border-[#E8610A]/40"
+                        }`}
+                        data-testid={`button-booking-type-${ct.id}`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium">{ct.label}</span>
+                          {bookingType === ct.id && <Check className="w-4 h-4 text-[#E8610A]" />}
+                        </div>
+                        <div className="text-xs text-[#1A1A1A]/40 mt-0.5">{ct.desc}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </FadeIn>
+
+              {/* GBS lockup */}
+              <FadeIn delay={0.15}>
+                <div className="bg-[#001232] rounded-2xl p-6">
+                  <img
+                    src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
+                    alt="GBS Accountants"
+                    className="h-10 w-auto object-contain brightness-0 invert mb-4"
+                    data-testid="img-gbs-logo-contact"
+                  />
+                  <p className="text-white/60 text-sm leading-relaxed">
+                    TradeLedger is a product of GBS Accountants Pty Ltd — a registered Australian accounting firm.<br />
+                    <span className="text-white/30">Tax Agent Reg. No. 00000000</span>
+                  </p>
+                </div>
+              </FadeIn>
+            </div>
+
+            {/* Right: Contact form */}
+            <div className="lg:col-span-2">
+              <FadeIn delay={0.1}>
+                {submitted ? (
+                  <div className="bg-white rounded-2xl p-12 border border-[#E8E3DC] text-center">
+                    <div className="w-16 h-16 bg-[#E8610A] rounded-full flex items-center justify-center mx-auto mb-5">
+                      <Check className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="font-display text-3xl text-[#1A1A1A] mb-2">We'll be in touch.</h3>
+                    <p className="text-[#1A1A1A]/60 mb-3">A CPA will contact you within one business day.</p>
+                    <p className="text-[#1A1A1A]/40 text-sm">
+                      In the meantime, download the{" "}
+                      <a href="/tax-survival-pack" className="text-[#E8610A] underline">Tax Survival Pack</a>{" "}
+                      — it's free and takes 30 seconds to sign up.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="bg-white rounded-2xl p-8 border border-[#E8E3DC]">
+                    <h2 className="font-display text-2xl text-[#1A1A1A] mb-1">Send us a message</h2>
+                    <p className="text-[#1A1A1A]/50 text-sm mb-6">A CPA will respond within one business day.</p>
+
+                    <form onSubmit={handleSubmit} className="space-y-5" data-testid="form-contact">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Full name <span className="text-[#E8610A]">*</span></label>
+                          <input
+                            type="text"
+                            placeholder="Dave Hennessy"
+                            value={form.name}
+                            onChange={set("name")}
+                            required
+                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                            data-testid="input-contact-name"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Email address <span className="text-[#E8610A]">*</span></label>
+                          <input
+                            type="email"
+                            placeholder="dave@hennessy-electrical.com.au"
+                            value={form.email}
+                            onChange={set("email")}
+                            required
+                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                            data-testid="input-contact-email"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Phone <span className="text-[#1A1A1A]/40 font-normal">(optional)</span></label>
+                          <input
+                            type="tel"
+                            placeholder="0400 000 000"
+                            value={form.phone}
+                            onChange={set("phone")}
+                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                            data-testid="input-contact-phone"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Reason for contact</label>
+                          <select
+                            value={bookingType || form.type}
+                            onChange={e => { set("type")(e); setBookingType(null); }}
+                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                            data-testid="select-contact-type"
+                          >
+                            <option value="">Select a topic</option>
+                            {callTypes.map(ct => <option key={ct.id} value={ct.id}>{ct.label}</option>)}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Message</label>
+                        <textarea
+                          placeholder="Tell us a bit about your situation — trade, estimated annual turnover, and what you're looking for. The more detail the better."
+                          value={form.message}
+                          onChange={set("message")}
+                          rows={5}
+                          className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8] resize-none"
+                          data-testid="textarea-contact-message"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="w-full bg-[#E8610A] text-white font-bold py-4 rounded-xl hover:bg-[#C9520A] transition-all hover:shadow-lg flex items-center justify-center gap-2"
+                        data-testid="button-contact-submit"
+                      >
+                        Send message <ArrowRight className="w-5 h-5" />
+                      </button>
+
+                      <p className="text-center text-xs text-[#1A1A1A]/30">
+                        By submitting this form you agree to our{" "}
+                        <a href="/legal/privacy" className="underline hover:text-[#E8610A]">Privacy Policy</a>.
+                        We never share your details with third parties.
+                      </p>
+                    </form>
+                  </div>
+                )}
+              </FadeIn>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

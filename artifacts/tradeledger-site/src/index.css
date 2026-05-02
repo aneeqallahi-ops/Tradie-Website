@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Forum&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+  --font-display: var(--app-font-display);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  /* TradeLedger warm cream palette */
+  --background: 30 24% 93%; /* #F2EDE8 */
+  --foreground: 0 0% 10%; /* #1A1A1A */
+  --border: 30 26% 85%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --card-border: 30 26% 88%;
+
+  --sidebar: 30 26% 96%;
+  --sidebar-foreground: 0 0% 10%;
+  --sidebar-border: 30 26% 88%;
+  --sidebar-primary: 0 0% 10%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 30 26% 92%;
+  --sidebar-accent-foreground: 0 0% 10%;
+  --sidebar-ring: 0 0% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --popover-border: 30 26% 88%;
+
+  --primary: 0 0% 10%; /* near-black */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 30 26% 96%;
+  --secondary-foreground: 0 0% 10%;
+
+  --muted: 30 26% 90%;
+  --muted-foreground: 0 0% 40%;
+
+  /* TradeLedger orange accent */
+  --accent: 24 92% 47%; /* #E8610A */
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 74% 42%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 30 26% 92%;
+  --ring: 24 92% 47%;
+
+  --chart-1: 24 92% 47%;
+  --chart-2: 153 40% 30%;
+  --chart-3: 0 0% 10%;
+  --chart-4: 26 90% 37%;
+  --chart-5: 0 74% 42%;
+
+  --app-font-sans: 'Inter', system-ui, sans-serif;
+  --app-font-serif: 'DM Sans', system-ui, sans-serif;
+  --app-font-mono: Menlo, monospace;
+  --app-font-display: 'Forum', Georgia, serif;
+
+  --radius: 1rem;
+
+  --shadow-2xs: 0px 1px 3px rgba(0,0,0,0.06);
+  --shadow-xs: 0px 1px 3px rgba(0,0,0,0.06);
+  --shadow-sm: 0px 1px 3px rgba(0,0,0,0.06);
+  --shadow: 0px 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0px 4px 6px -1px rgba(0,0,0,0.08);
+  --shadow-lg: 0px 10px 15px -3px rgba(0,0,0,0.10);
+  --shadow-xl: 0px 20px 25px -5px rgba(0,0,0,0.10);
+  --shadow-2xl: 0px 25px 50px -12px rgba(0,0,0,0.25);
+
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+
+  /* Brand colour aliases for inline use */
+  --navy: #001232;
+  --cream: #F2EDE8;
+  --orange: #E8610A;
+  --gold: #CDAB30;
+}
+
+.dark {
+  --background: 220 35% 7%;
+  --foreground: 30 20% 93%;
+  --border: 220 20% 18%;
+  --card: 220 35% 10%;
+  --card-foreground: 30 20% 93%;
+  --card-border: 220 20% 18%;
+  --sidebar: 220 35% 10%;
+  --sidebar-foreground: 30 20% 93%;
+  --sidebar-border: 220 20% 18%;
+  --sidebar-primary: 30 20% 93%;
+  --sidebar-primary-foreground: 220 35% 7%;
+  --sidebar-accent: 220 20% 15%;
+  --sidebar-accent-foreground: 30 20% 93%;
+  --sidebar-ring: 30 20% 93%;
+  --popover: 220 35% 10%;
+  --popover-foreground: 30 20% 93%;
+  --popover-border: 220 20% 18%;
+  --primary: 30 20% 93%;
+  --primary-foreground: 220 35% 7%;
+  --secondary: 220 20% 15%;
+  --secondary-foreground: 30 20% 93%;
+  --muted: 220 20% 18%;
+  --muted-foreground: 220 10% 60%;
+  --accent: 24 92% 55%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 74% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 220 20% 15%;
+  --ring: 24 92% 55%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--app-font-display);
+  }
+}
+
+/* Custom utilities */
+.font-display {
+  font-family: var(--app-font-display);
+}
+
+.bg-navy {
+  background-color: var(--navy);
+}
+
+.text-navy {
+  color: var(--navy);
+}
+
+.bg-cream {
+  background-color: var(--cream);
+}
+
+.text-cream {
+  color: var(--cream);
+}
+
+.bg-orange {
+  background-color: var(--orange);
+}
+
+.text-orange {
+  color: var(--orange);
+}
+
+.bg-gold {
+  background-color: var(--gold);
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
