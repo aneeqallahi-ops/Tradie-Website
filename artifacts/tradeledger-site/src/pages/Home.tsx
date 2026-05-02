@@ -477,7 +477,6 @@ export default function Home() {
                     to="/tax-survival-pack"
                     className="group inline-flex items-center justify-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold pl-7 pr-2 py-2.5 rounded-full hover:bg-white transition-colors hover:shadow-2xl hover:shadow-[#CDAB30]/30"
                     data-testid="button-hero-primary"
-                    data-cursor-label="Get"
                   >
                     <span className="text-[15px]">Get the Tax Survival Pack</span>
                     <span className="w-9 h-9 rounded-full bg-[#001232] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
@@ -490,7 +489,6 @@ export default function Home() {
                     to="/contact"
                     className="inline-flex items-center justify-center gap-2 bg-white/5 text-white font-medium px-6 py-3.5 rounded-full hover:bg-white/10 transition-colors border border-white/15 backdrop-blur-sm text-[15px]"
                     data-testid="button-hero-secondary"
-                    data-cursor-label="Talk"
                   >
                     Book a call with a CPA
                   </Link>
@@ -646,47 +644,6 @@ export default function Home() {
                   >
                     <span className="w-1 h-1 rounded-full bg-[#CDAB30]" />
                     {t}
-                  </span>
-                ))
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* KINETIC TYPOGRAPHY: oversized scrolling statement */}
-      <section className="relative bg-[#001232] py-16 lg:py-24 overflow-hidden border-t border-white/5">
-        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(205,171,48,0.08), transparent)" }} />
-        <div className="relative space-y-3 lg:space-y-5" data-cursor="text">
-          <div className="overflow-hidden" style={{ maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)" }}>
-            <motion.div
-              className="flex gap-12 whitespace-nowrap font-display text-[14vw] lg:text-[10vw] xl:text-[9rem] leading-[0.9] tracking-[-0.04em] text-white"
-              animate={prefersReducedMotion ? undefined : { x: ["0%", "-50%"] }}
-              transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
-              style={{ willChange: "transform" }}
-            >
-              {[...Array(2)].flatMap((_, dup) => (
-                ["Tax handled.", "BAS sorted.", "Books done.", "Logbook live.", "CPA on call."].map((t, i) => (
-                  <span key={`${dup}-${i}`} className="inline-flex items-center gap-12">
-                    <em className="italic text-[#CDAB30] font-normal">{t}</em>
-                    <span className="text-white/15">·</span>
-                  </span>
-                ))
-              ))}
-            </motion.div>
-          </div>
-          <div className="overflow-hidden" style={{ maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)" }}>
-            <motion.div
-              className="flex gap-12 whitespace-nowrap font-display text-[14vw] lg:text-[10vw] xl:text-[9rem] leading-[0.9] tracking-[-0.04em] text-white/15"
-              animate={prefersReducedMotion ? undefined : { x: ["-50%", "0%"] }}
-              transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-              style={{ willChange: "transform" }}
-            >
-              {[...Array(2)].flatMap((_, dup) => (
-                ["Built for tradies.", "Backed by CPAs.", "Made in Australia.", "Run on real numbers."].map((t, i) => (
-                  <span key={`${dup}-${i}`} className="inline-flex items-center gap-12">
-                    <span>{t}</span>
-                    <span className="text-[#CDAB30]/40">·</span>
                   </span>
                 ))
               ))}
