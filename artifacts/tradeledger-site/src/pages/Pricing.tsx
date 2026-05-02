@@ -123,7 +123,7 @@ function ROICalculator() {
   const breakEvenDays = Math.ceil((monthlyCost / potentialSaving) * 365);
 
   return (
-    <div className="bg-[#001232] rounded-2xl p-8 text-white">
+    <div className="bg-[#001232] rounded-lg p-8 text-white">
       <h3 className="font-display text-2xl mb-2">ROI Calculator</h3>
       <p className="text-white/50 text-sm mb-6">Tell us your monthly turnover. We'll tell you what TradeLedger pays for itself in.</p>
 
@@ -185,7 +185,7 @@ export default function Pricing() {
               All prices in AUD, GST-inclusive. Cancel anytime. No lock-in contracts.
             </p>
             {/* Toggle */}
-            <div className="inline-flex items-center gap-4 bg-white/10 rounded-2xl p-1.5">
+            <div className="inline-flex items-center gap-4 bg-white/10 rounded-lg p-1.5">
               <button
                 onClick={() => setAnnual(false)}
                 className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${!annual ? "bg-[#CDAB30] text-[#001232]" : "text-white/60 hover:text-white"}`}
@@ -212,7 +212,7 @@ export default function Pricing() {
             {tiers.map((tier, i) => (
               <FadeIn key={tier.name} delay={i * 0.08}>
                 <div
-                  className={`relative rounded-2xl p-6 border h-full flex flex-col transition-all hover:-translate-y-1 hover:shadow-xl ${
+                  className={`relative rounded-lg p-6 border h-full flex flex-col transition-all hover:-translate-y-1 hover:shadow-xl ${
                     tier.highlighted
                       ? "border-[#CDAB30] bg-[#001232] text-white shadow-xl"
                       : "border-[#E8E3DC] bg-white"
@@ -283,7 +283,7 @@ export default function Pricing() {
             <h2 className="font-display text-3xl text-[#1A1A1A] mb-10 text-center">Full feature comparison</h2>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <div className="overflow-x-auto rounded-2xl border border-[#E8E3DC]">
+            <div className="overflow-x-auto rounded-lg border border-[#E8E3DC]">
               <table className="w-full">
                 <thead>
                   <tr className="bg-[#F2EDE8] border-b border-[#E8E3DC]">
@@ -330,7 +330,7 @@ export default function Pricing() {
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16">
             <FadeIn>
-              <div className="bg-white rounded-2xl p-8 border border-[#E8E3DC] text-center hover:shadow-lg hover:-translate-y-1 transition-all">
+              <div className="bg-white rounded-lg p-8 border border-[#E8E3DC] text-center hover:shadow-lg hover:-translate-y-1 transition-all">
                 <div className="font-display text-5xl font-bold text-[#CDAB30] mb-2">$99</div>
                 <div className="font-semibold text-[#1A1A1A] text-lg mb-2">BAS Lodgment</div>
                 <p className="text-[#1A1A1A]/60 text-sm mb-6">CPA prepares and lodges your BAS with the ATO. Includes review and confirmation.</p>
@@ -340,7 +340,7 @@ export default function Pricing() {
               </div>
             </FadeIn>
             <FadeIn delay={0.1}>
-              <div className="bg-white rounded-2xl p-8 border border-[#E8E3DC] text-center hover:shadow-lg hover:-translate-y-1 transition-all">
+              <div className="bg-white rounded-lg p-8 border border-[#E8E3DC] text-center hover:shadow-lg hover:-translate-y-1 transition-all">
                 <div className="font-display text-5xl font-bold text-[#CDAB30] mb-2">$285</div>
                 <div className="font-semibold text-[#1A1A1A] text-lg mb-2">Tax Return</div>
                 <p className="text-[#1A1A1A]/60 text-sm mb-6">Individual tax return lodgment by a registered CPA. Sole trader schedules included.</p>
@@ -363,7 +363,7 @@ export default function Pricing() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h2 className="font-display text-5xl text-white mb-6">Start free. Upgrade when you're ready.</h2>
-            <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg" data-testid="button-pricing-bottom-cta">
+            <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-lg hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg" data-testid="button-pricing-bottom-cta">
               Get started — it's free <ArrowRight className="w-5 h-5" />
             </Link>
           </FadeIn>

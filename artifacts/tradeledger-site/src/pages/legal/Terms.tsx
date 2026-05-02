@@ -110,7 +110,7 @@ export default function Terms() {
 
       <section className="py-16 bg-[#F2EDE8]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl p-6 border border-[#E8E3DC] mb-10">
+          <div className="bg-white rounded-lg p-6 border border-[#E8E3DC] mb-10">
             <h3 className="font-semibold text-[#1A1A1A] mb-3 text-sm">Contents</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
               {sections.map((s, i) => (
@@ -128,7 +128,7 @@ export default function Terms() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.03 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 border border-[#E8E3DC]"
+                className="bg-white rounded-lg p-8 border border-[#E8E3DC]"
               >
                 <h2 className="font-display text-xl text-[#1A1A1A] mb-4">{s.title}</h2>
                 <div className="text-[#1A1A1A]/70 text-sm leading-relaxed whitespace-pre-line">{s.content}</div>

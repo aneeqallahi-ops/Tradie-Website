@@ -165,7 +165,7 @@ export default function Product() {
             </p>
             <Link
               to="/pricing"
-              className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold px-8 py-4 rounded-2xl hover:bg-[#B8961F] transition-all hover:-translate-y-0.5 hover:shadow-xl"
+              className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold px-8 py-4 rounded-lg hover:bg-[#B8961F] transition-all hover:-translate-y-0.5 hover:shadow-xl"
               data-testid="button-product-cta"
             >
               See pricing <ArrowRight className="w-5 h-5" />
@@ -204,7 +204,7 @@ export default function Product() {
               </FadeIn>
               <FadeIn delay={0.15}>
                 <div className={`order-1 ${i % 2 === 0 ? "" : "lg:order-2"} flex justify-center`}>
-                  <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl border border-[#E8E3DC] overflow-hidden">
+                  <div className="w-full max-w-sm bg-white rounded-lg shadow-xl border border-[#E8E3DC] overflow-hidden">
                     <div className="bg-[#1A1A1A] px-4 py-3 flex items-center gap-1.5">
                       <div className="w-3 h-3 rounded-full bg-red-400" />
                       <div className="w-3 h-3 rounded-full bg-yellow-400" />
@@ -212,7 +212,7 @@ export default function Product() {
                       <span className="ml-3 text-white/40 text-xs">{feature.name}</span>
                     </div>
                     <div className="p-6 bg-[#F2EDE8] flex flex-col items-center justify-center min-h-48">
-                      <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ backgroundColor: feature.color }}>
+                      <div className="w-16 h-16 rounded-lg flex items-center justify-center mb-4" style={{ backgroundColor: feature.color }}>
                         <feature.icon className="w-8 h-8 text-white" />
                       </div>
                       <div className="font-display text-xl font-bold text-[#1A1A1A] text-center mb-2">{feature.name}</div>
@@ -233,10 +233,10 @@ export default function Product() {
             <h2 className="font-display text-5xl text-white mb-6">Ready to see it working for your business?</h2>
             <p className="text-white/80 text-xl mb-10">Start free. No credit card required. Takes 3 minutes to set up.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5" data-testid="button-product-bottom-cta">
+              <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-lg hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5" data-testid="button-product-bottom-cta">
                 Get started free <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link to="/pricing" className="inline-flex items-center justify-center gap-2 bg-white/20 text-white font-bold px-10 py-5 rounded-2xl hover:bg-white/30 transition-all border border-white/30" data-testid="button-product-pricing">
+              <Link to="/pricing" className="inline-flex items-center justify-center gap-2 bg-white/20 text-white font-bold px-10 py-5 rounded-lg hover:bg-white/30 transition-all border border-white/30" data-testid="button-product-pricing">
                 See pricing
               </Link>
             </div>

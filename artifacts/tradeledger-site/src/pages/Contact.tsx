@@ -64,7 +64,7 @@ export default function Contact() {
               <div className="grid grid-cols-1 lg:grid-cols-5">
                 {/* Left panel */}
                 <div className="lg:col-span-2 p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-white/10">
-                  <div className="w-12 h-12 bg-[#CDAB30] rounded-2xl flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 bg-[#CDAB30] rounded-lg flex items-center justify-center mb-6">
                     <CalendarDays className="w-6 h-6 text-[#001232]" />
                   </div>
                   <h2 className="font-display text-3xl text-white mb-3">Book a free call</h2>
@@ -165,7 +165,7 @@ export default function Contact() {
             <div className="lg:col-span-1 space-y-8">
               {/* Contact details */}
               <FadeIn>
-                <div className="bg-white rounded-2xl p-6 border border-[#E8E3DC]">
+                <div className="bg-white rounded-lg p-6 border border-[#E8E3DC]">
                   <h3 className="font-display text-xl text-[#1A1A1A] mb-5">GBS Accountants Sydney</h3>
                   <div className="space-y-4">
                     {contactMethods.map(({ icon: Icon, label, value }) => (
@@ -185,7 +185,7 @@ export default function Contact() {
 
               {/* What type of call? */}
               <FadeIn delay={0.1}>
-                <div className="bg-white rounded-2xl p-6 border border-[#E8E3DC]">
+                <div className="bg-white rounded-lg p-6 border border-[#E8E3DC]">
                   <h3 className="font-semibold text-[#1A1A1A] mb-4">What brings you here?</h3>
                   <div className="space-y-2">
                     {callTypes.map(ct => (
@@ -212,7 +212,7 @@ export default function Contact() {
 
               {/* GBS lockup */}
               <FadeIn delay={0.15}>
-                <div className="bg-[#001232] rounded-2xl p-6">
+                <div className="bg-[#001232] rounded-lg p-6">
                   <img
                     src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
                     alt="GBS Accountants"
@@ -231,7 +231,7 @@ export default function Contact() {
             <div className="lg:col-span-2">
               <FadeIn delay={0.1}>
                 {submitted ? (
-                  <div className="bg-white rounded-2xl p-12 border border-[#E8E3DC] text-center">
+                  <div className="bg-white rounded-lg p-12 border border-[#E8E3DC] text-center">
                     <div className="w-16 h-16 bg-[#CDAB30] rounded-full flex items-center justify-center mx-auto mb-5">
                       <Check className="w-8 h-8 text-white" />
                     </div>
@@ -244,7 +244,7 @@ export default function Contact() {
                     </p>
                   </div>
                 ) : (
-                  <div className="bg-white rounded-2xl p-8 border border-[#E8E3DC]">
+                  <div className="bg-white rounded-lg p-8 border border-[#E8E3DC]">
                     <h2 className="font-display text-2xl text-[#1A1A1A] mb-1">Send us a message</h2>
                     <p className="text-[#1A1A1A]/50 text-sm mb-6">A CPA will respond within one business day.</p>
 

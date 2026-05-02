@@ -94,7 +94,7 @@ export default function ArticleDetail() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <div className="bg-white rounded-2xl p-10 border border-[#E8E3DC]" data-testid="article-body">
+            <div className="bg-white rounded-lg p-10 border border-[#E8E3DC]" data-testid="article-body">
               <div className="space-y-4">
                 {article.body.split("\n\n").map((para, i) => {
                   if (para.startsWith("**") && para.endsWith("**")) {
@@ -149,7 +149,7 @@ export default function ArticleDetail() {
                   <Link
                     key={related.slug}
                     to={`/resources/${related.slug}`}
-                    className="bg-white rounded-2xl p-6 border border-[#E8E3DC] hover:shadow-lg hover:-translate-y-1 transition-all group"
+                    className="bg-white rounded-lg p-6 border border-[#E8E3DC] hover:shadow-lg hover:-translate-y-1 transition-all group"
                     data-testid={`link-related-${related.slug}`}
                   >
                     <span

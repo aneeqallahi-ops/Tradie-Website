@@ -3,21 +3,6 @@ import { Link } from "react-router-dom";
 import { motion, useInView, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, Star, Shield, Clock, TrendingUp, FileText, Truck, BarChart2, Briefcase, X } from "lucide-react";
 
-function useCountUp(target: number, duration: number = 2000, start: boolean = false) {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (!start) return;
-    let startTime: number;
-    const step = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      setCount(Math.floor(progress * target));
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }, [target, duration, start]);
-  return count;
-}
 
 function DashboardMockup() {
   const [tick, setTick] = useState(0);
@@ -30,7 +15,7 @@ function DashboardMockup() {
   const daysLeft = 28 - (tick % 28);
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-[#E8E3DC] w-full max-w-sm">
+    <div className="bg-white rounded-lg shadow-2xl overflow-hidden border border-[#E8E3DC] w-full max-w-sm">
       {/* App bar */}
       <div className="bg-[#1A1A1A] px-4 py-3 flex items-center gap-2">
         <div className="w-3 h-3 rounded-full bg-red-400" />
@@ -218,7 +203,7 @@ function ProblemCard({ problem, index }: { problem: typeof problems[0]; index: n
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
-      className="bg-[#F2EDE8] rounded-2xl p-8 border border-[#E8E3DC] group hover:border-[#CDAB30]/30 hover:shadow-lg transition-all"
+      className="bg-[#F2EDE8] rounded-lg p-8 border border-[#E8E3DC] group hover:border-[#CDAB30]/30 hover:shadow-lg transition-all"
       data-testid={`card-problem-${index}`}
     >
       <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ backgroundColor: problem.color + "15" }}>
@@ -262,7 +247,7 @@ function TestimonialCarousel() {
               className="flex-none w-full md:w-[calc(50%-12px)]"
             >
               <div
-                className="bg-white rounded-2xl p-8 border border-[#E8E3DC] h-full"
+                className="bg-white rounded-lg p-8 border border-[#E8E3DC] h-full"
                 data-testid={`card-testimonial-${i}`}
               >
                 <div className="flex mb-4 gap-1">
@@ -345,7 +330,6 @@ function FadeInSection({ children, delay = 0 }: { children: React.ReactNode; del
 
 export default function Home() {
   const [activeScreen, setActiveScreen] = useState(0);
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -403,7 +387,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   to="/tax-survival-pack"
-                  className="inline-flex items-center justify-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold px-8 py-4 rounded-2xl hover:bg-[#B8961F] transition-all hover:shadow-xl hover:shadow-orange-900/30 hover:-translate-y-0.5 text-lg"
+                  className="inline-flex items-center justify-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold px-8 py-4 rounded-lg hover:bg-[#B8961F] transition-all hover:shadow-xl hover:shadow-orange-900/30 hover:-translate-y-0.5 text-lg"
                   data-testid="button-hero-primary"
                 >
                   Get the Tax Survival Pack
@@ -411,7 +395,7 @@ export default function Home() {
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 bg-white/10 text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white/20 transition-all border border-white/20 text-lg"
+                  className="inline-flex items-center justify-center gap-2 bg-white/10 text-white font-semibold px-8 py-4 rounded-lg hover:bg-white/20 transition-all border border-white/20 text-lg"
                   data-testid="button-hero-secondary"
                 >
                   Book a call with a CPA
@@ -495,7 +479,7 @@ export default function Home() {
           </FadeInSection>
 
           <FadeInSection delay={0.2}>
-            <div className="bg-white rounded-2xl border border-[#E8E3DC] overflow-hidden shadow-sm">
+            <div className="bg-white rounded-lg border border-[#E8E3DC] overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
@@ -574,7 +558,7 @@ export default function Home() {
               {/* Right mockup */}
               <div className="flex justify-center">
                 <div className="bg-[#1A1A1A] rounded-3xl p-2 shadow-2xl border border-white/10 w-72">
-                  <div className="bg-[#F2EDE8] rounded-2xl overflow-hidden" style={{ height: 480 }}>
+                  <div className="bg-[#F2EDE8] rounded-lg overflow-hidden" style={{ height: 480 }}>
                     <div className="bg-[#001232] px-4 py-3 flex items-center gap-1.5">
                       <div className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
                       <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/70" />
@@ -593,7 +577,7 @@ export default function Home() {
                           const Icon = productScreens[activeScreen].icon;
                           return (
                             <div className="text-center">
-                              <div className="w-16 h-16 rounded-2xl bg-[#CDAB30] flex items-center justify-center mx-auto mb-4">
+                              <div className="w-16 h-16 rounded-lg bg-[#CDAB30] flex items-center justify-center mx-auto mb-4">
                                 <Icon className="w-8 h-8 text-white" />
                               </div>
                               <div className="font-display text-xl font-bold text-[#1A1A1A] mb-2">{productScreens[activeScreen].label}</div>
@@ -661,8 +645,8 @@ export default function Home() {
               </div>
             </FadeInSection>
             <FadeInSection delay={0.2}>
-              <div className="bg-white rounded-2xl p-8 border border-[#E8E3DC] shadow-sm">
-                <div className="w-16 h-16 bg-[#001232] rounded-2xl flex items-center justify-center mb-4">
+              <div className="bg-white rounded-lg p-8 border border-[#E8E3DC] shadow-sm">
+                <div className="w-16 h-16 bg-[#001232] rounded-lg flex items-center justify-center mb-4">
                   <span className="text-[#CDAB30] font-display text-xl font-bold">CPA</span>
                 </div>
                 <h3 className="font-display text-xl font-bold text-[#1A1A1A] mb-1">Senior CPA, GBS Accountants</h3>
@@ -696,7 +680,7 @@ export default function Home() {
             {pricingTiers.map((tier, i) => (
               <FadeInSection key={tier.name} delay={i * 0.1}>
                 <div
-                  className={`relative rounded-2xl p-6 border h-full flex flex-col transition-all hover:-translate-y-1 hover:shadow-xl ${
+                  className={`relative rounded-lg p-6 border h-full flex flex-col transition-all hover:-translate-y-1 hover:shadow-xl ${
                     tier.highlighted
                       ? "border-[#CDAB30] bg-[#001232] text-white shadow-xl shadow-orange-900/20"
                       : "border-[#E8E3DC] bg-[#F2EDE8]"
@@ -744,7 +728,7 @@ export default function Home() {
 
           {/* À la carte strip */}
           <FadeInSection delay={0.3}>
-            <div className="bg-[#F2EDE8] rounded-2xl p-6 border border-[#E8E3DC] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-[#F2EDE8] rounded-lg p-6 border border-[#E8E3DC] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h4 className="font-semibold text-[#1A1A1A] mb-1">Need just one service? Pay as you go.</h4>
                 <p className="text-[#1A1A1A]/60 text-sm">No subscription required for one-off jobs.</p>
@@ -787,7 +771,7 @@ export default function Home() {
               </div>
             </FadeInSection>
             <FadeInSection delay={0.2}>
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
+              <div className="bg-white/5 border border-white/10 rounded-lg p-8">
                 <h3 className="font-display text-2xl text-white mb-2">Get it free</h3>
                 <p className="text-white/50 text-sm mb-6">No spam. Unsubscribe any time. Delivered over 5 days.</p>
                 {submitted ? (
@@ -850,7 +834,7 @@ export default function Home() {
           <div className="space-y-3">
             {faqs.map((faq, i) => (
               <FadeInSection key={faq.q} delay={i * 0.05}>
-                <div className="border border-[#E8E3DC] rounded-2xl overflow-hidden" data-testid={`faq-item-${i}`}>
+                <div className="border border-[#E8E3DC] rounded-lg overflow-hidden" data-testid={`faq-item-${i}`}>
                   <button
                     className="w-full flex items-center justify-between px-6 py-5 text-left bg-[#F2EDE8] hover:bg-[#EDE8E2] transition-colors"
                     onClick={() => setActiveFaq(activeFaq === i ? null : i)}
@@ -894,7 +878,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/tax-survival-pack"
-                className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:shadow-xl hover:-translate-y-0.5 text-lg"
+                className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-lg hover:bg-[#F2EDE8] transition-all hover:shadow-xl hover:-translate-y-0.5 text-lg"
                 data-testid="button-final-cta-primary"
               >
                 Get the Tax Survival Pack
@@ -902,7 +886,7 @@ export default function Home() {
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-white/20 text-white font-bold px-10 py-5 rounded-2xl hover:bg-white/30 transition-all border border-white/30 text-lg"
+                className="inline-flex items-center justify-center gap-2 bg-white/20 text-white font-bold px-10 py-5 rounded-lg hover:bg-white/30 transition-all border border-white/30 text-lg"
                 data-testid="button-final-cta-secondary"
               >
                 Book a CPA call

@@ -76,7 +76,7 @@ export default function Resources() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {featured.map((article, i) => (
                   <FadeIn key={article.id} delay={i * 0.1}>
-                    <div className="bg-white rounded-2xl overflow-hidden border border-[#E8E3DC] hover:shadow-xl hover:-translate-y-1 transition-all group" data-testid={`card-article-featured-${i}`}>
+                    <div className="bg-white rounded-lg overflow-hidden border border-[#E8E3DC] hover:shadow-xl hover:-translate-y-1 transition-all group" data-testid={`card-article-featured-${i}`}>
                       <div className="bg-[#001232] px-6 py-8 relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-[#CDAB30]/20 rounded-full -translate-y-1/2 translate-x-1/2" />
                         <span
@@ -115,7 +115,7 @@ export default function Resources() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {rest.map((article, i) => (
                   <FadeIn key={article.id} delay={i * 0.07}>
-                    <div className="bg-white rounded-2xl p-6 border border-[#E8E3DC] hover:shadow-lg hover:-translate-y-1 transition-all h-full flex flex-col group" data-testid={`card-article-${i}`}>
+                    <div className="bg-white rounded-lg p-6 border border-[#E8E3DC] hover:shadow-lg hover:-translate-y-1 transition-all h-full flex flex-col group" data-testid={`card-article-${i}`}>
                       <div className="flex items-center gap-2 mb-4">
                         <span
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold text-white"
@@ -161,7 +161,7 @@ export default function Resources() {
           <FadeIn>
             <h2 className="font-display text-4xl text-white mb-4">Get our best content in your inbox</h2>
             <p className="text-white/60 mb-8">Five days. Five of our most important tax lessons for Australian tradies. Free.</p>
-            <Link to="/tax-survival-pack" className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-bold px-10 py-5 rounded-2xl hover:bg-[#B8961F] transition-all hover:-translate-y-0.5" data-testid="button-resources-cta">
+            <Link to="/tax-survival-pack" className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-bold px-10 py-5 rounded-lg hover:bg-[#B8961F] transition-all hover:-translate-y-0.5" data-testid="button-resources-cta">
               Get the Tax Survival Pack <ArrowRight className="w-5 h-5" />
             </Link>
           </FadeIn>

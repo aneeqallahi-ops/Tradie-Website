@@ -144,7 +144,7 @@ export default function Privacy() {
       <section className="py-16 bg-[#F2EDE8]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Jump links */}
-          <div className="bg-white rounded-2xl p-6 border border-[#E8E3DC] mb-10">
+          <div className="bg-white rounded-lg p-6 border border-[#E8E3DC] mb-10">
             <h3 className="font-semibold text-[#1A1A1A] mb-3 text-sm">Contents</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
               {sections.map((s, i) => (
@@ -168,7 +168,7 @@ export default function Privacy() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.03 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 border border-[#E8E3DC]"
+                className="bg-white rounded-lg p-8 border border-[#E8E3DC]"
               >
                 <h2 className="font-display text-xl text-[#1A1A1A] mb-4">{s.title}</h2>
                 <div className="text-[#1A1A1A]/70 text-sm leading-relaxed whitespace-pre-line">{s.content}</div>
@@ -176,7 +176,7 @@ export default function Privacy() {
             ))}
           </div>
 
-          <div className="mt-10 p-6 bg-[#001232] rounded-2xl text-white/60 text-sm">
+          <div className="mt-10 p-6 bg-[#001232] rounded-lg text-white/60 text-sm">
             <p className="font-semibold text-white mb-1">Contact our Privacy Officer</p>
             <p>GBS Accountants Pty Ltd &mdash; Level 1, 123 George Street, Sydney NSW 2000</p>
             <p>privacy@tradeledger.com.au &mdash; (02) 0000 0000</p>

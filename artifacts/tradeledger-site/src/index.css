@@ -88,9 +88,9 @@
   --muted: 30 26% 90%;
   --muted-foreground: 0 0% 40%;
 
-  /* TradeLedger orange accent */
-  --accent: 24 92% 47%; /* #E8610A */
-  --accent-foreground: 0 0% 100%;
+  /* TradeLedger gold accent */
+  --accent: 44 72% 49%; /* #CDAB30 */
+  --accent-foreground: 220 95% 10%; /* #001232 navy */
 
   --destructive: 0 74% 42%;
   --destructive-foreground: 0 0% 100%;

@@ -117,7 +117,7 @@ export default function TaxSurvivalPack() {
 
             {/* Form */}
             <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
-              <div className="bg-white rounded-2xl p-8 shadow-2xl">
+              <div className="bg-white rounded-lg p-8 shadow-2xl">
                 {submitted ? (
                   <div className="text-center py-8">
                     <div className="w-16 h-16 bg-[#CDAB30] rounded-full flex items-center justify-center mx-auto mb-4">
@@ -211,7 +211,7 @@ export default function TaxSurvivalPack() {
           <div className="space-y-6">
             {days.map((d, i) => (
               <FadeIn key={d.day} delay={i * 0.08}>
-                <div className="bg-white rounded-2xl border border-[#E8E3DC] overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all" data-testid={`card-day-${d.day}`}>
+                <div className="bg-white rounded-lg border border-[#E8E3DC] overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all" data-testid={`card-day-${d.day}`}>
                   <div className="grid grid-cols-1 md:grid-cols-4">
                     <div className="bg-[#001232] p-6 flex flex-col justify-between">
                       <div>
@@ -243,7 +243,7 @@ export default function TaxSurvivalPack() {
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <div className="bg-[#F2EDE8] rounded-2xl p-8 border border-[#E8E3DC]">
+            <div className="bg-[#F2EDE8] rounded-lg p-8 border border-[#E8E3DC]">
               <h3 className="font-display text-2xl text-[#1A1A1A] mb-6 text-center">Our promises to you</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {guarantees.map(({ icon: Icon, text }) => (
@@ -268,7 +268,7 @@ export default function TaxSurvivalPack() {
             <p className="text-white/80 mb-8">It's free. It takes 30 seconds to sign up. And if Day 1 isn't useful, unsubscribe before Day 2 arrives.</p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="inline-flex items-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg"
+              className="inline-flex items-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-lg hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg"
               data-testid="button-survival-scroll-top"
             >
               Get the pack — it's free <ArrowRight className="w-5 h-5" />

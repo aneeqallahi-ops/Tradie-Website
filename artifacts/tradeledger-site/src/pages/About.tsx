@@ -73,7 +73,7 @@ export default function About() {
               </p>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
+              <div className="bg-white/5 border border-white/10 rounded-lg p-8">
                 <img
                   src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
                   alt="GBS Accountants"
@@ -179,9 +179,9 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {team.map((member, i) => (
               <FadeIn key={member.name} delay={i * 0.1}>
-                <div className="bg-[#F2EDE8] rounded-2xl p-8 border border-[#E8E3DC] hover:shadow-lg hover:-translate-y-1 transition-all" data-testid={`card-team-${i}`}>
+                <div className="bg-[#F2EDE8] rounded-lg p-8 border border-[#E8E3DC] hover:shadow-lg hover:-translate-y-1 transition-all" data-testid={`card-team-${i}`}>
                   <div className="flex items-start gap-5 mb-5">
-                    <div className="w-16 h-16 rounded-2xl bg-[#001232] flex items-center justify-center text-white font-display text-xl font-bold flex-shrink-0">
+                    <div className="w-16 h-16 rounded-lg bg-[#001232] flex items-center justify-center text-white font-display text-xl font-bold flex-shrink-0">
                       {member.initials}
                     </div>
                     <div>
@@ -208,7 +208,7 @@ export default function About() {
           <FadeIn>
             <h2 className="font-display text-5xl text-white mb-6">Work with an accounting firm<br />that built the software.</h2>
             <p className="text-white/60 text-xl mb-10">Book a call with one of our CPAs. No obligation. Just a straight conversation about your business.</p>
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-bold px-10 py-5 rounded-2xl hover:bg-[#B8961F] transition-all hover:-translate-y-0.5 hover:shadow-xl text-lg" data-testid="button-about-cta">
+            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-bold px-10 py-5 rounded-lg hover:bg-[#B8961F] transition-all hover:-translate-y-0.5 hover:shadow-xl text-lg" data-testid="button-about-cta">
               Book a call with a CPA <ArrowRight className="w-5 h-5" />
             </Link>
           </FadeIn>
