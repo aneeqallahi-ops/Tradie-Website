@@ -62,10 +62,10 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">About TradeLedger</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">About TradeLedger</p>
               <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">
                 We're not a startup.<br />
-                <span className="text-[#E8610A]">We're accountants</span><br />
+                <span className="text-[#CDAB30]">We're accountants</span><br />
                 who wrote code.
               </h1>
               <p className="text-white/60 text-xl leading-relaxed">
@@ -88,7 +88,7 @@ export default function About() {
                     { icon: Award, label: "Tax Agent Reg.", value: "00000000" },
                   ].map(({ icon: Icon, label, value }) => (
                     <div key={label} className="bg-white/5 rounded-xl p-4">
-                      <Icon className="w-5 h-5 text-[#E8610A] mb-2" />
+                      <Icon className="w-5 h-5 text-[#CDAB30] mb-2" />
                       <div className="text-white/40 text-xs mb-1">{label}</div>
                       <div className="text-white font-semibold">{value}</div>
                     </div>
@@ -104,7 +104,7 @@ export default function About() {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">The origin story</p>
+            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">The origin story</p>
             <h2 className="font-display text-4xl text-[#1A1A1A] mb-8">We built the tool we wished existed.</h2>
           </FadeIn>
           <div className="space-y-6 text-[#1A1A1A]/70 leading-relaxed text-lg">
@@ -142,7 +142,7 @@ export default function About() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-3">Our journey</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-3">Our journey</p>
               <h2 className="font-display text-4xl text-[#1A1A1A]">20 years in the making</h2>
             </div>
           </FadeIn>
@@ -152,7 +152,7 @@ export default function About() {
               {timeline.map((item, i) => (
                 <FadeIn key={item.year} delay={i * 0.08}>
                   <div className="flex gap-6 items-start">
-                    <div className="w-12 h-12 rounded-full bg-[#E8610A] flex items-center justify-center flex-shrink-0 z-10">
+                    <div className="w-12 h-12 rounded-full bg-[#CDAB30] flex items-center justify-center flex-shrink-0 z-10">
                       <span className="text-white text-xs font-bold">{item.year.slice(2)}</span>
                     </div>
                     <div className="bg-white rounded-xl p-5 border border-[#E8E3DC] flex-1 hover:shadow-md transition-all">
@@ -172,7 +172,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-3">The team</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-3">The team</p>
               <h2 className="font-display text-4xl text-[#1A1A1A]">Real CPAs. Real accountability.</h2>
             </div>
           </FadeIn>
@@ -186,7 +186,7 @@ export default function About() {
                     </div>
                     <div>
                       <div className="font-display text-xl font-bold text-[#1A1A1A]">{member.name}</div>
-                      <div className="text-[#E8610A] text-sm font-medium mt-0.5">{member.role}</div>
+                      <div className="text-[#CDAB30] text-sm font-medium mt-0.5">{member.role}</div>
                     </div>
                   </div>
                   <p className="text-[#1A1A1A]/60 text-sm leading-relaxed mb-4">{member.bio}</p>
@@ -208,7 +208,7 @@ export default function About() {
           <FadeIn>
             <h2 className="font-display text-5xl text-white mb-6">Work with an accounting firm<br />that built the software.</h2>
             <p className="text-white/60 text-xl mb-10">Book a call with one of our CPAs. No obligation. Just a straight conversation about your business.</p>
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#E8610A] text-white font-bold px-10 py-5 rounded-2xl hover:bg-[#C9520A] transition-all hover:-translate-y-0.5 hover:shadow-xl text-lg" data-testid="button-about-cta">
+            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-bold px-10 py-5 rounded-2xl hover:bg-[#B8961F] transition-all hover:-translate-y-0.5 hover:shadow-xl text-lg" data-testid="button-about-cta">
               Book a call with a CPA <ArrowRight className="w-5 h-5" />
             </Link>
           </FadeIn>

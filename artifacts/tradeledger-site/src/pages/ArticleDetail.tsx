@@ -16,7 +16,7 @@ export default function ArticleDetail() {
           <p className="text-[#1A1A1A]/60 mb-8">This article doesn't exist or may have been removed.</p>
           <Link
             to="/resources"
-            className="inline-flex items-center gap-2 bg-[#E8610A] text-white font-semibold px-8 py-4 rounded-xl hover:bg-[#C9520A] transition-colors"
+            className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold px-8 py-4 rounded-xl hover:bg-[#B8961F] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Resources
@@ -95,18 +95,37 @@ export default function ArticleDetail() {
             transition={{ duration: 0.6, delay: 0.15 }}
           >
             <div className="bg-white rounded-2xl p-10 border border-[#E8E3DC]" data-testid="article-body">
-              <div className="prose prose-lg max-w-none">
-                <p className="text-[#1A1A1A]/80 leading-relaxed text-lg">
-                  {article.summary}
-                </p>
+              <div className="space-y-4">
+                {article.body.split("\n\n").map((para, i) => {
+                  if (para.startsWith("**") && para.endsWith("**")) {
+                    return (
+                      <h2 key={i} className="font-display text-xl text-[#001232] pt-4">
+                        {para.replace(/\*\*/g, "")}
+                      </h2>
+                    );
+                  }
+                  const parts = para.split(/(\*\*[^*]+\*\*)/g);
+                  return (
+                    <p key={i} className="text-[#1A1A1A]/80 leading-relaxed">
+                      {parts.map((part, j) =>
+                        part.startsWith("**") && part.endsWith("**") ? (
+                          <strong key={j} className="font-semibold text-[#1A1A1A]">
+                            {part.replace(/\*\*/g, "")}
+                          </strong>
+                        ) : (
+                          part
+                        )
+                      )}
+                    </p>
+                  );
+                })}
                 <div className="mt-8 pt-8 border-t border-[#E8E3DC] bg-[#F2EDE8] rounded-xl p-6">
-                  <p className="text-sm font-semibold text-[#001232] mb-2">Full article coming soon</p>
                   <p className="text-sm text-[#1A1A1A]/60">
-                    Our CPAs are writing the full version of this article. Sign up for the Tax Survival Pack to be notified when it goes live.
+                    Sign up for the Tax Survival Pack to be notified when the full version goes live.
                   </p>
                   <Link
                     to="/tax-survival-pack"
-                    className="inline-flex items-center gap-2 mt-4 bg-[#E8610A] text-white font-semibold px-6 py-3 rounded-xl hover:bg-[#C9520A] transition-colors text-sm"
+                    className="inline-flex items-center gap-2 mt-4 bg-[#CDAB30] text-[#001232] font-semibold px-6 py-3 rounded-xl hover:bg-[#B8961F] transition-colors text-sm"
                     data-testid="link-article-cta"
                   >
                     Get the Tax Survival Pack
@@ -139,7 +158,7 @@ export default function ArticleDetail() {
                     >
                       {related.category}
                     </span>
-                    <h3 className="font-display text-base text-[#1A1A1A] group-hover:text-[#E8610A] transition-colors mb-2 leading-snug">
+                    <h3 className="font-display text-base text-[#1A1A1A] group-hover:text-[#CDAB30] transition-colors mb-2 leading-snug">
                       {related.title}
                     </h3>
                     <div className="flex items-center gap-1 text-xs text-[#1A1A1A]/40 mt-3">

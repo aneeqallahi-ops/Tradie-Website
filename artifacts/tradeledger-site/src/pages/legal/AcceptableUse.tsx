@@ -99,7 +99,7 @@ export default function AcceptableUse() {
       <section className="bg-[#001232] py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">Legal</p>
+            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Legal</p>
             <h1 className="font-display text-5xl text-white mb-4">Acceptable Use Policy</h1>
             <p className="text-white/50 text-sm">Last updated: 1 May 2025 &mdash; TradeLedger Pty Ltd (ABN 00 000 000 000)</p>
           </motion.div>
@@ -112,7 +112,7 @@ export default function AcceptableUse() {
             <h3 className="font-semibold text-[#1A1A1A] mb-3 text-sm">Contents</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
               {sections.map((s, i) => (
-                <a key={s.title} href={`#section-${i}`} className="text-sm text-[#E8610A] hover:text-[#C9520A] py-0.5">{s.title}</a>
+                <a key={s.title} href={`#section-${i}`} className="text-sm text-[#CDAB30] hover:text-[#C9520A] py-0.5">{s.title}</a>
               ))}
             </div>
           </div>
@@ -135,8 +135,8 @@ export default function AcceptableUse() {
           </div>
 
           <div className="mt-6 flex gap-4 text-sm">
-            <Link to="/legal/privacy" className="text-[#E8610A] hover:underline" data-testid="link-legal-privacy">Privacy Policy</Link>
-            <Link to="/legal/terms" className="text-[#E8610A] hover:underline" data-testid="link-legal-terms">Terms of Service</Link>
+            <Link to="/legal/privacy" className="text-[#CDAB30] hover:underline" data-testid="link-legal-privacy">Privacy Policy</Link>
+            <Link to="/legal/terms" className="text-[#CDAB30] hover:underline" data-testid="link-legal-terms">Terms of Service</Link>
           </div>
         </div>
       </section>

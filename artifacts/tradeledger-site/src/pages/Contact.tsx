@@ -47,7 +47,7 @@ export default function Contact() {
       <section className="bg-[#001232] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">Contact</p>
+            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Contact</p>
             <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">Talk to a real CPA.</h1>
             <p className="text-white/60 text-xl max-w-2xl">
               No offshore call centres. No chatbots. Every enquiry is handled by a CPA at GBS Accountants — the firm behind TradeLedger.
@@ -119,7 +119,7 @@ export default function Contact() {
                           disabled={!isAvailable}
                           className={`aspect-square rounded-xl text-sm font-medium transition-all flex items-center justify-center
                             ${isHighlight ? "bg-[#CDAB30] text-[#001232] font-bold shadow-lg" :
-                              isAvailable ? "bg-white/10 text-white hover:bg-[#E8610A] hover:text-white" :
+                              isAvailable ? "bg-white/10 text-white hover:bg-[#CDAB30] hover:text-[#001232]" :
                               "text-white/20 cursor-default"}`}
                           data-testid={isAvailable ? `button-cal-day-${day}` : undefined}
                         >
@@ -138,7 +138,7 @@ export default function Contact() {
                           key={time}
                           className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                             i === 2
-                              ? "bg-[#E8610A] border-[#E8610A] text-white"
+                              ? "bg-[#CDAB30] border-[#CDAB30] text-white"
                               : "border-white/20 text-white hover:border-[#CDAB30] hover:text-[#CDAB30]"
                           }`}
                           data-testid={`button-timeslot-${i}`}
@@ -170,8 +170,8 @@ export default function Contact() {
                   <div className="space-y-4">
                     {contactMethods.map(({ icon: Icon, label, value }) => (
                       <div key={label} className="flex gap-3">
-                        <div className="w-9 h-9 bg-[#E8610A]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <Icon className="w-4 h-4 text-[#E8610A]" />
+                        <div className="w-9 h-9 bg-[#CDAB30]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Icon className="w-4 h-4 text-[#CDAB30]" />
                         </div>
                         <div>
                           <div className="text-xs text-[#1A1A1A]/40 font-medium uppercase tracking-wider mb-0.5">{label}</div>
@@ -194,14 +194,14 @@ export default function Contact() {
                         onClick={() => setBookingType(bookingType === ct.id ? null : ct.id)}
                         className={`w-full text-left px-4 py-3 rounded-xl border transition-all text-sm ${
                           bookingType === ct.id
-                            ? "border-[#E8610A] bg-[#E8610A]/5 text-[#1A1A1A]"
-                            : "border-[#E8E3DC] text-[#1A1A1A]/70 hover:border-[#E8610A]/40"
+                            ? "border-[#CDAB30] bg-[#CDAB30]/5 text-[#1A1A1A]"
+                            : "border-[#E8E3DC] text-[#1A1A1A]/70 hover:border-[#CDAB30]/40"
                         }`}
                         data-testid={`button-booking-type-${ct.id}`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-medium">{ct.label}</span>
-                          {bookingType === ct.id && <Check className="w-4 h-4 text-[#E8610A]" />}
+                          {bookingType === ct.id && <Check className="w-4 h-4 text-[#CDAB30]" />}
                         </div>
                         <div className="text-xs text-[#1A1A1A]/40 mt-0.5">{ct.desc}</div>
                       </button>
@@ -232,14 +232,14 @@ export default function Contact() {
               <FadeIn delay={0.1}>
                 {submitted ? (
                   <div className="bg-white rounded-2xl p-12 border border-[#E8E3DC] text-center">
-                    <div className="w-16 h-16 bg-[#E8610A] rounded-full flex items-center justify-center mx-auto mb-5">
+                    <div className="w-16 h-16 bg-[#CDAB30] rounded-full flex items-center justify-center mx-auto mb-5">
                       <Check className="w-8 h-8 text-white" />
                     </div>
                     <h3 className="font-display text-3xl text-[#1A1A1A] mb-2">We'll be in touch.</h3>
                     <p className="text-[#1A1A1A]/60 mb-3">A CPA will contact you within one business day.</p>
                     <p className="text-[#1A1A1A]/40 text-sm">
                       In the meantime, download the{" "}
-                      <a href="/tax-survival-pack" className="text-[#E8610A] underline">Tax Survival Pack</a>{" "}
+                      <a href="/tax-survival-pack" className="text-[#CDAB30] underline">Tax Survival Pack</a>{" "}
                       — it's free and takes 30 seconds to sign up.
                     </p>
                   </div>
@@ -251,26 +251,26 @@ export default function Contact() {
                     <form onSubmit={handleSubmit} className="space-y-5" data-testid="form-contact">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Full name <span className="text-[#E8610A]">*</span></label>
+                          <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Full name <span className="text-[#CDAB30]">*</span></label>
                           <input
                             type="text"
                             placeholder="Dave Hennessy"
                             value={form.name}
                             onChange={set("name")}
                             required
-                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#CDAB30] transition-colors bg-[#F2EDE8]"
                             data-testid="input-contact-name"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Email address <span className="text-[#E8610A]">*</span></label>
+                          <label className="block text-sm font-medium text-[#1A1A1A] mb-1.5">Email address <span className="text-[#CDAB30]">*</span></label>
                           <input
                             type="email"
                             placeholder="dave@hennessy-electrical.com.au"
                             value={form.email}
                             onChange={set("email")}
                             required
-                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#CDAB30] transition-colors bg-[#F2EDE8]"
                             data-testid="input-contact-email"
                           />
                         </div>
@@ -284,7 +284,7 @@ export default function Contact() {
                             placeholder="0400 000 000"
                             value={form.phone}
                             onChange={set("phone")}
-                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#CDAB30] transition-colors bg-[#F2EDE8]"
                             data-testid="input-contact-phone"
                           />
                         </div>
@@ -293,7 +293,7 @@ export default function Contact() {
                           <select
                             value={bookingType || form.type}
                             onChange={e => { set("type")(e); setBookingType(null); }}
-                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                            className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#CDAB30] transition-colors bg-[#F2EDE8]"
                             data-testid="select-contact-type"
                           >
                             <option value="">Select a topic</option>
@@ -309,14 +309,14 @@ export default function Contact() {
                           value={form.message}
                           onChange={set("message")}
                           rows={5}
-                          className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8] resize-none"
+                          className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#CDAB30] transition-colors bg-[#F2EDE8] resize-none"
                           data-testid="textarea-contact-message"
                         />
                       </div>
 
                       <button
                         type="submit"
-                        className="w-full bg-[#E8610A] text-white font-bold py-4 rounded-xl hover:bg-[#C9520A] transition-all hover:shadow-lg flex items-center justify-center gap-2"
+                        className="w-full bg-[#CDAB30] text-[#001232] font-bold py-4 rounded-xl hover:bg-[#B8961F] transition-all hover:shadow-lg flex items-center justify-center gap-2"
                         data-testid="button-contact-submit"
                       >
                         Send message <ArrowRight className="w-5 h-5" />
@@ -324,7 +324,7 @@ export default function Contact() {
 
                       <p className="text-center text-xs text-[#1A1A1A]/30">
                         By submitting this form you agree to our{" "}
-                        <a href="/legal/privacy" className="underline hover:text-[#E8610A]">Privacy Policy</a>.
+                        <a href="/legal/privacy" className="underline hover:text-[#CDAB30]">Privacy Policy</a>.
                         We never share your details with third parties.
                       </p>
                     </form>

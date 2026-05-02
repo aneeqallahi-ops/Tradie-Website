@@ -134,7 +134,7 @@ export default function Privacy() {
       <section className="bg-[#001232] py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">Legal</p>
+            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Legal</p>
             <h1 className="font-display text-5xl text-white mb-4">Privacy Policy</h1>
             <p className="text-white/50 text-sm">Last updated: 1 May 2025 &mdash; TradeLedger Pty Ltd &amp; GBS Accountants Pty Ltd</p>
           </motion.div>
@@ -151,7 +151,7 @@ export default function Privacy() {
                 <a
                   key={s.title}
                   href={`#section-${i}`}
-                  className="text-sm text-[#E8610A] hover:text-[#C9520A] py-0.5"
+                  className="text-sm text-[#CDAB30] hover:text-[#C9520A] py-0.5"
                 >
                   {s.title}
                 </a>
@@ -183,8 +183,8 @@ export default function Privacy() {
           </div>
 
           <div className="mt-6 flex gap-4 text-sm">
-            <Link to="/legal/terms" className="text-[#E8610A] hover:underline" data-testid="link-legal-terms">Terms of Service</Link>
-            <Link to="/legal/acceptable-use" className="text-[#E8610A] hover:underline" data-testid="link-legal-aup">Acceptable Use Policy</Link>
+            <Link to="/legal/terms" className="text-[#CDAB30] hover:underline" data-testid="link-legal-terms">Terms of Service</Link>
+            <Link to="/legal/acceptable-use" className="text-[#CDAB30] hover:underline" data-testid="link-legal-aup">Acceptable Use Policy</Link>
           </div>
         </div>
       </section>

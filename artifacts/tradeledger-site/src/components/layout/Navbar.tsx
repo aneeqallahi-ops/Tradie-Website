@@ -63,9 +63,9 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 to={link.href}
-                className={`text-sm font-medium transition-colors hover:text-[#E8610A] ${
+                className={`text-sm font-medium transition-colors hover:text-[#CDAB30] ${
                   scrolled || !isHome ? "text-[#1A1A1A]" : "text-white/90"
-                } ${pathname === link.href ? "text-[#E8610A]" : ""}`}
+                } ${pathname === link.href ? "text-[#CDAB30]" : ""}`}
                 data-testid={`link-nav-${link.label.toLowerCase()}`}
               >
                 {link.label}
@@ -76,7 +76,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <Link
               to="/contact"
-              className={`text-sm font-medium transition-colors hover:text-[#E8610A] ${
+              className={`text-sm font-medium transition-colors hover:text-[#CDAB30] ${
                 scrolled || !isHome ? "text-[#1A1A1A]" : "text-white/80"
               }`}
               data-testid="link-nav-book-call"
@@ -85,7 +85,7 @@ export default function Navbar() {
             </Link>
             <Link
               to="/tax-survival-pack"
-              className="bg-[#E8610A] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#C9520A] transition-all hover:shadow-md hover:-translate-y-px"
+              className="bg-[#CDAB30] text-[#001232] text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#B8961F] transition-all hover:shadow-md hover:-translate-y-px"
               data-testid="link-nav-cta"
             >
               Get the Tax Pack
@@ -110,7 +110,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 to={link.href}
-                className="text-[#1A1A1A] font-medium py-3 px-3 rounded-lg hover:bg-[#F2EDE8] hover:text-[#E8610A] transition-colors"
+                className="text-[#1A1A1A] font-medium py-3 px-3 rounded-lg hover:bg-[#F2EDE8] hover:text-[#CDAB30] transition-colors"
                 data-testid={`link-mobile-${link.label.toLowerCase()}`}
               >
                 {link.label}
@@ -119,14 +119,14 @@ export default function Navbar() {
             <div className="pt-3 mt-2 border-t border-[#E8E3DC] flex flex-col gap-2">
               <Link
                 to="/contact"
-                className="text-center py-3 px-4 rounded-xl border border-[#E8E3DC] text-[#1A1A1A] font-medium hover:border-[#E8610A] hover:text-[#E8610A] transition-colors"
+                className="text-center py-3 px-4 rounded-xl border border-[#E8E3DC] text-[#1A1A1A] font-medium hover:border-[#CDAB30] hover:text-[#CDAB30] transition-colors"
                 data-testid="link-mobile-book-call"
               >
                 Book a call
               </Link>
               <Link
                 to="/tax-survival-pack"
-                className="text-center bg-[#E8610A] text-white font-semibold py-3 px-4 rounded-xl hover:bg-[#C9520A] transition-colors"
+                className="text-center bg-[#CDAB30] text-[#001232] font-semibold py-3 px-4 rounded-xl hover:bg-[#B8961F] transition-colors"
                 data-testid="link-mobile-cta"
               >
                 Get the Tax Pack

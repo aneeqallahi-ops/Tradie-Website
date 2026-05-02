@@ -52,7 +52,7 @@ function DashboardMockup() {
         <p className="text-[#1A1A1A]/40 text-xs mt-1">After all tax &amp; expenses this quarter</p>
       </div>
       {/* BAS countdown */}
-      <div className="mx-5 -mt-1 mb-3 bg-[#E8610A] text-white rounded-xl px-4 py-3 flex items-center justify-between">
+      <div className="mx-5 -mt-1 mb-3 bg-[#CDAB30] text-[#001232] rounded-xl px-4 py-3 flex items-center justify-between">
         <div>
           <p className="text-xs font-medium text-orange-100">BAS due in</p>
           <motion.span
@@ -218,7 +218,7 @@ function ProblemCard({ problem, index }: { problem: typeof problems[0]; index: n
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
-      className="bg-[#F2EDE8] rounded-2xl p-8 border border-[#E8E3DC] group hover:border-[#E8610A]/30 hover:shadow-lg transition-all"
+      className="bg-[#F2EDE8] rounded-2xl p-8 border border-[#E8E3DC] group hover:border-[#CDAB30]/30 hover:shadow-lg transition-all"
       data-testid={`card-problem-${index}`}
     >
       <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ backgroundColor: problem.color + "15" }}>
@@ -267,7 +267,7 @@ function TestimonialCarousel() {
               >
                 <div className="flex mb-4 gap-1">
                   {[...Array(5)].map((_, j) => (
-                    <Star key={j} className="w-4 h-4 fill-[#E8610A] text-[#E8610A]" />
+                    <Star key={j} className="w-4 h-4 fill-[#E8610A] text-[#CDAB30]" />
                   ))}
                 </div>
                 <blockquote className="text-[#1A1A1A]/80 leading-relaxed mb-6 text-sm">
@@ -292,7 +292,7 @@ function TestimonialCarousel() {
         <button
           onClick={prev}
           disabled={current === 0}
-          className="w-10 h-10 rounded-full bg-white border border-[#E8E3DC] flex items-center justify-center text-[#1A1A1A] hover:border-[#E8610A] hover:text-[#E8610A] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-10 h-10 rounded-full bg-white border border-[#E8E3DC] flex items-center justify-center text-[#1A1A1A] hover:border-[#CDAB30] hover:text-[#CDAB30] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           aria-label="Previous testimonial"
           data-testid="button-testimonial-prev"
         >
@@ -305,7 +305,7 @@ function TestimonialCarousel() {
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`h-2 rounded-full transition-all ${i === current ? "bg-[#E8610A] w-6" : "bg-[#E8E3DC] w-2"}`}
+              className={`h-2 rounded-full transition-all ${i === current ? "bg-[#CDAB30] w-6" : "bg-[#E8E3DC] w-2"}`}
               aria-label={`Go to testimonial ${i + 1}`}
               data-testid={`dot-testimonial-${i}`}
               data-active={i === current ? "true" : "false"}
@@ -315,7 +315,7 @@ function TestimonialCarousel() {
         <button
           onClick={next}
           disabled={current >= maxIndex}
-          className="w-10 h-10 rounded-full bg-white border border-[#E8E3DC] flex items-center justify-center text-[#1A1A1A] hover:border-[#E8610A] hover:text-[#E8610A] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-10 h-10 rounded-full bg-white border border-[#E8E3DC] flex items-center justify-center text-[#1A1A1A] hover:border-[#CDAB30] hover:text-[#CDAB30] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           aria-label="Next testimonial"
           data-testid="button-testimonial-next"
         >
@@ -374,7 +374,7 @@ export default function Home() {
         {/* Subtle grid */}
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
         {/* Orange glow */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#E8610A]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#CDAB30]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-1/4 left-1/4 w-64 h-64 bg-[#CDAB30]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
@@ -392,7 +392,7 @@ export default function Home() {
 
               <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
                 What you actually keep,<br />
-                <span className="text-[#E8610A]">after tax.</span>{" "}
+                <span className="text-[#CDAB30]">after tax.</span>{" "}
                 <span className="text-white/60">In real time.</span>
               </h1>
 
@@ -403,7 +403,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   to="/tax-survival-pack"
-                  className="inline-flex items-center justify-center gap-2 bg-[#E8610A] text-white font-semibold px-8 py-4 rounded-2xl hover:bg-[#C9520A] transition-all hover:shadow-xl hover:shadow-orange-900/30 hover:-translate-y-0.5 text-lg"
+                  className="inline-flex items-center justify-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold px-8 py-4 rounded-2xl hover:bg-[#B8961F] transition-all hover:shadow-xl hover:shadow-orange-900/30 hover:-translate-y-0.5 text-lg"
                   data-testid="button-hero-primary"
                 >
                   Get the Tax Survival Pack
@@ -421,7 +421,7 @@ export default function Home() {
               <div className="flex items-center gap-6 mt-10">
                 <div className="flex -space-x-2">
                   {["DH", "BT", "MK", "SW"].map((init) => (
-                    <div key={init} className="w-8 h-8 rounded-full bg-[#E8610A] flex items-center justify-center text-white text-xs font-bold border-2 border-[#001232]">
+                    <div key={init} className="w-8 h-8 rounded-full bg-[#CDAB30] flex items-center justify-center text-white text-xs font-bold border-2 border-[#001232]">
                       {init}
                     </div>
                   ))}
@@ -470,7 +470,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeInSection>
             <div className="text-center mb-16">
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-3">The problem</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-3">The problem</p>
               <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A] mb-4">Running a trade business is hard enough<br />without your finances working against you.</h2>
             </div>
           </FadeInSection>
@@ -488,7 +488,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeInSection>
             <div className="text-center mb-16">
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-3">Why existing tools don't solve it</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-3">Why existing tools don't solve it</p>
               <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A] mb-4">They stop at the invoice.<br />We start there.</h2>
               <p className="text-[#1A1A1A]/60 max-w-xl mx-auto">Tradify, Fergus, and ServiceM8 are great job management tools. But when it comes to your financial health and tax position, they leave you on your own.</p>
             </div>
@@ -502,7 +502,7 @@ export default function Home() {
                     <tr className="border-b border-[#E8E3DC]">
                       <th className="text-left px-6 py-4 text-[#1A1A1A]/50 text-sm font-medium">Feature</th>
                       {["Tradify", "Fergus", "ServiceM8", "TradeLedger"].map((col, i) => (
-                        <th key={col} className={`px-6 py-4 text-center text-sm font-semibold ${i === 3 ? "text-[#E8610A] bg-[#E8610A]/5" : "text-[#1A1A1A]/50"}`}>{col}</th>
+                        <th key={col} className={`px-6 py-4 text-center text-sm font-semibold ${i === 3 ? "text-[#CDAB30] bg-[#CDAB30]/5" : "text-[#1A1A1A]/50"}`}>{col}</th>
                       ))}
                     </tr>
                   </thead>
@@ -518,9 +518,9 @@ export default function Home() {
                       >
                         <td className="px-6 py-4 text-[#1A1A1A] text-sm font-medium">{row.feature}</td>
                         {[row.tradify, row.fergus, row.servicem8, row.tl].map((val, j) => (
-                          <td key={j} className={`px-6 py-4 text-center ${j === 3 ? "bg-[#E8610A]/5" : ""}`}>
+                          <td key={j} className={`px-6 py-4 text-center ${j === 3 ? "bg-[#CDAB30]/5" : ""}`}>
                             {val
-                              ? <Check className={`w-5 h-5 mx-auto ${j === 3 ? "text-[#E8610A]" : "text-green-500"}`} />
+                              ? <Check className={`w-5 h-5 mx-auto ${j === 3 ? "text-[#CDAB30]" : "text-green-500"}`} />
                               : <X className="w-4 h-4 mx-auto text-[#1A1A1A]/20" />
                             }
                           </td>
@@ -543,7 +543,7 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               {/* Left text */}
               <div>
-                <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">The product</p>
+                <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">The product</p>
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeScreen}
@@ -593,13 +593,13 @@ export default function Home() {
                           const Icon = productScreens[activeScreen].icon;
                           return (
                             <div className="text-center">
-                              <div className="w-16 h-16 rounded-2xl bg-[#E8610A] flex items-center justify-center mx-auto mb-4">
+                              <div className="w-16 h-16 rounded-2xl bg-[#CDAB30] flex items-center justify-center mx-auto mb-4">
                                 <Icon className="w-8 h-8 text-white" />
                               </div>
                               <div className="font-display text-xl font-bold text-[#1A1A1A] mb-2">{productScreens[activeScreen].label}</div>
                               <div className="text-sm text-[#1A1A1A]/50 max-w-xs text-center">{productScreens[activeScreen].desc}</div>
-                              <div className="mt-6 bg-[#E8610A]/10 rounded-xl p-3">
-                                <div className="text-xs text-[#E8610A] font-semibold">Live data</div>
+                              <div className="mt-6 bg-[#CDAB30]/10 rounded-xl p-3">
+                                <div className="text-xs text-[#CDAB30] font-semibold">Live data</div>
                                 <div className="text-2xl font-display font-bold text-[#1A1A1A]">
                                   {activeScreen === 0 && "$68,420"}
                                   {activeScreen === 1 && "28 days"}
@@ -627,7 +627,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <FadeInSection>
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">Trust anchor</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Trust anchor</p>
               <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A] mb-6">Your tax return isn't lodged by an algorithm.</h2>
               <p className="text-xl text-[#1A1A1A]/70 mb-6 leading-relaxed">
                 It's lodged by a registered CPA whose name is on it. GBS Accountants has been in the construction and trades sector for over 20 years. TradeLedger is what we built when we got tired of watching our clients get blindsided.
@@ -647,15 +647,15 @@ export default function Home() {
               </div>
               <div className="flex gap-4">
                 <div className="flex-1 bg-white rounded-xl p-4 border border-[#E8E3DC]">
-                  <div className="text-2xl font-display font-bold text-[#E8610A]">500+</div>
+                  <div className="text-2xl font-display font-bold text-[#CDAB30]">500+</div>
                   <div className="text-sm text-[#1A1A1A]/60">Tradies on the platform</div>
                 </div>
                 <div className="flex-1 bg-white rounded-xl p-4 border border-[#E8E3DC]">
-                  <div className="text-2xl font-display font-bold text-[#E8610A]">$2.4M+</div>
+                  <div className="text-2xl font-display font-bold text-[#CDAB30]">$2.4M+</div>
                   <div className="text-sm text-[#1A1A1A]/60">Tax saved for clients</div>
                 </div>
                 <div className="flex-1 bg-white rounded-xl p-4 border border-[#E8E3DC]">
-                  <div className="text-2xl font-display font-bold text-[#E8610A]">20+</div>
+                  <div className="text-2xl font-display font-bold text-[#CDAB30]">20+</div>
                   <div className="text-sm text-[#1A1A1A]/60">Years in the sector</div>
                 </div>
               </div>
@@ -666,7 +666,7 @@ export default function Home() {
                   <span className="text-[#CDAB30] font-display text-xl font-bold">CPA</span>
                 </div>
                 <h3 className="font-display text-xl font-bold text-[#1A1A1A] mb-1">Senior CPA, GBS Accountants</h3>
-                <p className="text-[#E8610A] text-sm mb-4">Registered Tax Agent &middot; CPA Australia member</p>
+                <p className="text-[#CDAB30] text-sm mb-4">Registered Tax Agent &middot; CPA Australia member</p>
                 <p className="text-[#1A1A1A]/70 text-sm leading-relaxed mb-6">
                   "We've been lodging BAS for tradies since 2004. The same mistakes kept showing up — vehicle claims missed, BAS calculated wrong, ATO benchmarks ignored. We built TradeLedger so our clients could see what we see. Now the whole industry can."
                 </p>
@@ -686,7 +686,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeInSection>
             <div className="text-center mb-16">
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-3">Pricing</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-3">Pricing</p>
               <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A] mb-4">Honest pricing.<br />No hidden extras.</h2>
               <p className="text-[#1A1A1A]/60 max-w-xl mx-auto">All prices in AUD, GST-inclusive. Cancel anytime.</p>
             </div>
@@ -698,13 +698,13 @@ export default function Home() {
                 <div
                   className={`relative rounded-2xl p-6 border h-full flex flex-col transition-all hover:-translate-y-1 hover:shadow-xl ${
                     tier.highlighted
-                      ? "border-[#E8610A] bg-[#001232] text-white shadow-xl shadow-orange-900/20"
+                      ? "border-[#CDAB30] bg-[#001232] text-white shadow-xl shadow-orange-900/20"
                       : "border-[#E8E3DC] bg-[#F2EDE8]"
                   }`}
                   data-testid={`card-pricing-${tier.name.toLowerCase()}`}
                 >
                   {tier.badge && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#E8610A] text-white text-xs font-bold px-4 py-1 rounded-full">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#CDAB30] text-[#001232] text-xs font-bold px-4 py-1 rounded-full">
                       {tier.badge}
                     </div>
                   )}
@@ -721,7 +721,7 @@ export default function Home() {
                   <ul className="space-y-2.5 mb-8 flex-1">
                     {tier.features.map(f => (
                       <li key={f} className="flex items-start gap-2 text-sm">
-                        <Check className={`w-4 h-4 mt-0.5 flex-shrink-0 ${tier.highlighted ? "text-[#E8610A]" : "text-[#E8610A]"}`} />
+                        <Check className={`w-4 h-4 mt-0.5 flex-shrink-0 ${tier.highlighted ? "text-[#CDAB30]" : "text-[#CDAB30]"}`} />
                         <span className={tier.highlighted ? "text-white/80" : "text-[#1A1A1A]/70"}>{f}</span>
                       </li>
                     ))}
@@ -730,8 +730,8 @@ export default function Home() {
                     to="/contact"
                     className={`block text-center py-3 px-4 rounded-xl font-semibold text-sm transition-all hover:-translate-y-px ${
                       tier.highlighted
-                        ? "bg-[#E8610A] text-white hover:bg-[#C9520A]"
-                        : "bg-[#1A1A1A] text-white hover:bg-[#E8610A]"
+                        ? "bg-[#CDAB30] text-[#001232] hover:bg-[#B8961F]"
+                        : "bg-[#1A1A1A] text-white hover:bg-[#CDAB30]"
                     }`}
                     data-testid={`button-pricing-${tier.name.toLowerCase()}`}
                   >
@@ -751,11 +751,11 @@ export default function Home() {
               </div>
               <div className="flex gap-4">
                 <div className="bg-white rounded-xl px-6 py-3 border border-[#E8E3DC] text-center">
-                  <div className="font-display text-2xl font-bold text-[#E8610A]">$99</div>
+                  <div className="font-display text-2xl font-bold text-[#CDAB30]">$99</div>
                   <div className="text-xs text-[#1A1A1A]/60">BAS lodgment</div>
                 </div>
                 <div className="bg-white rounded-xl px-6 py-3 border border-[#E8E3DC] text-center">
-                  <div className="font-display text-2xl font-bold text-[#E8610A]">$285</div>
+                  <div className="font-display text-2xl font-bold text-[#CDAB30]">$285</div>
                   <div className="text-xs text-[#1A1A1A]/60">Tax return</div>
                 </div>
               </div>
@@ -775,7 +775,7 @@ export default function Home() {
               <div className="space-y-3 mb-8">
                 {survivalPackDays.map((d) => (
                   <div key={d.day} className="flex gap-4 items-start">
-                    <div className="w-8 h-8 rounded-lg bg-[#E8610A] flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#CDAB30] flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
                       {d.day}
                     </div>
                     <div>
@@ -792,7 +792,7 @@ export default function Home() {
                 <p className="text-white/50 text-sm mb-6">No spam. Unsubscribe any time. Delivered over 5 days.</p>
                 {submitted ? (
                   <div className="text-center py-8">
-                    <div className="w-12 h-12 bg-[#E8610A] rounded-full flex items-center justify-center mx-auto mb-3">
+                    <div className="w-12 h-12 bg-[#CDAB30] rounded-full flex items-center justify-center mx-auto mb-3">
                       <Check className="w-6 h-6 text-white" />
                     </div>
                     <p className="text-white font-semibold">You're in. Check your inbox.</p>
@@ -806,12 +806,12 @@ export default function Home() {
                       value={email}
                       onChange={e => setEmail(e.target.value)}
                       required
-                      className="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-4 text-sm focus:outline-none focus:border-[#E8610A] transition-colors"
+                      className="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-xl px-4 py-4 text-sm focus:outline-none focus:border-[#CDAB30] transition-colors"
                       data-testid="input-survival-pack-email"
                     />
                     <button
                       type="submit"
-                      className="w-full bg-[#E8610A] text-white font-semibold py-4 rounded-xl hover:bg-[#C9520A] transition-colors"
+                      className="w-full bg-[#CDAB30] text-[#001232] font-semibold py-4 rounded-xl hover:bg-[#B8961F] transition-colors"
                       data-testid="button-survival-pack-submit"
                     >
                       Send me the pack
@@ -829,7 +829,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeInSection>
             <div className="text-center mb-16">
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-3">Real tradies</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-3">Real tradies</p>
               <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A]">From the people who use it</h2>
             </div>
           </FadeInSection>
@@ -842,7 +842,7 @@ export default function Home() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeInSection>
             <div className="text-center mb-16">
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-3">Questions</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-3">Questions</p>
               <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A]">The real questions tradies ask</h2>
             </div>
           </FadeInSection>
@@ -858,7 +858,7 @@ export default function Home() {
                   >
                     <span className="font-semibold text-[#1A1A1A]">{faq.q}</span>
                     <motion.div animate={{ rotate: activeFaq === i ? 180 : 0 }} transition={{ duration: 0.25 }}>
-                      <ChevronDown className="w-5 h-5 text-[#E8610A] flex-shrink-0" />
+                      <ChevronDown className="w-5 h-5 text-[#CDAB30] flex-shrink-0" />
                     </motion.div>
                   </button>
                   <AnimatePresence initial={false}>
@@ -884,7 +884,7 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-24 bg-[#E8610A]">
+      <section className="py-24 bg-[#CDAB30]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeInSection>
             <h2 className="font-display text-5xl sm:text-6xl text-white mb-6">Stop guessing what you owe.</h2>
@@ -894,7 +894,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/tax-survival-pack"
-                className="inline-flex items-center justify-center gap-2 bg-white text-[#E8610A] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:shadow-xl hover:-translate-y-0.5 text-lg"
+                className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:shadow-xl hover:-translate-y-0.5 text-lg"
                 data-testid="button-final-cta-primary"
               >
                 Get the Tax Survival Pack

@@ -158,14 +158,14 @@ export default function Product() {
       <section className="bg-[#001232] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-            <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">The product</p>
+            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">The product</p>
             <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">Every feature.<br />Built for tradies.</h1>
             <p className="text-white/60 text-xl max-w-2xl mx-auto mb-10">
               Nine features. Nine problems solved. Built by accountants who've spent 20 years watching tradies get shortchanged by software that stops at the invoice.
             </p>
             <Link
               to="/pricing"
-              className="inline-flex items-center gap-2 bg-[#E8610A] text-white font-semibold px-8 py-4 rounded-2xl hover:bg-[#C9520A] transition-all hover:-translate-y-0.5 hover:shadow-xl"
+              className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold px-8 py-4 rounded-2xl hover:bg-[#B8961F] transition-all hover:-translate-y-0.5 hover:shadow-xl"
               data-testid="button-product-cta"
             >
               See pricing <ArrowRight className="w-5 h-5" />
@@ -227,13 +227,13 @@ export default function Product() {
       ))}
 
       {/* CTA */}
-      <section className="py-24 bg-[#E8610A]">
+      <section className="py-24 bg-[#CDAB30]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h2 className="font-display text-5xl text-white mb-6">Ready to see it working for your business?</h2>
             <p className="text-white/80 text-xl mb-10">Start free. No credit card required. Takes 3 minutes to set up.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#E8610A] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5" data-testid="button-product-bottom-cta">
+              <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5" data-testid="button-product-bottom-cta">
                 Get started free <ArrowRight className="w-5 h-5" />
               </Link>
               <Link to="/pricing" className="inline-flex items-center justify-center gap-2 bg-white/20 text-white font-bold px-10 py-5 rounded-2xl hover:bg-white/30 transition-all border border-white/30" data-testid="button-product-pricing">

@@ -84,12 +84,12 @@ export default function TaxSurvivalPack() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
-              <div className="inline-flex items-center gap-2 bg-[#E8610A]/20 text-[#E8610A] text-xs font-bold px-4 py-2 rounded-full mb-6 border border-[#E8610A]/30 uppercase tracking-widest">
+              <div className="inline-flex items-center gap-2 bg-[#CDAB30]/20 text-[#CDAB30] text-xs font-bold px-4 py-2 rounded-full mb-6 border border-[#CDAB30]/30 uppercase tracking-widest">
                 Free resource
               </div>
               <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">
                 The Tradie Tax<br />
-                <span className="text-[#E8610A]">Survival Pack</span>
+                <span className="text-[#CDAB30]">Survival Pack</span>
               </h1>
               <p className="text-white/60 text-xl mb-6 leading-relaxed">
                 Five days. Five lessons. The tax knowledge your accountant charges $500 an hour to explain — delivered free to your inbox, in plain English.
@@ -97,7 +97,7 @@ export default function TaxSurvivalPack() {
               <div className="space-y-3 mb-8">
                 {["No credit card required", "Delivered over 5 days", "Written by GBS Accountants CPAs", "Australian tax law only"].map(item => (
                   <div key={item} className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-[#E8610A] flex-shrink-0" />
+                    <Check className="w-4 h-4 text-[#CDAB30] flex-shrink-0" />
                     <span className="text-white/70 text-sm">{item}</span>
                   </div>
                 ))}
@@ -105,11 +105,11 @@ export default function TaxSurvivalPack() {
               {/* Stat */}
               <div className="flex gap-6">
                 <div className="bg-white/10 rounded-xl px-5 py-3 border border-white/10">
-                  <div className="text-2xl font-display font-bold text-[#E8610A]">1,200+</div>
+                  <div className="text-2xl font-display font-bold text-[#CDAB30]">1,200+</div>
                   <div className="text-white/40 text-xs">Tradies subscribed</div>
                 </div>
                 <div className="bg-white/10 rounded-xl px-5 py-3 border border-white/10">
-                  <div className="text-2xl font-display font-bold text-[#E8610A]">4.9/5</div>
+                  <div className="text-2xl font-display font-bold text-[#CDAB30]">4.9/5</div>
                   <div className="text-white/40 text-xs">Subscriber rating</div>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export default function TaxSurvivalPack() {
               <div className="bg-white rounded-2xl p-8 shadow-2xl">
                 {submitted ? (
                   <div className="text-center py-8">
-                    <div className="w-16 h-16 bg-[#E8610A] rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 bg-[#CDAB30] rounded-full flex items-center justify-center mx-auto mb-4">
                       <Check className="w-8 h-8 text-white" />
                     </div>
                     <h3 className="font-display text-2xl text-[#1A1A1A] mb-2">You're in.</h3>
@@ -142,7 +142,7 @@ export default function TaxSurvivalPack() {
                           value={name}
                           onChange={e => setName(e.target.value)}
                           required
-                          className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                          className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#CDAB30] transition-colors bg-[#F2EDE8]"
                           data-testid="input-survival-name"
                         />
                       </div>
@@ -154,7 +154,7 @@ export default function TaxSurvivalPack() {
                           value={email}
                           onChange={e => setEmail(e.target.value)}
                           required
-                          className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                          className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#1A1A1A]/30 focus:outline-none focus:border-[#CDAB30] transition-colors bg-[#F2EDE8]"
                           data-testid="input-survival-email"
                         />
                       </div>
@@ -163,7 +163,7 @@ export default function TaxSurvivalPack() {
                         <select
                           value={trade}
                           onChange={e => setTrade(e.target.value)}
-                          className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#E8610A] transition-colors bg-[#F2EDE8]"
+                          className="w-full border border-[#E8E3DC] rounded-xl px-4 py-3 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#CDAB30] transition-colors bg-[#F2EDE8]"
                           data-testid="select-survival-trade"
                         >
                           <option value="">Select your trade</option>
@@ -179,14 +179,14 @@ export default function TaxSurvivalPack() {
                       </div>
                       <button
                         type="submit"
-                        className="w-full bg-[#E8610A] text-white font-bold py-4 rounded-xl hover:bg-[#C9520A] transition-all hover:shadow-lg flex items-center justify-center gap-2"
+                        className="w-full bg-[#CDAB30] text-[#001232] font-bold py-4 rounded-xl hover:bg-[#B8961F] transition-all hover:shadow-lg flex items-center justify-center gap-2"
                         data-testid="button-survival-submit"
                       >
                         Send me the pack <ArrowRight className="w-5 h-5" />
                       </button>
                       <p className="text-center text-xs text-[#1A1A1A]/30">
                         By subscribing you agree to our{" "}
-                        <a href="/legal/privacy" className="underline hover:text-[#E8610A]">Privacy Policy</a>.
+                        <a href="/legal/privacy" className="underline hover:text-[#CDAB30]">Privacy Policy</a>.
                         Unsubscribe any time.
                       </p>
                     </form>
@@ -203,7 +203,7 @@ export default function TaxSurvivalPack() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
-              <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-3">What's inside</p>
+              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-3">What's inside</p>
               <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A]">Five days. Five lessons that pay for themselves.</h2>
             </div>
           </FadeIn>
@@ -215,7 +215,7 @@ export default function TaxSurvivalPack() {
                   <div className="grid grid-cols-1 md:grid-cols-4">
                     <div className="bg-[#001232] p-6 flex flex-col justify-between">
                       <div>
-                        <div className="text-[#E8610A] text-xs font-bold uppercase tracking-widest mb-1">Day {d.day}</div>
+                        <div className="text-[#CDAB30] text-xs font-bold uppercase tracking-widest mb-1">Day {d.day}</div>
                         <h3 className="font-display text-xl text-white">{d.title}</h3>
                         <p className="text-white/50 text-xs mt-1">{d.subtitle}</p>
                       </div>
@@ -226,9 +226,9 @@ export default function TaxSurvivalPack() {
                     </div>
                     <div className="md:col-span-3 p-6 flex flex-col justify-between">
                       <p className="text-[#1A1A1A]/70 text-sm leading-relaxed mb-4">{d.desc}</p>
-                      <div className="flex items-center gap-2 bg-[#E8610A]/10 rounded-xl px-4 py-3">
-                        <Check className="w-4 h-4 text-[#E8610A] flex-shrink-0" />
-                        <span className="text-[#E8610A] text-sm font-medium">{d.outcome}</span>
+                      <div className="flex items-center gap-2 bg-[#CDAB30]/10 rounded-xl px-4 py-3">
+                        <Check className="w-4 h-4 text-[#CDAB30] flex-shrink-0" />
+                        <span className="text-[#CDAB30] text-sm font-medium">{d.outcome}</span>
                       </div>
                     </div>
                   </div>
@@ -248,8 +248,8 @@ export default function TaxSurvivalPack() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {guarantees.map(({ icon: Icon, text }) => (
                   <div key={text} className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#E8610A]/10 flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-4 h-4 text-[#E8610A]" />
+                    <div className="w-8 h-8 rounded-lg bg-[#CDAB30]/10 flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-4 h-4 text-[#CDAB30]" />
                     </div>
                     <p className="text-[#1A1A1A]/70 text-sm leading-relaxed">{text}</p>
                   </div>
@@ -261,14 +261,14 @@ export default function TaxSurvivalPack() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-20 bg-[#E8610A]">
+      <section className="py-20 bg-[#CDAB30]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h2 className="font-display text-4xl text-white mb-4">Still thinking about it?</h2>
             <p className="text-white/80 mb-8">It's free. It takes 30 seconds to sign up. And if Day 1 isn't useful, unsubscribe before Day 2 arrives.</p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="inline-flex items-center gap-2 bg-white text-[#E8610A] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg"
+              className="inline-flex items-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg"
               data-testid="button-survival-scroll-top"
             >
               Get the pack — it's free <ArrowRight className="w-5 h-5" />

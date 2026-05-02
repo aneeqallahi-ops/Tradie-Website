@@ -130,7 +130,7 @@ function ROICalculator() {
       <div className="mb-6">
         <div className="flex justify-between mb-2">
           <label className="text-white/70 text-sm">Monthly turnover</label>
-          <span className="text-[#E8610A] font-bold">${turnover.toLocaleString()}</span>
+          <span className="text-[#CDAB30] font-bold">${turnover.toLocaleString()}</span>
         </div>
         <input
           type="range"
@@ -150,15 +150,15 @@ function ROICalculator() {
 
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-white/10 rounded-xl p-4 text-center">
-          <div className="text-2xl font-display font-bold text-[#E8610A]">{hoursSaved}h</div>
+          <div className="text-2xl font-display font-bold text-[#CDAB30]">{hoursSaved}h</div>
           <div className="text-white/50 text-xs mt-1">Admin hours saved/month</div>
         </div>
         <div className="bg-white/10 rounded-xl p-4 text-center">
-          <div className="text-2xl font-display font-bold text-[#E8610A]">${potentialSaving.toLocaleString()}</div>
+          <div className="text-2xl font-display font-bold text-[#CDAB30]">${potentialSaving.toLocaleString()}</div>
           <div className="text-white/50 text-xs mt-1">Est. annual tax saving</div>
         </div>
         <div className="bg-white/10 rounded-xl p-4 text-center">
-          <div className="text-2xl font-display font-bold text-[#E8610A]">{breakEvenDays}d</div>
+          <div className="text-2xl font-display font-bold text-[#CDAB30]">{breakEvenDays}d</div>
           <div className="text-white/50 text-xs mt-1">Days to break even</div>
         </div>
       </div>
@@ -179,7 +179,7 @@ export default function Pricing() {
       <section className="bg-[#001232] py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <p className="text-[#E8610A] text-sm font-semibold uppercase tracking-widest mb-4">Pricing</p>
+            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Pricing</p>
             <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">Honest pricing.<br />No hidden extras.</h1>
             <p className="text-white/60 text-xl max-w-2xl mx-auto mb-10">
               All prices in AUD, GST-inclusive. Cancel anytime. No lock-in contracts.
@@ -188,14 +188,14 @@ export default function Pricing() {
             <div className="inline-flex items-center gap-4 bg-white/10 rounded-2xl p-1.5">
               <button
                 onClick={() => setAnnual(false)}
-                className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${!annual ? "bg-[#E8610A] text-white" : "text-white/60 hover:text-white"}`}
+                className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${!annual ? "bg-[#CDAB30] text-[#001232]" : "text-white/60 hover:text-white"}`}
                 data-testid="button-toggle-monthly"
               >
                 Monthly
               </button>
               <button
                 onClick={() => setAnnual(true)}
-                className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${annual ? "bg-[#E8610A] text-white" : "text-white/60 hover:text-white"}`}
+                className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${annual ? "bg-[#CDAB30] text-[#001232]" : "text-white/60 hover:text-white"}`}
                 data-testid="button-toggle-annual"
               >
                 Annual <span className="text-[#CDAB30] text-xs ml-1">Save 20%</span>
@@ -214,13 +214,13 @@ export default function Pricing() {
                 <div
                   className={`relative rounded-2xl p-6 border h-full flex flex-col transition-all hover:-translate-y-1 hover:shadow-xl ${
                     tier.highlighted
-                      ? "border-[#E8610A] bg-[#001232] text-white shadow-xl"
+                      ? "border-[#CDAB30] bg-[#001232] text-white shadow-xl"
                       : "border-[#E8E3DC] bg-white"
                   }`}
                   data-testid={`card-pricing-${tier.name.toLowerCase()}`}
                 >
                   {tier.badge && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#E8610A] text-white text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#CDAB30] text-[#001232] text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
                       {tier.badge}
                     </div>
                   )}
@@ -248,8 +248,8 @@ export default function Pricing() {
                     to="/contact"
                     className={`block text-center py-3 px-4 rounded-xl font-semibold text-sm transition-all mb-6 ${
                       tier.highlighted
-                        ? "bg-[#E8610A] text-white hover:bg-[#C9520A]"
-                        : "bg-[#1A1A1A] text-white hover:bg-[#E8610A]"
+                        ? "bg-[#CDAB30] text-[#001232] hover:bg-[#B8961F]"
+                        : "bg-[#1A1A1A] text-white hover:bg-[#CDAB30]"
                     }`}
                     data-testid={`button-pricing-${tier.name.toLowerCase()}`}
                   >
@@ -260,7 +260,7 @@ export default function Pricing() {
                       <li key={feat} className="flex items-center gap-2 text-xs">
                         {val === false
                           ? <X className={`w-3.5 h-3.5 flex-shrink-0 ${tier.highlighted ? "text-white/20" : "text-[#1A1A1A]/20"}`} />
-                          : <Check className="w-3.5 h-3.5 flex-shrink-0 text-[#E8610A]" />
+                          : <Check className="w-3.5 h-3.5 flex-shrink-0 text-[#CDAB30]" />
                         }
                         <span className={tier.highlighted ? "text-white/70" : "text-[#1A1A1A]/70"}>{feat}</span>
                         {typeof val === "string" && (
@@ -289,7 +289,7 @@ export default function Pricing() {
                   <tr className="bg-[#F2EDE8] border-b border-[#E8E3DC]">
                     <th className="text-left px-6 py-4 text-[#1A1A1A]/50 text-sm font-medium">Feature</th>
                     {tiers.map((t) => (
-                      <th key={t.name} className={`px-6 py-4 text-center text-sm font-semibold ${t.highlighted ? "text-[#E8610A]" : "text-[#1A1A1A]"}`}>{t.name}</th>
+                      <th key={t.name} className={`px-6 py-4 text-center text-sm font-semibold ${t.highlighted ? "text-[#CDAB30]" : "text-[#1A1A1A]"}`}>{t.name}</th>
                     ))}
                   </tr>
                 </thead>
@@ -300,10 +300,10 @@ export default function Pricing() {
                       {tiers.map((tier) => {
                         const val = tier.features[feature as keyof typeof tier.features];
                         return (
-                          <td key={tier.name} className={`px-6 py-3.5 text-center ${tier.highlighted ? "bg-[#E8610A]/5" : ""}`}>
+                          <td key={tier.name} className={`px-6 py-3.5 text-center ${tier.highlighted ? "bg-[#CDAB30]/5" : ""}`}>
                             {typeof val === "boolean"
                               ? val
-                                ? <Check className="w-4 h-4 mx-auto text-[#E8610A]" />
+                                ? <Check className="w-4 h-4 mx-auto text-[#CDAB30]" />
                                 : <X className="w-3.5 h-3.5 mx-auto text-[#1A1A1A]/20" />
                               : <span className="text-sm font-semibold text-[#1A1A1A]">{val}</span>
                             }
@@ -331,20 +331,20 @@ export default function Pricing() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16">
             <FadeIn>
               <div className="bg-white rounded-2xl p-8 border border-[#E8E3DC] text-center hover:shadow-lg hover:-translate-y-1 transition-all">
-                <div className="font-display text-5xl font-bold text-[#E8610A] mb-2">$99</div>
+                <div className="font-display text-5xl font-bold text-[#CDAB30] mb-2">$99</div>
                 <div className="font-semibold text-[#1A1A1A] text-lg mb-2">BAS Lodgment</div>
                 <p className="text-[#1A1A1A]/60 text-sm mb-6">CPA prepares and lodges your BAS with the ATO. Includes review and confirmation.</p>
-                <Link to="/contact" className="block bg-[#1A1A1A] text-white py-3 rounded-xl font-semibold text-sm hover:bg-[#E8610A] transition-colors" data-testid="button-alacarte-bas">
+                <Link to="/contact" className="block bg-[#1A1A1A] text-white py-3 rounded-xl font-semibold text-sm hover:bg-[#CDAB30] transition-colors" data-testid="button-alacarte-bas">
                   Book BAS lodgment
                 </Link>
               </div>
             </FadeIn>
             <FadeIn delay={0.1}>
               <div className="bg-white rounded-2xl p-8 border border-[#E8E3DC] text-center hover:shadow-lg hover:-translate-y-1 transition-all">
-                <div className="font-display text-5xl font-bold text-[#E8610A] mb-2">$285</div>
+                <div className="font-display text-5xl font-bold text-[#CDAB30] mb-2">$285</div>
                 <div className="font-semibold text-[#1A1A1A] text-lg mb-2">Tax Return</div>
                 <p className="text-[#1A1A1A]/60 text-sm mb-6">Individual tax return lodgment by a registered CPA. Sole trader schedules included.</p>
-                <Link to="/contact" className="block bg-[#1A1A1A] text-white py-3 rounded-xl font-semibold text-sm hover:bg-[#E8610A] transition-colors" data-testid="button-alacarte-taxreturn">
+                <Link to="/contact" className="block bg-[#1A1A1A] text-white py-3 rounded-xl font-semibold text-sm hover:bg-[#CDAB30] transition-colors" data-testid="button-alacarte-taxreturn">
                   Book tax return
                 </Link>
               </div>
@@ -359,11 +359,11 @@ export default function Pricing() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-[#E8610A]">
+      <section className="py-24 bg-[#CDAB30]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h2 className="font-display text-5xl text-white mb-6">Start free. Upgrade when you're ready.</h2>
-            <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#E8610A] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg" data-testid="button-pricing-bottom-cta">
+            <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#CDAB30] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg" data-testid="button-pricing-bottom-cta">
               Get started — it's free <ArrowRight className="w-5 h-5" />
             </Link>
           </FadeIn>
