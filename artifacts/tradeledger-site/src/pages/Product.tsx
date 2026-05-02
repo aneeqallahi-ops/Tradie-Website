@@ -164,7 +164,7 @@ export default function Product() {
               Nine features. Nine problems solved. Built by accountants who've spent 20 years watching tradies get shortchanged by software that stops at the invoice.
             </p>
             <Link
-              href="/pricing"
+              to="/pricing"
               className="inline-flex items-center gap-2 bg-[#E8610A] text-white font-semibold px-8 py-4 rounded-2xl hover:bg-[#C9520A] transition-all hover:-translate-y-0.5 hover:shadow-xl"
               data-testid="button-product-cta"
             >

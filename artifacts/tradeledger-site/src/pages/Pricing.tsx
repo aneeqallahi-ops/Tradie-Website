@@ -245,7 +245,7 @@ export default function Pricing() {
                     )}
                   </div>
                   <Link
-                    href="/contact"
+                    to="/contact"
                     className={`block text-center py-3 px-4 rounded-xl font-semibold text-sm transition-all mb-6 ${
                       tier.highlighted
                         ? "bg-[#E8610A] text-white hover:bg-[#C9520A]"

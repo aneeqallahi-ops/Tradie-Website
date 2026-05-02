@@ -403,7 +403,7 @@ export default function Home() {
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
-                  href="/tax-survival-pack"
+                  to="/tax-survival-pack"
                   className="inline-flex items-center justify-center gap-2 bg-[#E8610A] text-white font-semibold px-8 py-4 rounded-2xl hover:bg-[#C9520A] transition-all hover:shadow-xl hover:shadow-orange-900/30 hover:-translate-y-0.5 text-lg"
                   data-testid="button-hero-primary"
                 >
@@ -411,7 +411,7 @@ export default function Home() {
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link
-                  href="/contact"
+                  to="/contact"
                   className="inline-flex items-center justify-center gap-2 bg-white/10 text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white/20 transition-all border border-white/20 text-lg"
                   data-testid="button-hero-secondary"
                 >
@@ -728,7 +728,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <Link
-                    href="/contact"
+                    to="/contact"
                     className={`block text-center py-3 px-4 rounded-xl font-semibold text-sm transition-all hover:-translate-y-px ${
                       tier.highlighted
                         ? "bg-[#E8610A] text-white hover:bg-[#C9520A]"
@@ -894,7 +894,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/tax-survival-pack"
+                to="/tax-survival-pack"
                 className="inline-flex items-center justify-center gap-2 bg-white text-[#E8610A] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:shadow-xl hover:-translate-y-0.5 text-lg"
                 data-testid="button-final-cta-primary"
               >
@@ -902,7 +902,7 @@ export default function Home() {
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
-                href="/contact"
+                to="/contact"
                 className="inline-flex items-center justify-center gap-2 bg-white/20 text-white font-bold px-10 py-5 rounded-2xl hover:bg-white/30 transition-all border border-white/30 text-lg"
                 data-testid="button-final-cta-secondary"
               >
