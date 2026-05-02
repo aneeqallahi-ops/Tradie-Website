@@ -665,7 +665,7 @@ export default function Home() {
           </FadeInSection>
 
           {/* Bento grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 auto-rows-[180px] gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 auto-rows-[250px] gap-4">
             {bentoFeatures.map((f, i) => {
               const Icon = f.icon;
               const isNavy = f.accent === "navy";
