@@ -39,14 +39,20 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-18">
           <Link to="/" className="flex items-center gap-3 group" data-testid="link-home-logo">
-            <div className="w-8 h-8 rounded-lg bg-[#E8610A] flex items-center justify-center shadow-sm">
+            <div className="w-8 h-8 rounded-lg bg-[#E8610A] flex items-center justify-center shadow-sm flex-shrink-0">
               <span className="text-white font-bold text-sm font-display">TL</span>
             </div>
             <div className="flex flex-col leading-none">
               <span className={`text-lg font-display font-semibold tracking-tight transition-colors ${scrolled || !isHome ? "text-[#001232]" : "text-white"}`}>
                 TradeLedger
               </span>
-              <span className="text-[10px] text-[#CDAB30]">
+              <span className="text-[10px] text-[#CDAB30] flex items-center gap-1.5">
+                <img
+                  src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
+                  alt="GBS Accountants"
+                  className={`h-3 w-auto object-contain ${scrolled || !isHome ? "" : "brightness-0 invert"}`}
+                  data-testid="img-gbs-logo-nav"
+                />
                 A GBS Accountants company
               </span>
             </div>

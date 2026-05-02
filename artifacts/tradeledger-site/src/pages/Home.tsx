@@ -235,8 +235,7 @@ function TestimonialCarousel() {
   const [current, setCurrent] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const total = testimonials.length;
-  const visibleCount = 2;
-  const maxIndex = total - visibleCount;
+  const maxIndex = total - 1;
 
   const prev = useCallback(() => setCurrent(c => Math.max(0, c - 1)), []);
   const next = useCallback(() => setCurrent(c => Math.min(maxIndex, c + 1)), [maxIndex]);
