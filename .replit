@@ -30,3 +30,7 @@ externalPort = 80
 [[ports]]
 localPort = 19648
 externalPort = 3000
+
+[[ports]]
+localPort = 21330
+externalPort = 3002
