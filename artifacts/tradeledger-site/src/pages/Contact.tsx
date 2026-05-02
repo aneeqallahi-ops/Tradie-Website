@@ -239,7 +239,7 @@ export default function Contact() {
                     <p className="text-[#1A1A1A]/60 mb-3">A CPA will contact you within one business day.</p>
                     <p className="text-[#1A1A1A]/40 text-sm">
                       In the meantime, download the{" "}
-                      <a href="/tax-survival-pack" className="text-[#CDAB30] underline">Tax Survival Pack</a>{" "}
+                      <Link to="/tax-survival-pack" className="text-[#CDAB30] underline">Tax Survival Pack</Link>{" "}
                       — it's free and takes 30 seconds to sign up.
                     </p>
                   </div>
@@ -324,7 +324,7 @@ export default function Contact() {
 
                       <p className="text-center text-xs text-[#1A1A1A]/30">
                         By submitting this form you agree to our{" "}
-                        <a href="/legal/privacy" className="underline hover:text-[#CDAB30]">Privacy Policy</a>.
+                        <Link to="/legal/privacy" className="underline hover:text-[#CDAB30]">Privacy Policy</Link>.
                         We never share your details with third parties.
                       </p>
                     </form>

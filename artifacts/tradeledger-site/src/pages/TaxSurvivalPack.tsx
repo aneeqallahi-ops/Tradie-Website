@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { Check, Shield, Clock, ArrowRight } from "lucide-react";
 
@@ -186,7 +187,7 @@ export default function TaxSurvivalPack() {
                       </button>
                       <p className="text-center text-xs text-[#1A1A1A]/30">
                         By subscribing you agree to our{" "}
-                        <a href="/legal/privacy" className="underline hover:text-[#CDAB30]">Privacy Policy</a>.
+                        <Link to="/legal/privacy" className="underline hover:text-[#CDAB30]">Privacy Policy</Link>.
                         Unsubscribe any time.
                       </p>
                     </form>
