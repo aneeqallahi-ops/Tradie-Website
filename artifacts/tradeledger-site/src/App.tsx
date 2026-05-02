@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Layout from "@/components/layout/Layout";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 import Home from "@/pages/Home";
 import Product from "@/pages/Product";
 import Pricing from "@/pages/Pricing";
@@ -19,6 +20,7 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Layout>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/product" element={<Product />} />
