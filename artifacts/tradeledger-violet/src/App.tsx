@@ -4,23 +4,29 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
-const queryClient = new QueryClient();
+import Layout from "@/components/layout/Layout";
+import Home from "@/pages/Home";
+import Product from "@/pages/Product";
+import Pricing from "@/pages/Pricing";
+import About from "@/pages/About";
+import Resources from "@/pages/Resources";
+import Contact from "@/pages/Contact";
+import TaxSurvivalPack from "@/pages/TaxSurvivalPack";
+import { Cursor } from "@/components/effects/Cursor";
+import { Preloader } from "@/components/effects/Preloader";
 
-function Home() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">Replit Agent is building...</h1>
-        <p className="mt-2 text-sm text-gray-600">Your app will appear here once it's ready.</p>
-      </div>
-    </div>
-  );
-}
+const queryClient = new QueryClient();
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/product" component={Product} />
+      <Route path="/pricing" component={Pricing} />
+      <Route path="/about" component={About} />
+      <Route path="/resources" component={Resources} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/tax-survival-pack" component={TaxSurvivalPack} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -31,7 +37,11 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
+          <Preloader />
+          <Cursor />
+          <Layout>
+            <Router />
+          </Layout>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>
