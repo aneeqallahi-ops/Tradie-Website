@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, BarChart2, Clock, Truck, Briefcase, TrendingUp, Shield, FileText, DollarSign, Users } from "lucide-react";
 
@@ -233,10 +233,10 @@ export default function Product() {
             <h2 className="font-display text-5xl text-white mb-6">Ready to see it working for your business?</h2>
             <p className="text-white/80 text-xl mb-10">Start free. No credit card required. Takes 3 minutes to set up.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#E8610A] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5" data-testid="button-product-bottom-cta">
+              <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#E8610A] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5" data-testid="button-product-bottom-cta">
                 Get started free <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link href="/pricing" className="inline-flex items-center justify-center gap-2 bg-white/20 text-white font-bold px-10 py-5 rounded-2xl hover:bg-white/30 transition-all border border-white/30" data-testid="button-product-pricing">
+              <Link to="/pricing" className="inline-flex items-center justify-center gap-2 bg-white/20 text-white font-bold px-10 py-5 rounded-2xl hover:bg-white/30 transition-all border border-white/30" data-testid="button-product-pricing">
                 See pricing
               </Link>
             </div>

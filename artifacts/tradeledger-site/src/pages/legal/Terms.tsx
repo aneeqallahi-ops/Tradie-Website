@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 
 const sections = [
   {
@@ -137,8 +137,8 @@ export default function Terms() {
           </div>
 
           <div className="mt-6 flex gap-4 text-sm">
-            <Link href="/legal/privacy" className="text-[#E8610A] hover:underline" data-testid="link-legal-privacy">Privacy Policy</Link>
-            <Link href="/legal/acceptable-use" className="text-[#E8610A] hover:underline" data-testid="link-legal-aup">Acceptable Use Policy</Link>
+            <Link to="/legal/privacy" className="text-[#E8610A] hover:underline" data-testid="link-legal-privacy">Privacy Policy</Link>
+            <Link to="/legal/acceptable-use" className="text-[#E8610A] hover:underline" data-testid="link-legal-aup">Acceptable Use Policy</Link>
           </div>
         </div>
       </section>

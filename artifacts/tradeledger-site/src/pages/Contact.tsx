@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
-import { MapPin, Phone, Mail, Clock, Check, ArrowRight } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Check, ArrowRight, CalendarDays } from "lucide-react";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -52,6 +53,108 @@ export default function Contact() {
               No offshore call centres. No chatbots. Every enquiry is handled by a CPA at GBS Accountants — the firm behind TradeLedger.
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      {/* BOOKING WIDGET */}
+      <section className="py-20 bg-white border-b border-[#E8E3DC]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <FadeIn>
+            <div className="bg-[#001232] rounded-3xl overflow-hidden" data-testid="section-booking-widget">
+              <div className="grid grid-cols-1 lg:grid-cols-5">
+                {/* Left panel */}
+                <div className="lg:col-span-2 p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-white/10">
+                  <div className="w-12 h-12 bg-[#CDAB30] rounded-2xl flex items-center justify-center mb-6">
+                    <CalendarDays className="w-6 h-6 text-[#001232]" />
+                  </div>
+                  <h2 className="font-display text-3xl text-white mb-3">Book a free call</h2>
+                  <p className="text-white/60 text-sm leading-relaxed mb-8">
+                    Pick a time and speak directly with a CPA at GBS Accountants. No scripts, no sales pitch — just a plain-English conversation about your tax situation.
+                  </p>
+                  <div className="space-y-3">
+                    {[
+                      { label: "Duration", value: "30 minutes" },
+                      { label: "Format", value: "Phone or video call" },
+                      { label: "Who", value: "Qualified CPA (not a sales rep)" },
+                      { label: "Cost", value: "Free" },
+                    ].map(item => (
+                      <div key={item.label} className="flex items-center justify-between py-2 border-b border-white/10 last:border-0">
+                        <span className="text-white/40 text-sm">{item.label}</span>
+                        <span className="text-white text-sm font-medium">{item.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right: mock calendar */}
+                <div className="lg:col-span-3 p-8 lg:p-10">
+                  <div className="flex items-center justify-between mb-6">
+                    <button className="text-white/40 hover:text-white transition-colors" aria-label="Previous month">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    <span className="text-white font-semibold">May 2026</span>
+                    <button className="text-white/40 hover:text-white transition-colors" aria-label="Next month">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                  </div>
+
+                  {/* Day labels */}
+                  <div className="grid grid-cols-7 gap-1 mb-2">
+                    {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(d => (
+                      <div key={d} className="text-center text-white/30 text-xs font-medium py-1">{d}</div>
+                    ))}
+                  </div>
+
+                  {/* Date grid — May 2026 starts Thursday (offset 3) */}
+                  <div className="grid grid-cols-7 gap-1">
+                    {Array.from({ length: 35 }, (_, i) => {
+                      const day = i - 3;
+                      if (day < 1 || day > 31) return <div key={i} />;
+                      const isWeekend = (i % 7) >= 5;
+                      const isAvailable = !isWeekend && [6,7,8,12,13,14,15,19,20,21,22,26,27,28].includes(day);
+                      const isHighlight = day === 13;
+                      return (
+                        <button
+                          key={i}
+                          disabled={!isAvailable}
+                          className={`aspect-square rounded-xl text-sm font-medium transition-all flex items-center justify-center
+                            ${isHighlight ? "bg-[#CDAB30] text-[#001232] font-bold shadow-lg" :
+                              isAvailable ? "bg-white/10 text-white hover:bg-[#E8610A] hover:text-white" :
+                              "text-white/20 cursor-default"}`}
+                          data-testid={isAvailable ? `button-cal-day-${day}` : undefined}
+                        >
+                          {day}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Time slots */}
+                  <div className="mt-6 border-t border-white/10 pt-6">
+                    <p className="text-white/40 text-xs uppercase tracking-widest mb-3">Available times — Wednesday 13 May</p>
+                    <div className="flex flex-wrap gap-2">
+                      {["9:00 am", "9:30 am", "10:00 am", "11:00 am", "1:30 pm", "2:00 pm", "3:00 pm"].map((time, i) => (
+                        <button
+                          key={time}
+                          className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
+                            i === 2
+                              ? "bg-[#E8610A] border-[#E8610A] text-white"
+                              : "border-white/20 text-white hover:border-[#CDAB30] hover:text-[#CDAB30]"
+                          }`}
+                          data-testid={`button-timeslot-${i}`}
+                        >
+                          {time}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-white/30 text-xs mt-4">
+                      All times shown in AEST. A confirmation email will be sent once your booking is finalised.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
         </div>
       </section>
 

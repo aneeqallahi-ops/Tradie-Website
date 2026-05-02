@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -13,7 +13,8 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [location] = useLocation();
+  const location = useLocation();
+  const pathname = location.pathname;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -23,9 +24,9 @@ export default function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
-  }, [location]);
+  }, [pathname]);
 
-  const isHome = location === "/";
+  const isHome = pathname === "/";
 
   return (
     <header
@@ -37,8 +38,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-18">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group" data-testid="link-home-logo">
+          <Link to="/" className="flex items-center gap-3 group" data-testid="link-home-logo">
             <div className="w-8 h-8 rounded-lg bg-[#E8610A] flex items-center justify-center shadow-sm">
               <span className="text-white font-bold text-sm font-display">TL</span>
             </div>
@@ -46,21 +46,20 @@ export default function Navbar() {
               <span className={`text-lg font-display font-semibold tracking-tight transition-colors ${scrolled || !isHome ? "text-[#001232]" : "text-white"}`}>
                 TradeLedger
               </span>
-              <span className={`text-[10px] transition-colors ${scrolled || !isHome ? "text-[#CDAB30]" : "text-[#CDAB30]"}`}>
+              <span className="text-[10px] text-[#CDAB30]">
                 A GBS Accountants company
               </span>
             </div>
           </Link>
 
-          {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 className={`text-sm font-medium transition-colors hover:text-[#E8610A] ${
                   scrolled || !isHome ? "text-[#1A1A1A]" : "text-white/90"
-                } ${location === link.href ? "text-[#E8610A]" : ""}`}
+                } ${pathname === link.href ? "text-[#E8610A]" : ""}`}
                 data-testid={`link-nav-${link.label.toLowerCase()}`}
               >
                 {link.label}
@@ -68,10 +67,9 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <Link
-              href="/contact"
+              to="/contact"
               className={`text-sm font-medium transition-colors hover:text-[#E8610A] ${
                 scrolled || !isHome ? "text-[#1A1A1A]" : "text-white/80"
               }`}
@@ -80,7 +78,7 @@ export default function Navbar() {
               Book a call
             </Link>
             <Link
-              href="/tax-survival-pack"
+              to="/tax-survival-pack"
               className="bg-[#E8610A] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#C9520A] transition-all hover:shadow-md hover:-translate-y-px"
               data-testid="link-nav-cta"
             >
@@ -88,7 +86,6 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile burger */}
           <button
             className={`lg:hidden p-2 rounded-lg transition-colors ${scrolled || !isHome ? "text-[#1A1A1A]" : "text-white"}`}
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -100,14 +97,13 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu */}
       {mobileOpen && (
         <div className="lg:hidden bg-white border-t border-[#E8E3DC] shadow-lg">
           <div className="px-4 py-4 flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 className="text-[#1A1A1A] font-medium py-3 px-3 rounded-lg hover:bg-[#F2EDE8] hover:text-[#E8610A] transition-colors"
                 data-testid={`link-mobile-${link.label.toLowerCase()}`}
               >
@@ -116,14 +112,14 @@ export default function Navbar() {
             ))}
             <div className="pt-3 mt-2 border-t border-[#E8E3DC] flex flex-col gap-2">
               <Link
-                href="/contact"
+                to="/contact"
                 className="text-center py-3 px-4 rounded-xl border border-[#E8E3DC] text-[#1A1A1A] font-medium hover:border-[#E8610A] hover:text-[#E8610A] transition-colors"
                 data-testid="link-mobile-book-call"
               >
                 Book a call
               </Link>
               <Link
-                href="/tax-survival-pack"
+                to="/tax-survival-pack"
                 className="text-center bg-[#E8610A] text-white font-semibold py-3 px-4 rounded-xl hover:bg-[#C9520A] transition-colors"
                 data-testid="link-mobile-cta"
               >

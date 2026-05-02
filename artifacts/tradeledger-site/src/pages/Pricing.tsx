@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { Check, X, ArrowRight } from "lucide-react";
 
@@ -334,7 +334,7 @@ export default function Pricing() {
                 <div className="font-display text-5xl font-bold text-[#E8610A] mb-2">$99</div>
                 <div className="font-semibold text-[#1A1A1A] text-lg mb-2">BAS Lodgment</div>
                 <p className="text-[#1A1A1A]/60 text-sm mb-6">CPA prepares and lodges your BAS with the ATO. Includes review and confirmation.</p>
-                <Link href="/contact" className="block bg-[#1A1A1A] text-white py-3 rounded-xl font-semibold text-sm hover:bg-[#E8610A] transition-colors" data-testid="button-alacarte-bas">
+                <Link to="/contact" className="block bg-[#1A1A1A] text-white py-3 rounded-xl font-semibold text-sm hover:bg-[#E8610A] transition-colors" data-testid="button-alacarte-bas">
                   Book BAS lodgment
                 </Link>
               </div>
@@ -344,7 +344,7 @@ export default function Pricing() {
                 <div className="font-display text-5xl font-bold text-[#E8610A] mb-2">$285</div>
                 <div className="font-semibold text-[#1A1A1A] text-lg mb-2">Tax Return</div>
                 <p className="text-[#1A1A1A]/60 text-sm mb-6">Individual tax return lodgment by a registered CPA. Sole trader schedules included.</p>
-                <Link href="/contact" className="block bg-[#1A1A1A] text-white py-3 rounded-xl font-semibold text-sm hover:bg-[#E8610A] transition-colors" data-testid="button-alacarte-taxreturn">
+                <Link to="/contact" className="block bg-[#1A1A1A] text-white py-3 rounded-xl font-semibold text-sm hover:bg-[#E8610A] transition-colors" data-testid="button-alacarte-taxreturn">
                   Book tax return
                 </Link>
               </div>
@@ -363,7 +363,7 @@ export default function Pricing() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
             <h2 className="font-display text-5xl text-white mb-6">Start free. Upgrade when you're ready.</h2>
-            <Link href="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#E8610A] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg" data-testid="button-pricing-bottom-cta">
+            <Link to="/tax-survival-pack" className="inline-flex items-center justify-center gap-2 bg-white text-[#E8610A] font-bold px-10 py-5 rounded-2xl hover:bg-[#F2EDE8] transition-all hover:-translate-y-0.5 text-lg" data-testid="button-pricing-bottom-cta">
               Get started — it's free <ArrowRight className="w-5 h-5" />
             </Link>
           </FadeIn>

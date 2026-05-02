@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 
 const footerLinks = {
   Product: [
@@ -23,10 +23,8 @@ const footerLinks = {
 export default function Footer() {
   return (
     <footer className="bg-[#001232] text-white">
-      {/* Main footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
-          {/* Brand column */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-9 h-9 rounded-xl bg-[#E8610A] flex items-center justify-center">
@@ -42,7 +40,6 @@ export default function Footer() {
               Managed business platform for Australian tradies. Job management software bundled with real CPA-backed accounting and tax services.
             </p>
 
-            {/* GBS lockup */}
             <div className="flex items-center gap-3 mb-6">
               <img
                 src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
@@ -53,7 +50,6 @@ export default function Footer() {
               <span className="text-white/40 text-xs">Parent company</span>
             </div>
 
-            {/* Social */}
             <div className="flex items-center gap-3">
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-[#E8610A] transition-colors" data-testid="link-social-linkedin" aria-label="LinkedIn">
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -67,13 +63,12 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
               <h4 className="text-white/40 text-xs font-semibold uppercase tracking-widest mb-4">{category}</h4>
               <ul className="space-y-3">
                 {links.map((link) => (
-                  <li key={link.href}>
+                  <li key={link.href + link.label}>
                     {link.href.startsWith("http") ? (
                       <a
                         href={link.href}
@@ -86,7 +81,7 @@ export default function Footer() {
                       </a>
                     ) : (
                       <Link
-                        href={link.href}
+                        to={link.href}
                         className="text-white/70 text-sm hover:text-white transition-colors"
                         data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                       >
@@ -101,7 +96,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -111,11 +105,6 @@ export default function Footer() {
             </div>
             <div className="flex items-center gap-4">
               <span className="text-white/30 text-xs">Made in Australia</span>
-              <div className="w-6 h-4 rounded-sm overflow-hidden flex">
-                <div className="w-full h-1/3 bg-[#00008B]" />
-                <div className="w-full h-1/3 bg-[#FFFFFF]" />
-                <div className="w-full h-1/3 bg-[#FF0000]" />
-              </div>
             </div>
           </div>
           <div className="mt-4 text-white/25 text-xs leading-relaxed max-w-3xl">

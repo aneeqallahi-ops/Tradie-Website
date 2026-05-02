@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { Link } from "wouter";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { motion, useInView, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, Star, Shield, Clock, TrendingUp, FileText, Truck, BarChart2, Briefcase, X } from "lucide-react";
 
@@ -228,6 +228,104 @@ function ProblemCard({ problem, index }: { problem: typeof problems[0]; index: n
       <h3 className="text-lg font-semibold text-[#1A1A1A] mb-3">{problem.title}</h3>
       <p className="text-[#1A1A1A]/60 text-sm leading-relaxed">{problem.desc}</p>
     </motion.div>
+  );
+}
+
+function TestimonialCarousel() {
+  const [current, setCurrent] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const total = testimonials.length;
+  const visibleCount = 2;
+  const maxIndex = total - visibleCount;
+
+  const prev = useCallback(() => setCurrent(c => Math.max(0, c - 1)), []);
+  const next = useCallback(() => setCurrent(c => Math.min(maxIndex, c + 1)), [maxIndex]);
+
+  const getOffset = () => {
+    if (!containerRef.current) return "0px";
+    const cardEl = containerRef.current.querySelector<HTMLElement>("[data-carousel-card]");
+    if (!cardEl) return "0px";
+    const cardWidth = cardEl.offsetWidth + 24; // card + gap-6 (24px)
+    return `-${current * cardWidth}px`;
+  };
+
+  return (
+    <div data-testid="testimonial-carousel" data-current={current}>
+      <div className="overflow-hidden" ref={containerRef} aria-label="Testimonials carousel">
+        <div
+          className="flex gap-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{ transform: `translateX(${getOffset()})` }}
+        >
+          {testimonials.map((t, i) => (
+            <div
+              key={t.name}
+              data-carousel-card
+              className="flex-none w-full md:w-[calc(50%-12px)]"
+            >
+              <div
+                className="bg-white rounded-2xl p-8 border border-[#E8E3DC] h-full"
+                data-testid={`card-testimonial-${i}`}
+              >
+                <div className="flex mb-4 gap-1">
+                  {[...Array(5)].map((_, j) => (
+                    <Star key={j} className="w-4 h-4 fill-[#E8610A] text-[#E8610A]" />
+                  ))}
+                </div>
+                <blockquote className="text-[#1A1A1A]/80 leading-relaxed mb-6 text-sm">
+                  "{t.quote}"
+                </blockquote>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#001232] flex items-center justify-center text-white text-sm font-bold">
+                    {t.avatar}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-[#1A1A1A] text-sm">{t.name}</div>
+                    <div className="text-[#1A1A1A]/50 text-xs">{t.trade} &middot; {t.location}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center gap-4 mt-8">
+        <button
+          onClick={prev}
+          disabled={current === 0}
+          className="w-10 h-10 rounded-full bg-white border border-[#E8E3DC] flex items-center justify-center text-[#1A1A1A] hover:border-[#E8610A] hover:text-[#E8610A] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          aria-label="Previous testimonial"
+          data-testid="button-testimonial-prev"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <div className="flex gap-2">
+          {Array.from({ length: maxIndex + 1 }, (_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrent(i)}
+              className={`h-2 rounded-full transition-all ${i === current ? "bg-[#E8610A] w-6" : "bg-[#E8E3DC] w-2"}`}
+              aria-label={`Go to testimonial ${i + 1}`}
+              data-testid={`dot-testimonial-${i}`}
+              data-active={i === current ? "true" : "false"}
+            />
+          ))}
+        </div>
+        <button
+          onClick={next}
+          disabled={current >= maxIndex}
+          className="w-10 h-10 rounded-full bg-white border border-[#E8E3DC] flex items-center justify-center text-[#1A1A1A] hover:border-[#E8610A] hover:text-[#E8610A] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          aria-label="Next testimonial"
+          data-testid="button-testimonial-next"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -736,26 +834,7 @@ export default function Home() {
               <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A]">From the people who use it</h2>
             </div>
           </FadeInSection>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {testimonials.map((t, i) => (
-              <FadeInSection key={t.name} delay={i * 0.1}>
-                <div className="bg-white rounded-2xl p-8 border border-[#E8E3DC] hover:shadow-lg hover:-translate-y-1 transition-all" data-testid={`card-testimonial-${i}`}>
-                  <div className="flex mb-4 gap-1">
-                    {[...Array(5)].map((_, j) => <Star key={j} className="w-4 h-4 fill-[#E8610A] text-[#E8610A]" />)}
-                  </div>
-                  <blockquote className="text-[#1A1A1A]/80 leading-relaxed mb-6 text-sm">"{t.quote}"</blockquote>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#001232] flex items-center justify-center text-white text-sm font-bold">{t.avatar}</div>
-                    <div>
-                      <div className="font-semibold text-[#1A1A1A] text-sm">{t.name}</div>
-                      <div className="text-[#1A1A1A]/50 text-xs">{t.trade} &middot; {t.location}</div>
-                    </div>
-                  </div>
-                </div>
-              </FadeInSection>
-            ))}
-          </div>
+          <TestimonialCarousel />
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Award, Users, Calendar, MapPin } from "lucide-react";
 
@@ -208,7 +208,7 @@ export default function About() {
           <FadeIn>
             <h2 className="font-display text-5xl text-white mb-6">Work with an accounting firm<br />that built the software.</h2>
             <p className="text-white/60 text-xl mb-10">Book a call with one of our CPAs. No obligation. Just a straight conversation about your business.</p>
-            <Link href="/contact" className="inline-flex items-center gap-2 bg-[#E8610A] text-white font-bold px-10 py-5 rounded-2xl hover:bg-[#C9520A] transition-all hover:-translate-y-0.5 hover:shadow-xl text-lg" data-testid="button-about-cta">
+            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#E8610A] text-white font-bold px-10 py-5 rounded-2xl hover:bg-[#C9520A] transition-all hover:-translate-y-0.5 hover:shadow-xl text-lg" data-testid="button-about-cta">
               Book a call with a CPA <ArrowRight className="w-5 h-5" />
             </Link>
           </FadeIn>
