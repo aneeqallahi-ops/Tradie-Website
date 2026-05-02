@@ -120,7 +120,7 @@ const bentoFeatures: Array<{
   title: string;
   desc: string;
   icon: typeof Wallet;
-  size: "tall" | "wide" | "sq";
+  size: "tall" | "wide" | "sq" | "banner";
   accent: "navy" | "gold" | "cream";
   metric?: { label: string; value: string };
 }> = [
@@ -168,7 +168,7 @@ const bentoFeatures: Array<{
     title: "A real CPA on your account",
     desc: "When the ATO calls, you don't pick up. We do.",
     icon: Shield,
-    size: "tall",
+    size: "banner",
     accent: "gold",
     metric: { label: "Avg. response", value: "< 4 hrs" },
   },
@@ -675,6 +675,8 @@ export default function Home() {
                   ? "md:row-span-2 md:col-span-1"
                   : f.size === "wide"
                   ? "md:col-span-2 md:row-span-1"
+                  : f.size === "banner"
+                  ? "md:col-span-3 lg:col-span-4 md:row-span-1"
                   : "md:col-span-1 md:row-span-1";
               const bg = isNavy
                 ? "bg-[#001232] text-white"
