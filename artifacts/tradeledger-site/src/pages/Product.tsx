@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, BarChart2, Clock, Truck, Briefcase, TrendingUp, Shield, FileText, DollarSign, Users } from "lucide-react";
+import FeatureMockup from "@/components/product/FeatureMockup";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -231,22 +232,14 @@ export default function Product() {
                 </div>
               </FadeIn>
               <FadeIn delay={0.15}>
-                <div className={`order-1 ${i % 2 === 0 ? "" : "lg:order-2"} flex justify-center`}>
-                  <div className="w-full max-w-sm bg-white rounded-lg shadow-xl border border-[#E8E3DC] overflow-hidden">
-                    <div className="bg-[#1A1A1A] px-4 py-3 flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded-full bg-red-400" />
-                      <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                      <div className="w-3 h-3 rounded-full bg-green-400" />
-                      <span className="ml-3 text-white/40 text-xs">{feature.name}</span>
-                    </div>
-                    <div className="p-6 bg-[#F2EDE8] flex flex-col items-center justify-center min-h-48">
-                      <div className="w-16 h-16 rounded-lg flex items-center justify-center mb-4" style={{ backgroundColor: feature.color }}>
-                        <feature.icon className="w-8 h-8 text-white" />
-                      </div>
-                      <div className="font-display text-xl font-bold text-[#1A1A1A] text-center mb-2">{feature.name}</div>
-                      <div className="text-sm text-[#1A1A1A]/50 text-center">{feature.tagline}</div>
-                    </div>
+                <div className={`order-1 ${i % 2 === 0 ? "" : "lg:order-2"} flex justify-center relative`}>
+                  <div className="absolute -inset-8 pointer-events-none" aria-hidden>
+                    <div
+                      className={`absolute inset-0 rounded-[3rem] blur-3xl ${feature.dark ? "opacity-20" : "opacity-10"}`}
+                      style={{ background: `radial-gradient(ellipse at center, ${feature.color}, transparent 65%)` }}
+                    />
                   </div>
+                  <FeatureMockup id={feature.id} dark={feature.dark} />
                 </div>
               </FadeIn>
             </div>

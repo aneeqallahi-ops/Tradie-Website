@@ -1256,13 +1256,8 @@ export default function Home() {
               <p className="text-xl text-[#1A1A1A]/70 mb-6 leading-relaxed">
                 It's lodged by a registered CPA whose name is on it. GBS Accountants has been in the construction and trades sector for over 20 years. Tradie is what we built when we got tired of watching our clients get blindsided.
               </p>
-              <div className="flex items-center gap-4 mb-8">
-                <img
-                  src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
-                  alt="GBS Accountants"
-                  className="h-12 w-auto object-contain"
-                  data-testid="img-gbs-logo-trust"
-                />
+              <div className="flex items-center gap-4 mb-8 p-4 rounded-2xl bg-white border border-[#E8E3DC] shadow-sm">
+                <GBSLockup variant="dark" size="lg" showLabel={false} testId="img-gbs-logo-trust" />
                 <div>
                   <div className="font-semibold text-[#001232]">GBS Accountants Pty Ltd</div>
                   <div className="text-sm text-[#1A1A1A]/50">Tax Agent Reg. No. 00000000 &middot; ABN 00 000 000 000</div>
