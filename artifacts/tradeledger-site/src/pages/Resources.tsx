@@ -31,17 +31,84 @@ export default function Resources() {
   return (
     <div className="pt-16">
       {/* Header */}
-      <section className="bg-[#001232] py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Resources</p>
-            <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">
-              Tax knowledge,<br />plain English.
-            </h1>
-            <p className="text-white/60 text-xl max-w-2xl">
-              Written by CPAs who spend their days in the construction and trades sector. No generic accounting blog content — everything here is specific to Australian tradies.
-            </p>
-          </motion.div>
+      <section className="relative bg-[#001232] pt-32 pb-20 overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "radial-gradient(ellipse 70% 50% at 30% 50%, black, transparent)" }} />
+        <div className="absolute -top-20 right-1/4 w-[32rem] h-[32rem] bg-[#CDAB30]/12 rounded-full blur-[120px] pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-7"
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30] animate-pulse" />
+                <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">Resources &amp; Insights</p>
+              </div>
+              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
+                Tax knowledge,<br />
+                <em className="italic text-[#CDAB30]">plain</em> English.
+              </h1>
+              <p className="text-white/60 text-lg max-w-xl leading-relaxed mb-8">
+                Written by CPAs who spend their days in the construction and trades sector. No generic accounting blog content &mdash; everything here is specific to Australian tradies.
+              </p>
+              <div className="flex flex-wrap gap-3 text-sm">
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/60">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30]" />
+                  Updated weekly
+                </span>
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/60">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30]" />
+                  Australian tax law only
+                </span>
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/60">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30]" />
+                  CPA-reviewed
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Right: stat / featured-article preview tile */}
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="lg:col-span-5"
+            >
+              <div className="relative">
+                <div className="absolute -inset-6 bg-gradient-to-br from-[#CDAB30]/20 via-transparent to-transparent rounded-[2rem] blur-2xl" />
+                <div className="relative bg-gradient-to-br from-white/8 to-white/[0.02] border border-white/10 rounded-[1.75rem] p-7 backdrop-blur-sm">
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-white/40 font-medium">
+                      <span className="w-1 h-1 rounded-full bg-[#CDAB30] animate-pulse" />
+                      The library
+                    </span>
+                    <span className="text-[10px] font-mono text-white/40">v.2026</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 mb-5">
+                    <div className="bg-white/[0.03] hover:bg-white/[0.06] rounded-2xl p-4 border border-white/5 transition-colors">
+                      <div className="font-display text-3xl font-bold text-white leading-none">{articles.length}</div>
+                      <div className="text-white/50 text-[11px] mt-1.5">Articles published</div>
+                    </div>
+                    <div className="bg-white/[0.03] hover:bg-white/[0.06] rounded-2xl p-4 border border-white/5 transition-colors">
+                      <div className="font-display text-3xl font-bold text-[#CDAB30] leading-none">{categories.length - 1}</div>
+                      <div className="text-white/50 text-[11px] mt-1.5">Topic categories</div>
+                    </div>
+                  </div>
+                  <div className="bg-[#CDAB30] rounded-2xl p-4 flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-[#001232] flex items-center justify-center flex-shrink-0">
+                      <ArrowRight className="w-4 h-4 text-[#CDAB30]" />
+                    </span>
+                    <div className="flex-1 leading-tight">
+                      <div className="text-[10px] uppercase tracking-widest text-[#001232]/60 font-semibold">Most read</div>
+                      <div className="text-[#001232] font-display text-sm font-semibold mt-0.5">The Tradie Tax Survival Pack</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 

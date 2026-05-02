@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import GBSLockup from "@/components/brand/GBSLockup";
 
 const navLinks = [
   { href: "/product", label: "Features" },
@@ -18,6 +19,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -26,115 +28,133 @@ export default function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
-  const isHome = pathname === "/";
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || !isHome
-          ? "bg-white/95 backdrop-blur-md border-b border-[#E8E3DC] shadow-sm"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-18">
-          <Link to="/" className="flex items-center gap-3 group" data-testid="link-home-logo">
-            <div className="w-8 h-8 rounded-lg bg-[#E8610A] flex items-center justify-center shadow-sm flex-shrink-0">
-              <span className="text-white font-bold text-sm font-display">TL</span>
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className={`text-lg font-display font-semibold tracking-tight transition-colors ${scrolled || !isHome ? "text-[#001232]" : "text-white"}`}>
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-5 pointer-events-none">
+      <div
+        className={`pointer-events-auto mx-auto max-w-6xl transition-all duration-500 ease-out ${
+          scrolled ? "scale-[0.985]" : "scale-100"
+        }`}
+      >
+        <div
+          className={`relative flex items-center justify-between gap-3 rounded-full pl-3 pr-2 py-2 backdrop-blur-2xl transition-all duration-500 ease-out border ${
+            scrolled
+              ? "bg-white/85 border-[#001232]/8 shadow-[0_10px_40px_-12px_rgba(0,18,50,0.18)]"
+              : "bg-white/65 border-white/40 shadow-[0_4px_20px_-8px_rgba(0,18,50,0.12)]"
+          }`}
+        >
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2.5 pl-1 group flex-shrink-0" data-testid="link-home-logo">
+            <span className="relative w-8 h-8 rounded-full bg-[#001232] flex items-center justify-center shadow-inner overflow-hidden">
+              <span className="absolute inset-0 bg-gradient-to-br from-[#CDAB30]/0 via-transparent to-[#CDAB30]/30" />
+              <span className="relative text-[#CDAB30] font-display font-bold text-xs tracking-tight">TL</span>
+              <span className="absolute -right-0.5 -bottom-0.5 w-2 h-2 rounded-full bg-[#CDAB30] ring-2 ring-white" />
+            </span>
+            <span className="hidden sm:flex flex-col leading-none">
+              <span className="text-[15px] font-display font-semibold tracking-tight text-[#001232]">
                 TradeLedger
               </span>
-              <span className="text-[10px] text-[#CDAB30] flex items-center gap-1.5">
-                <img
-                  src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
-                  alt="GBS Accountants"
-                  className={`h-3 w-auto object-contain ${scrolled || !isHome ? "" : "brightness-0 invert"}`}
-                  data-testid="img-gbs-logo-nav"
-                />
-                A GBS Accountants company
+              <span className="text-[9px] text-[#001232]/50 mt-0.5 tracking-wide">
+                a GBS Accountants product
               </span>
-            </div>
+            </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`text-sm font-medium transition-colors hover:text-[#CDAB30] ${
-                  scrolled || !isHome ? "text-[#1A1A1A]" : "text-white/90"
-                } ${pathname === link.href ? "text-[#CDAB30]" : ""}`}
-                data-testid={`link-nav-${link.label.toLowerCase()}`}
-              >
-                {link.label}
-              </Link>
-            ))}
+          {/* Desktop nav */}
+          <nav className="hidden lg:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
+            {navLinks.map((link) => {
+              const active = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`relative text-[13px] font-medium px-3.5 py-1.5 rounded-full transition-all duration-300 ${
+                    active
+                      ? "text-[#001232]"
+                      : "text-[#001232]/60 hover:text-[#001232]"
+                  }`}
+                  data-testid={`link-nav-${link.label.toLowerCase()}`}
+                >
+                  {active && (
+                    <span className="absolute inset-0 rounded-full bg-[#001232]/5" />
+                  )}
+                  <span className="relative">{link.label}</span>
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
+          {/* CTA cluster */}
+          <div className="hidden lg:flex items-center gap-1.5 flex-shrink-0">
             <Link
               to="/contact"
-              className={`text-sm font-medium transition-colors hover:text-[#CDAB30] ${
-                scrolled || !isHome ? "text-[#1A1A1A]" : "text-white/80"
-              }`}
+              className="text-[13px] font-medium text-[#001232]/70 hover:text-[#001232] px-3 py-1.5 transition-colors"
               data-testid="link-nav-book-call"
             >
               Book a call
             </Link>
             <Link
               to="/tax-survival-pack"
-              className="bg-[#CDAB30] text-[#001232] text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#B8961F] transition-all hover:shadow-md hover:-translate-y-px"
+              className="group inline-flex items-center gap-1.5 bg-[#001232] text-white text-[13px] font-medium pl-4 pr-1.5 py-1.5 rounded-full hover:bg-[#001232]/90 transition-all"
               data-testid="link-nav-cta"
             >
-              Get the Tax Pack
+              <span>Get the Tax Pack</span>
+              <span className="w-6 h-6 rounded-full bg-[#CDAB30] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
+                <ArrowUpRight className="w-3 h-3 text-[#001232]" strokeWidth={2.5} />
+              </span>
             </Link>
           </div>
 
+          {/* Mobile toggle */}
           <button
-            className={`lg:hidden p-2 rounded-lg transition-colors ${scrolled || !isHome ? "text-[#1A1A1A]" : "text-white"}`}
+            className="lg:hidden p-2 rounded-full text-[#001232] hover:bg-[#001232]/5 transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
             data-testid="button-mobile-menu"
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </div>
 
-      {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E8E3DC] shadow-lg">
-          <div className="px-4 py-4 flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className="text-[#1A1A1A] font-medium py-3 px-3 rounded-lg hover:bg-[#F2EDE8] hover:text-[#CDAB30] transition-colors"
-                data-testid={`link-mobile-${link.label.toLowerCase()}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="pt-3 mt-2 border-t border-[#E8E3DC] flex flex-col gap-2">
-              <Link
-                to="/contact"
-                className="text-center py-3 px-4 rounded-xl border border-[#E8E3DC] text-[#1A1A1A] font-medium hover:border-[#CDAB30] hover:text-[#CDAB30] transition-colors"
-                data-testid="link-mobile-book-call"
-              >
-                Book a call
-              </Link>
-              <Link
-                to="/tax-survival-pack"
-                className="text-center bg-[#CDAB30] text-[#001232] font-semibold py-3 px-4 rounded-xl hover:bg-[#B8961F] transition-colors"
-                data-testid="link-mobile-cta"
-              >
-                Get the Tax Pack
-              </Link>
+        {/* Mobile drawer */}
+        {mobileOpen && (
+          <div className="lg:hidden mt-2 pointer-events-auto rounded-3xl bg-white/95 backdrop-blur-2xl border border-[#001232]/8 shadow-[0_20px_60px_-15px_rgba(0,18,50,0.25)] overflow-hidden">
+            <div className="px-3 py-3 flex flex-col gap-0.5">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="text-[#001232] font-medium py-3 px-4 rounded-2xl hover:bg-[#001232]/5 transition-colors text-sm"
+                  data-testid={`link-mobile-${link.label.toLowerCase()}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="pt-2 mt-2 border-t border-[#001232]/8 flex flex-col gap-2 px-1">
+                <Link
+                  to="/contact"
+                  className="text-center py-3 px-4 rounded-full border border-[#001232]/10 text-[#001232] font-medium text-sm"
+                  data-testid="link-mobile-book-call"
+                >
+                  Book a call
+                </Link>
+                <Link
+                  to="/tax-survival-pack"
+                  className="text-center bg-[#001232] text-white font-semibold py-3 px-4 rounded-full text-sm flex items-center justify-center gap-2"
+                  data-testid="link-mobile-cta"
+                >
+                  Get the Tax Pack
+                  <span className="w-5 h-5 rounded-full bg-[#CDAB30] flex items-center justify-center">
+                    <ArrowUpRight className="w-3 h-3 text-[#001232]" strokeWidth={2.5} />
+                  </span>
+                </Link>
+                <div className="pt-3 flex justify-center">
+                  <GBSLockup variant="dark" size="sm" />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </header>
   );
 }

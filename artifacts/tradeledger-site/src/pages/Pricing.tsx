@@ -176,29 +176,37 @@ export default function Pricing() {
   return (
     <div className="pt-16">
       {/* Header */}
-      <section className="bg-[#001232] py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative bg-[#001232] pt-32 pb-20 overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "radial-gradient(ellipse 60% 50% at 50% 30%, black, transparent)" }} />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] bg-[#CDAB30]/15 rounded-full blur-[120px] pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Pricing</p>
-            <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">Honest pricing.<br />No hidden extras.</h1>
-            <p className="text-white/60 text-xl max-w-2xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30] animate-pulse" />
+              <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">Pricing</p>
+            </div>
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
+              Honest pricing.<br />
+              <em className="italic text-[#CDAB30]">No hidden</em> extras.
+            </h1>
+            <p className="text-white/60 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
               All prices in AUD, GST-inclusive. Cancel anytime. No lock-in contracts.
             </p>
             {/* Toggle */}
-            <div className="inline-flex items-center gap-4 bg-white/10 rounded-lg p-1.5">
+            <div className="inline-flex items-center gap-2 bg-white/[0.06] backdrop-blur-sm border border-white/10 rounded-full p-1">
               <button
                 onClick={() => setAnnual(false)}
-                className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${!annual ? "bg-[#CDAB30] text-[#001232]" : "text-white/60 hover:text-white"}`}
+                className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${!annual ? "bg-[#CDAB30] text-[#001232] shadow-md" : "text-white/60 hover:text-white"}`}
                 data-testid="button-toggle-monthly"
               >
                 Monthly
               </button>
               <button
                 onClick={() => setAnnual(true)}
-                className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${annual ? "bg-[#CDAB30] text-[#001232]" : "text-white/60 hover:text-white"}`}
+                className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${annual ? "bg-[#CDAB30] text-[#001232] shadow-md" : "text-white/60 hover:text-white"}`}
                 data-testid="button-toggle-annual"
               >
-                Annual <span className="text-[#CDAB30] text-xs ml-1">Save 20%</span>
+                Annual <span className={`text-xs ml-1 ${annual ? "text-[#001232]/60" : "text-[#CDAB30]"}`}>Save 20%</span>
               </button>
             </div>
           </motion.div>

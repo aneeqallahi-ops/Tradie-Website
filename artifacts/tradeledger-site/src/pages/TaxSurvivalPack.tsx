@@ -81,19 +81,25 @@ export default function TaxSurvivalPack() {
   return (
     <div className="pt-16">
       {/* Hero */}
-      <section className="bg-[#001232] py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <section className="relative bg-[#001232] pt-32 pb-20 overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent)" }} />
+        <div className="absolute -top-20 left-1/4 w-[32rem] h-[32rem] bg-[#CDAB30]/12 rounded-full blur-[120px] pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
-              <div className="inline-flex items-center gap-2 bg-[#CDAB30]/20 text-[#CDAB30] text-xs font-bold px-4 py-2 rounded-full mb-6 border border-[#CDAB30]/30 uppercase tracking-widest">
-                Free resource
+              <div className="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6">
+                <span className="inline-flex items-center gap-1.5 bg-[#CDAB30]/15 text-[#CDAB30] text-[10px] font-semibold px-2 py-1 rounded-full uppercase tracking-widest">
+                  <span className="w-1 h-1 rounded-full bg-[#CDAB30] animate-pulse" />
+                  Free
+                </span>
+                <span className="text-white/70 text-xs">5 days &middot; 5 lessons &middot; written by CPAs</span>
               </div>
-              <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">
+              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
                 The Tradie Tax<br />
-                <span className="text-[#CDAB30]">Survival Pack</span>
+                <em className="italic text-[#CDAB30]">Survival</em> Pack
               </h1>
-              <p className="text-white/60 text-xl mb-6 leading-relaxed">
-                Five days. Five lessons. The tax knowledge your accountant charges $500 an hour to explain — delivered free to your inbox, in plain English.
+              <p className="text-white/60 text-lg mb-8 leading-relaxed max-w-lg">
+                Five days. Five lessons. The tax knowledge your accountant charges $500 an hour to explain &mdash; delivered free to your inbox, in plain English.
               </p>
               <div className="space-y-3 mb-8">
                 {["No credit card required", "Delivered over 5 days", "Written by GBS Accountants CPAs", "Australian tax law only"].map(item => (

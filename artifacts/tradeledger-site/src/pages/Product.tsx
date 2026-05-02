@@ -155,21 +155,49 @@ export default function Product() {
   return (
     <div className="pt-16">
       {/* Header */}
-      <section className="bg-[#001232] py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative bg-[#001232] pt-32 pb-20 overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "radial-gradient(ellipse 60% 50% at 50% 30%, black, transparent)" }} />
+        <div className="absolute -top-20 right-1/4 w-[32rem] h-[32rem] bg-[#CDAB30]/12 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute -top-20 left-1/4 w-[24rem] h-[24rem] bg-[#CDAB30]/10 rounded-full blur-[100px] pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">The product</p>
-            <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">Every feature.<br />Built for tradies.</h1>
-            <p className="text-white/60 text-xl max-w-2xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30] animate-pulse" />
+              <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">The product</p>
+            </div>
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
+              Every feature.<br />
+              Built for <em className="italic text-[#CDAB30]">tradies</em>.
+            </h1>
+            <p className="text-white/60 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
               Nine features. Nine problems solved. Built by accountants who've spent 20 years watching tradies get shortchanged by software that stops at the invoice.
             </p>
             <Link
               to="/pricing"
-              className="inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold px-8 py-4 rounded-lg hover:bg-[#B8961F] transition-all hover:-translate-y-0.5 hover:shadow-xl"
+              className="group inline-flex items-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold pl-7 pr-2 py-2.5 rounded-full hover:bg-white transition-all hover:shadow-2xl hover:shadow-[#CDAB30]/30 hover:-translate-y-0.5"
               data-testid="button-product-cta"
             >
-              See pricing <ArrowRight className="w-5 h-5" />
+              <span className="text-[15px]">See pricing</span>
+              <span className="w-9 h-9 rounded-full bg-[#001232] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
+                <ArrowRight className="w-4 h-4 text-[#CDAB30]" strokeWidth={2.5} />
+              </span>
             </Link>
+
+            {/* Quick feature pills */}
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto">
+              {features.slice(0, 9).map((f, i) => (
+                <motion.span
+                  key={f.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.4 + i * 0.04 }}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/65 text-xs font-medium"
+                >
+                  <f.icon className="w-3 h-3 text-[#CDAB30]" />
+                  {f.name}
+                </motion.span>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>

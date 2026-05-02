@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { motion, useInView, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { ArrowRight, Check, ChevronDown, Star, Shield, Clock, TrendingUp, FileText, Truck, BarChart2, Briefcase, X } from "lucide-react";
+import { motion, useInView, useScroll, useTransform, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Star, Shield, Clock, TrendingUp, FileText, Truck, BarChart2, Briefcase, Wallet, Zap, Sparkles, Receipt, PieChart } from "lucide-react";
+// (X icon removed with comparison table)
+import GBSLockup from "@/components/brand/GBSLockup";
 
 
 function DashboardMockup() {
@@ -114,15 +116,62 @@ const problems = [
   },
 ];
 
-const comparisonRows = [
-  { feature: "Job management & quoting", tradify: true, fergus: true, servicem8: true, tl: true },
-  { feature: "Invoice & payment tracking", tradify: true, fergus: true, servicem8: true, tl: true },
-  { feature: "Real-time tax liability view", tradify: false, fergus: false, servicem8: false, tl: true },
-  { feature: "BAS countdown & lodgment", tradify: false, fergus: false, servicem8: false, tl: true },
-  { feature: "Vehicle logbook (12-week rule)", tradify: false, fergus: false, servicem8: false, tl: true },
-  { feature: "ATO benchmark comparison", tradify: false, fergus: false, servicem8: false, tl: true },
-  { feature: "Human CPA on your account", tradify: false, fergus: false, servicem8: false, tl: true },
-  { feature: "Tax return lodgment", tradify: false, fergus: false, servicem8: false, tl: true },
+const bentoFeatures: Array<{
+  title: string;
+  desc: string;
+  icon: typeof Wallet;
+  size: "tall" | "wide" | "sq";
+  accent: "navy" | "gold" | "cream";
+  metric?: { label: string; value: string };
+}> = [
+  {
+    title: "What you actually keep",
+    desc: "Live tax-aware P&L. Watch every dollar from invoice to inbox.",
+    icon: Wallet,
+    size: "tall",
+    accent: "navy",
+    metric: { label: "Net this quarter", value: "$68,420" },
+  },
+  {
+    title: "BAS countdown",
+    desc: "Know your liability weeks before it's due. Lodge in one tap.",
+    icon: Clock,
+    size: "wide",
+    accent: "gold",
+    metric: { label: "Due in", value: "28 days" },
+  },
+  {
+    title: "Vehicle logbook",
+    desc: "12-week rule, automated from your phone.",
+    icon: Truck,
+    size: "sq",
+    accent: "cream",
+    metric: { label: "Logged", value: "4,821 km" },
+  },
+  {
+    title: "ATO benchmark check",
+    desc: "Compare your margins against the official trade benchmarks before the ATO does.",
+    icon: PieChart,
+    size: "sq",
+    accent: "cream",
+    metric: { label: "Status", value: "Within range" },
+  },
+  {
+    title: "Receipt capture",
+    desc: "Snap a receipt, auto-categorised, GST-coded, attached to a job.",
+    icon: Receipt,
+    size: "wide",
+    accent: "navy",
+    metric: { label: "This week", value: "23 receipts" },
+  },
+  {
+    title: "A real CPA on your account",
+    desc: "When the ATO calls, you don't pick up. We do.",
+    icon: Shield,
+    size: "tall",
+    accent: "gold",
+    metric: { label: "Avg. response", value: "< 4 hrs" },
+  },
 ];
 
 const productScreens = [
@@ -336,6 +385,7 @@ export default function Home() {
 
   const heroRef = useRef<HTMLDivElement>(null);
   const heroInView = useInView(heroRef, { once: true });
+  const prefersReducedMotion = useReducedMotion();
 
   const tourRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: tourRef, offset: ["start start", "end end"] });
@@ -354,97 +404,222 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden">
       {/* HERO */}
-      <section ref={heroRef} className="relative min-h-screen bg-[#001232] flex items-center pt-16">
-        {/* Subtle grid */}
-        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
-        {/* Orange glow */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#CDAB30]/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-1/4 left-1/4 w-64 h-64 bg-[#CDAB30]/10 rounded-full blur-3xl pointer-events-none" />
+      <section ref={heroRef} className="relative bg-[#001232] pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        {/* Background layers */}
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "radial-gradient(ellipse 80% 60% at 50% 30%, black, transparent)" }} />
+        <div className="absolute -top-32 right-[10%] w-[40rem] h-[40rem] bg-[#CDAB30]/15 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/3 -left-32 w-[28rem] h-[28rem] bg-[#CDAB30]/10 rounded-full blur-[100px] pointer-events-none" />
+        {/* Aurora top line */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#CDAB30]/40 to-transparent" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={heroInView ? { opacity: 1, x: 0 } : {}}
+              initial={{ opacity: 0, y: 24 }}
+              animate={heroInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7"
             >
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 bg-white/10 text-[#CDAB30] text-xs font-semibold px-4 py-2 rounded-full mb-6 border border-[#CDAB30]/30">
-                <img src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png" alt="GBS" className="h-4 w-auto brightness-0 invert" />
-                A GBS Accountants company
-              </div>
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-8"
+              >
+                <span className="inline-flex items-center gap-1.5 bg-[#CDAB30]/15 text-[#CDAB30] text-[10px] font-semibold px-2 py-1 rounded-full uppercase tracking-widest">
+                  <span className="w-1 h-1 rounded-full bg-[#CDAB30] animate-pulse" />
+                  New
+                </span>
+                <span className="text-white/70 text-xs">Tax Survival Pack &mdash; 5 free lessons in your inbox</span>
+                <ArrowUpRight className="w-3 h-3 text-white/50" />
+              </motion.div>
 
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
-                What you actually keep,<br />
-                <span className="text-[#CDAB30]">after tax.</span>{" "}
-                <span className="text-white/60">In real time.</span>
+              {/* Headline with italic Forum accents */}
+              <h1 className="font-display text-[44px] sm:text-6xl lg:text-7xl xl:text-[80px] font-normal text-white leading-[0.98] tracking-[-0.02em] mb-7">
+                Know what you{" "}
+                <span className="relative inline-block">
+                  <em className="italic text-[#CDAB30]">actually keep</em>
+                  <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+                    <motion.path
+                      d="M2 8 Q 50 2, 100 7 T 198 6"
+                      fill="none"
+                      stroke="#CDAB30"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      initial={{ pathLength: 0 }}
+                      animate={heroInView ? { pathLength: 1 } : {}}
+                      transition={{ duration: 1.2, delay: 0.6, ease: "easeOut" }}
+                    />
+                  </svg>
+                </span>
+                <br />
+                after tax. In <em className="italic text-white/55">real time.</em>
               </h1>
 
-              <p className="text-white/70 text-xl leading-relaxed mb-10 max-w-lg">
-                Job management software bundled with a real CPA who knows your numbers. The first platform that tells you what your tax bill will be — before it arrives.
+              <p className="text-white/60 text-lg lg:text-xl leading-relaxed mb-10 max-w-xl">
+                The first platform built by accountants for Australian tradies. Live tax dashboard, BAS countdown, and a real CPA on your account &mdash; not a chatbot.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-3 mb-12">
                 <Link
                   to="/tax-survival-pack"
-                  className="inline-flex items-center justify-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold px-8 py-4 rounded-lg hover:bg-[#B8961F] transition-all hover:shadow-xl hover:shadow-orange-900/30 hover:-translate-y-0.5 text-lg"
+                  className="group inline-flex items-center justify-center gap-2 bg-[#CDAB30] text-[#001232] font-semibold pl-7 pr-2 py-2.5 rounded-full hover:bg-white transition-all hover:shadow-2xl hover:shadow-[#CDAB30]/30 hover:-translate-y-0.5"
                   data-testid="button-hero-primary"
                 >
-                  Get the Tax Survival Pack
-                  <ArrowRight className="w-5 h-5" />
+                  <span className="text-[15px]">Get the Tax Survival Pack</span>
+                  <span className="w-9 h-9 rounded-full bg-[#001232] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
+                    <ArrowUpRight className="w-4 h-4 text-[#CDAB30]" strokeWidth={2.5} />
+                  </span>
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 bg-white/10 text-white font-semibold px-8 py-4 rounded-lg hover:bg-white/20 transition-all border border-white/20 text-lg"
+                  className="inline-flex items-center justify-center gap-2 bg-white/5 text-white font-medium px-6 py-3.5 rounded-full hover:bg-white/10 transition-all border border-white/15 backdrop-blur-sm text-[15px]"
                   data-testid="button-hero-secondary"
                 >
                   Book a call with a CPA
                 </Link>
               </div>
 
-              <div className="flex items-center gap-6 mt-10">
-                <div className="flex -space-x-2">
-                  {["DH", "BT", "MK", "SW"].map((init) => (
-                    <div key={init} className="w-8 h-8 rounded-full bg-[#CDAB30] flex items-center justify-center text-white text-xs font-bold border-2 border-[#001232]">
-                      {init}
-                    </div>
-                  ))}
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-2.5">
+                    {["DH", "BT", "MK", "SW"].map((init, i) => (
+                      <div
+                        key={init}
+                        className="relative w-9 h-9 rounded-full flex items-center justify-center text-white text-[11px] font-bold border-2 border-[#001232] shadow-md"
+                        style={{ backgroundColor: ["#E8610A", "#CDAB30", "#2D6A4F", "#001232"][i] }}
+                      >
+                        {init}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-white/60 text-sm leading-tight">
+                    <div className="text-white font-semibold">500+ tradies</div>
+                    <div className="text-xs text-white/40">already on TradeLedger</div>
+                  </div>
                 </div>
-                <div className="text-white/60 text-sm">
-                  <span className="text-white font-semibold">500+ tradies</span> already on TradeLedger
+                <div className="hidden sm:block w-px h-10 bg-white/10" />
+                <div className="text-sm leading-tight">
+                  <div className="text-white font-semibold">$2.4M+ saved</div>
+                  <div className="text-xs text-white/40">in tax for clients</div>
                 </div>
+                <div className="hidden sm:block w-px h-10 bg-white/10" />
+                <GBSLockup variant="light" size="sm" labelText="Built by GBS Accountants" testId="img-gbs-logo-hero" />
               </div>
             </motion.div>
 
+            {/* Right: phone mockup with Doodi-style floating overlay cards */}
             <motion.div
-              initial={{ opacity: 0, x: 40, y: 20 }}
-              animate={heroInView ? { opacity: 1, x: 0, y: 0 } : {}}
-              transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="flex justify-center"
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={heroInView ? { opacity: 1, scale: 1, y: 0 } : {}}
+              transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 relative flex justify-center lg:justify-end"
             >
-              <DashboardMockup />
+              {/* Decorative ring */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="w-[28rem] h-[28rem] rounded-full border border-white/5" />
+                <div className="absolute w-[20rem] h-[20rem] rounded-full border border-[#CDAB30]/15" />
+              </div>
+
+              <div className="relative z-10">
+                <DashboardMockup />
+
+                {/* Floating overlay card 1: tax saved */}
+                <motion.div
+                  initial={{ opacity: 0, x: -30, y: 20 }}
+                  animate={heroInView ? { opacity: 1, x: 0, y: 0 } : {}}
+                  transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute -left-6 lg:-left-16 top-12 z-20"
+                >
+                  <motion.div
+                    animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    className="bg-white/95 backdrop-blur-xl rounded-2xl px-4 py-3 shadow-2xl shadow-black/30 border border-white/40 w-44"
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-emerald-700">Tax saved</span>
+                    </div>
+                    <div className="font-display text-2xl font-bold text-[#001232] leading-none">$4,280</div>
+                    <div className="text-[11px] text-[#001232]/50 mt-1">vs. last year &middot; YTD</div>
+                  </motion.div>
+                </motion.div>
+
+                {/* Floating overlay card 2: receipt scanned */}
+                <motion.div
+                  initial={{ opacity: 0, x: 30, y: -10 }}
+                  animate={heroInView ? { opacity: 1, x: 0, y: 0 } : {}}
+                  transition={{ duration: 0.7, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute -right-4 lg:-right-12 top-1/2 z-20"
+                >
+                  <motion.div
+                    animate={prefersReducedMotion ? undefined : { y: [0, 8, 0] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+                    className="bg-[#001232]/95 backdrop-blur-xl rounded-2xl px-4 py-3 shadow-2xl shadow-black/40 border border-white/10 w-52"
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="w-7 h-7 rounded-lg bg-[#CDAB30]/20 flex items-center justify-center">
+                        <Receipt className="w-3.5 h-3.5 text-[#CDAB30]" />
+                      </span>
+                      <div className="flex-1">
+                        <div className="text-[10px] text-white/40 uppercase tracking-wider">Receipt captured</div>
+                        <div className="text-[11px] text-white font-medium">Bunnings &middot; Materials</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="text-white/60">$247.80</span>
+                      <span className="inline-flex items-center gap-1 text-[#CDAB30]">
+                        <Check className="w-3 h-3" /> GST coded
+                      </span>
+                    </div>
+                  </motion.div>
+                </motion.div>
+
+                {/* Floating overlay card 3: CPA badge */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.7, delay: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-20"
+                >
+                  <motion.div
+                    animate={prefersReducedMotion ? undefined : { y: [0, -5, 0] }}
+                    transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+                    className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-xl rounded-full pl-1.5 pr-4 py-1.5 shadow-2xl shadow-black/30 border border-white/40"
+                  >
+                    <span className="w-7 h-7 rounded-full bg-[#001232] flex items-center justify-center text-[#CDAB30] text-[9px] font-bold font-display">CPA</span>
+                    <span className="text-xs text-[#001232] font-medium">Reviewed by Sarah R. &middot; <span className="text-emerald-600">live</span></span>
+                  </motion.div>
+                </motion.div>
+              </div>
             </motion.div>
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/30"
-        >
-          <ChevronDown className="w-6 h-6" />
-        </motion.div>
-      </section>
-
-      {/* TRUST STRIP */}
-      <section className="bg-[#F2EDE8] border-y border-[#E8E3DC] py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-8 text-sm text-[#1A1A1A]/50">
-            <span className="font-medium">Trusted by tradies across Australia</span>
-            {["Electricians", "Plumbers", "Builders", "Carpenters", "Painters", "Roofers"].map(t => (
-              <span key={t} className="px-3 py-1 rounded-full bg-white border border-[#E8E3DC] text-[#1A1A1A]/70">{t}</span>
-            ))}
+        {/* Bottom seam: brand marquee inside hero, fading into next section */}
+        <div className="relative mt-20 lg:mt-28 pt-10 border-t border-white/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p className="text-center text-[10px] text-white/30 uppercase tracking-[0.25em] font-medium mb-5">Built for every Australian trade</p>
+          </div>
+          <div className="relative overflow-hidden" style={{ maskImage: "linear-gradient(90deg, transparent, black 12%, black 88%, transparent)" }}>
+            <motion.div
+              className="flex gap-3 whitespace-nowrap"
+              animate={prefersReducedMotion ? undefined : { x: [0, "-50%"] }}
+              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+            >
+              {[...Array(2)].flatMap((_, dup) => (
+                ["Electricians", "Plumbers", "Builders", "Carpenters", "Painters", "Roofers", "Plasterers", "Concreters", "Tilers", "Landscapers", "HVAC", "Glaziers", "Bricklayers", "Locksmiths"].map(t => (
+                  <span
+                    key={`${dup}-${t}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.02] text-white/60 text-sm font-medium"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-[#CDAB30]" />
+                    {t}
+                  </span>
+                ))
+              ))}
+            </motion.div>
           </div>
         </div>
       </section>
@@ -467,53 +642,105 @@ export default function Home() {
         </div>
       </section>
 
-      {/* COMPARISON */}
-      <section className="py-24 bg-[#F2EDE8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* BENTO — what's inside */}
+      <section className="relative py-24 bg-[#F2EDE8] overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60rem] h-px bg-gradient-to-r from-transparent via-[#CDAB30]/30 to-transparent" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <FadeInSection>
-            <div className="text-center mb-16">
-              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-3">Why existing tools don't solve it</p>
-              <h2 className="font-display text-4xl sm:text-5xl text-[#1A1A1A] mb-4">They stop at the invoice.<br />We start there.</h2>
-              <p className="text-[#1A1A1A]/60 max-w-xl mx-auto">Tradify, Fergus, and ServiceM8 are great job management tools. But when it comes to your financial health and tax position, they leave you on your own.</p>
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E8E3DC] mb-5">
+                  <Sparkles className="w-3 h-3 text-[#CDAB30]" />
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-[#001232]/70">Inside the platform</span>
+                </div>
+                <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#001232] leading-[1.05] tracking-[-0.02em]">
+                  Everything a tradie needs.<br />
+                  <em className="italic text-[#CDAB30]">None</em> of the busywork.
+                </h2>
+              </div>
+              <p className="text-[#001232]/60 text-base lg:text-lg max-w-md leading-relaxed">
+                Six tools, one platform, one CPA. Built around the rhythm of running a trade business &mdash; not adapted from generic small-business software.
+              </p>
             </div>
           </FadeInSection>
 
-          <FadeInSection delay={0.2}>
-            <div className="bg-white rounded-lg border border-[#E8E3DC] overflow-hidden shadow-sm">
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b border-[#E8E3DC]">
-                      <th className="text-left px-6 py-4 text-[#1A1A1A]/50 text-sm font-medium">Feature</th>
-                      {["Tradify", "Fergus", "ServiceM8", "TradeLedger"].map((col, i) => (
-                        <th key={col} className={`px-6 py-4 text-center text-sm font-semibold ${i === 3 ? "text-[#CDAB30] bg-[#CDAB30]/5" : "text-[#1A1A1A]/50"}`}>{col}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparisonRows.map((row, i) => (
-                      <motion.tr
-                        key={row.feature}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.06, duration: 0.4 }}
-                        viewport={{ once: true }}
-                        className="border-b border-[#F2EDE8] last:border-0 hover:bg-[#F2EDE8]/50 transition-colors"
-                      >
-                        <td className="px-6 py-4 text-[#1A1A1A] text-sm font-medium">{row.feature}</td>
-                        {[row.tradify, row.fergus, row.servicem8, row.tl].map((val, j) => (
-                          <td key={j} className={`px-6 py-4 text-center ${j === 3 ? "bg-[#CDAB30]/5" : ""}`}>
-                            {val
-                              ? <Check className={`w-5 h-5 mx-auto ${j === 3 ? "text-[#CDAB30]" : "text-green-500"}`} />
-                              : <X className="w-4 h-4 mx-auto text-[#1A1A1A]/20" />
-                            }
-                          </td>
-                        ))}
-                      </motion.tr>
-                    ))}
-                  </tbody>
-                </table>
+          {/* Bento grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 auto-rows-[180px] gap-4">
+            {bentoFeatures.map((f, i) => {
+              const Icon = f.icon;
+              const isNavy = f.accent === "navy";
+              const isGold = f.accent === "gold";
+              const span =
+                f.size === "tall"
+                  ? "md:row-span-2 md:col-span-1"
+                  : f.size === "wide"
+                  ? "md:col-span-2 md:row-span-1"
+                  : "md:col-span-1 md:row-span-1";
+              const bg = isNavy
+                ? "bg-[#001232] text-white"
+                : isGold
+                ? "bg-[#CDAB30] text-[#001232]"
+                : "bg-white text-[#001232]";
+              const border = isNavy ? "border-[#001232]" : isGold ? "border-[#CDAB30]" : "border-[#E8E3DC]";
+              const subText = isNavy ? "text-white/55" : isGold ? "text-[#001232]/70" : "text-[#001232]/55";
+              const metricLabel = isNavy ? "text-white/40" : isGold ? "text-[#001232]/55" : "text-[#001232]/40";
+              const iconBg = isNavy
+                ? "bg-white/10"
+                : isGold
+                ? "bg-[#001232]/10"
+                : "bg-[#001232]";
+              const iconColor = isNavy ? "text-[#CDAB30]" : isGold ? "text-[#001232]" : "text-[#CDAB30]";
+
+              return (
+                <motion.div
+                  key={f.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  className={`group relative ${span} ${bg} ${border} border rounded-2xl p-6 overflow-hidden hover:shadow-2xl hover:shadow-[#001232]/10 hover:-translate-y-0.5 transition-all duration-300`}
+                  data-testid={`card-bento-${i}`}
+                >
+                  {/* Soft glow on hover */}
+                  {isNavy && (
+                    <div className="absolute -top-20 -right-20 w-48 h-48 bg-[#CDAB30]/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                  )}
+                  <div className="relative h-full flex flex-col">
+                    <div className="flex items-start justify-between mb-3">
+                      <div className={`w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center`}>
+                        <Icon className={`w-5 h-5 ${iconColor}`} strokeWidth={2} />
+                      </div>
+                      <ArrowUpRight className={`w-4 h-4 ${isNavy ? "text-white/30" : isGold ? "text-[#001232]/40" : "text-[#001232]/25"} group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform`} />
+                    </div>
+                    <h3 className="font-display text-lg font-semibold leading-tight mb-1.5">{f.title}</h3>
+                    <p className={`text-[13px] leading-snug ${subText} flex-1`}>{f.desc}</p>
+                    {f.metric && (
+                      <div className={`mt-4 pt-3 border-t ${isNavy ? "border-white/10" : isGold ? "border-[#001232]/10" : "border-[#E8E3DC]"}`}>
+                        <div className={`text-[10px] uppercase tracking-widest ${metricLabel} mb-0.5`}>{f.metric.label}</div>
+                        <div className="font-display text-xl font-bold">{f.metric.value}</div>
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Bottom row CTA */}
+          <FadeInSection delay={0.3}>
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-white border border-[#E8E3DC]">
+              <div className="flex items-center gap-3 text-sm">
+                <Zap className="w-4 h-4 text-[#CDAB30]" />
+                <span className="text-[#001232]/70">All features included from the Starter plan onwards.</span>
               </div>
+              <Link
+                to="/product"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#001232] hover:text-[#CDAB30] transition-colors"
+                data-testid="link-bento-product"
+              >
+                See every feature in detail
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
             </div>
           </FadeInSection>
         </div>

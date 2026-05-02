@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Check, ArrowRight, CalendarDays } from "lucide-react";
+import GBSLockup from "@/components/brand/GBSLockup";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -44,15 +45,89 @@ export default function Contact() {
   return (
     <div className="pt-16">
       {/* Header */}
-      <section className="bg-[#001232] py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">Contact</p>
-            <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">Talk to a real CPA.</h1>
-            <p className="text-white/60 text-xl max-w-2xl">
-              No offshore call centres. No chatbots. Every enquiry is handled by a CPA at GBS Accountants — the firm behind TradeLedger.
-            </p>
-          </motion.div>
+      <section className="relative bg-[#001232] pt-32 pb-20 overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "radial-gradient(ellipse 70% 50% at 30% 50%, black, transparent)" }} />
+        <div className="absolute -top-20 right-1/4 w-[32rem] h-[32rem] bg-[#CDAB30]/12 rounded-full blur-[120px] pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-7"
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">CPAs available now</p>
+              </div>
+              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-[1.02] tracking-[-0.02em]">
+                Talk to a <em className="italic text-[#CDAB30]">real</em> CPA.
+              </h1>
+              <p className="text-white/60 text-lg max-w-xl leading-relaxed mb-8">
+                No offshore call centres. No chatbots. Every enquiry is handled by a CPA at GBS Accountants &mdash; the firm behind TradeLedger.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                {[
+                  { v: "< 4 hrs", l: "Avg. response" },
+                  { v: "30 min", l: "Free intro call" },
+                  { v: "Sydney", l: "Office &middot; AEST" },
+                ].map((s) => (
+                  <div key={s.l} className="text-sm leading-tight">
+                    <div className="text-white font-display text-lg font-semibold">{s.v}</div>
+                    <div className="text-white/40 text-[11px] uppercase tracking-wider mt-0.5" dangerouslySetInnerHTML={{ __html: s.l }} />
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="lg:col-span-5"
+            >
+              <div className="relative">
+                <div className="absolute -inset-6 bg-gradient-to-br from-[#CDAB30]/15 via-transparent to-transparent rounded-[2rem] blur-2xl" />
+                <div className="relative bg-gradient-to-br from-white/8 to-white/[0.02] border border-white/10 rounded-[1.75rem] p-7 backdrop-blur-sm">
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-emerald-300 font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      4 CPAs online
+                    </span>
+                    <span className="text-[10px] font-mono text-white/40">live</span>
+                  </div>
+                  <div className="space-y-2.5">
+                    {[
+                      { initials: "SR", name: "Sarah Rawlings", role: "Head of Tax", colour: "#CDAB30" },
+                      { initials: "JC", name: "James Chen", role: "Managing Director", colour: "#E8610A" },
+                      { initials: "MT", name: "Michael Tran", role: "Head of Product", colour: "#2D6A4F" },
+                      { initials: "KP", name: "Kate Papadopoulos", role: "Client Relations", colour: "#001232" },
+                    ].map((m, i) => (
+                      <motion.div
+                        key={m.initials}
+                        initial={{ opacity: 0, x: 12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.5, delay: 0.4 + i * 0.08 }}
+                        className="group flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/5 transition-colors"
+                      >
+                        <span
+                          className="w-9 h-9 rounded-full flex items-center justify-center text-white text-[11px] font-bold flex-shrink-0 border-2 border-[#001232]"
+                          style={{ backgroundColor: m.colour }}
+                        >
+                          {m.initials}
+                        </span>
+                        <div className="flex-1 min-w-0 leading-tight">
+                          <div className="text-white text-sm font-medium truncate">{m.name}</div>
+                          <div className="text-white/40 text-[11px]">{m.role}</div>
+                        </div>
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" />
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -212,17 +287,18 @@ export default function Contact() {
 
               {/* GBS lockup */}
               <FadeIn delay={0.15}>
-                <div className="bg-[#001232] rounded-lg p-6">
-                  <img
-                    src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
-                    alt="GBS Accountants"
-                    className="h-10 w-auto object-contain brightness-0 invert mb-4"
-                    data-testid="img-gbs-logo-contact"
-                  />
-                  <p className="text-white/60 text-sm leading-relaxed">
-                    TradeLedger is a product of GBS Accountants Pty Ltd — a registered Australian accounting firm.<br />
-                    <span className="text-white/30">Tax Agent Reg. No. 00000000</span>
-                  </p>
+                <div className="relative bg-[#001232] rounded-2xl p-6 overflow-hidden">
+                  <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#CDAB30]/10 blur-3xl" />
+                  <div className="relative">
+                    <GBSLockup variant="light" size="md" labelText="GBS Accountants" testId="img-gbs-logo-contact" />
+                    <p className="text-white/60 text-sm leading-relaxed mt-4">
+                      TradeLedger is a product of GBS Accountants Pty Ltd &mdash; a registered Australian accounting firm.
+                    </p>
+                    <div className="mt-3 inline-flex items-center gap-2 text-[10px] font-mono text-white/30 uppercase tracking-widest">
+                      <span className="w-1 h-1 rounded-full bg-[#CDAB30]" />
+                      Tax Agent Reg. No. 00000000
+                    </div>
+                  </div>
                 </div>
               </FadeIn>
             </div>

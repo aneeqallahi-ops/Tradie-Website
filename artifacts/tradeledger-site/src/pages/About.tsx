@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Award, Users, Calendar, MapPin } from "lucide-react";
+import GBSLockup from "@/components/brand/GBSLockup";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -62,37 +63,50 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
-              <p className="text-[#CDAB30] text-sm font-semibold uppercase tracking-widest mb-4">About TradeLedger</p>
-              <h1 className="font-display text-5xl sm:text-6xl text-white mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#CDAB30] animate-pulse" />
+                <p className="text-[#CDAB30] text-xs font-semibold uppercase tracking-widest">About TradeLedger</p>
+              </div>
+              <h1 className="font-display text-5xl sm:text-6xl text-white mb-6 leading-[1.05]">
                 We're not a startup.<br />
-                <span className="text-[#CDAB30]">We're accountants</span><br />
+                We're <em className="font-display italic text-[#CDAB30]">accountants</em><br />
                 who wrote code.
               </h1>
-              <p className="text-white/60 text-xl leading-relaxed">
+              <p className="text-white/60 text-xl leading-relaxed mb-8 max-w-lg">
                 GBS Accountants has been lodging BAS for Australian tradies since 2003. After 20 years of watching the same mistakes cost our clients thousands of dollars a year, we stopped waiting for someone else to fix it.
               </p>
+              <div className="flex items-center gap-3">
+                <GBSLockup variant="light" size="md" labelText="Made by GBS Accountants" testId="img-gbs-logo-about-inline" />
+              </div>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
-              <div className="bg-white/5 border border-white/10 rounded-lg p-8">
-                <img
-                  src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
-                  alt="GBS Accountants"
-                  className="h-12 w-auto object-contain brightness-0 invert mb-6"
-                  data-testid="img-gbs-logo-about"
-                />
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { icon: Calendar, label: "Founded", value: "2003" },
-                    { icon: MapPin, label: "Headquartered", value: "Sydney, NSW" },
-                    { icon: Users, label: "Tradie clients", value: "500+" },
-                    { icon: Award, label: "Tax Agent Reg.", value: "00000000" },
-                  ].map(({ icon: Icon, label, value }) => (
-                    <div key={label} className="bg-white/5 rounded-xl p-4">
-                      <Icon className="w-5 h-5 text-[#CDAB30] mb-2" />
-                      <div className="text-white/40 text-xs mb-1">{label}</div>
-                      <div className="text-white font-semibold">{value}</div>
-                    </div>
-                  ))}
+              <div className="relative">
+                <div className="absolute -inset-6 bg-gradient-to-br from-[#CDAB30]/20 via-transparent to-transparent rounded-[2rem] blur-2xl" />
+                <div className="relative bg-gradient-to-br from-white/8 to-white/[0.02] border border-white/10 rounded-[1.75rem] p-8 backdrop-blur-sm">
+                  <div className="flex items-center justify-between mb-6">
+                    <GBSLockup variant="light" size="md" testId="img-gbs-logo-about" />
+                    <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">est. 2003</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { icon: Calendar, label: "Founded", value: "2003" },
+                      { icon: MapPin, label: "Headquartered", value: "Sydney, NSW" },
+                      { icon: Users, label: "Tradie clients", value: "500+" },
+                      { icon: Award, label: "Tax Agent Reg.", value: "00000000" },
+                    ].map(({ icon: Icon, label, value }, i) => (
+                      <motion.div
+                        key={label}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.4 + i * 0.08 }}
+                        className="bg-white/[0.03] hover:bg-white/[0.06] rounded-2xl p-4 border border-white/5 transition-colors"
+                      >
+                        <Icon className="w-4 h-4 text-[#CDAB30] mb-3" />
+                        <div className="text-white/40 text-[10px] uppercase tracking-wider mb-1">{label}</div>
+                        <div className="text-white font-display text-lg font-semibold">{value}</div>
+                      </motion.div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </motion.div>

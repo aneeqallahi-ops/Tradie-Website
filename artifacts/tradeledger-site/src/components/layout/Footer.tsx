@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import GBSLockup from "@/components/brand/GBSLockup";
 
 const footerLinks = {
   Product: [
@@ -40,14 +41,8 @@ export default function Footer() {
               Managed business platform for Australian tradies. Job management software bundled with real CPA-backed accounting and tax services.
             </p>
 
-            <div className="flex items-center gap-3 mb-6">
-              <img
-                src="https://gbsaccountants.com.au/wp-content/uploads/2025/03/GBS-LOGO-1.png"
-                alt="GBS Accountants"
-                className="h-8 w-auto object-contain brightness-0 invert opacity-80"
-                data-testid="img-gbs-logo-footer"
-              />
-              <span className="text-white/40 text-xs">Parent company</span>
+            <div className="inline-flex items-center gap-3 mb-6 px-3 py-2 rounded-full bg-white/5 border border-white/10">
+              <GBSLockup variant="light" size="sm" labelText="Parent company · GBS Accountants" testId="img-gbs-logo-footer" />
             </div>
 
             <div className="flex items-center gap-3">
@@ -100,8 +95,8 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="text-white/40 text-xs space-y-1">
-              <div>TradeLedger Pty Ltd &mdash; ABN 00 000 000 000 &mdash; Tax Agent Registration: 00000000</div>
-              <div>Level 1, 123 George Street, Sydney NSW 2000 &mdash; (02) 0000 0000 &mdash; hello@tradeledger.com.au</div>
+              <div>TradeLedger Pty Ltd — ABN 00 000 000 000 — Tax Agent Registration: 00000000</div>
+              <div>Level 1, 123 George Street, Sydney NSW 2000 — (02) 0000 0000 — hello@tradeledger.com.au</div>
             </div>
             <div className="flex items-center gap-4">
               <span className="text-white/30 text-xs">Made in Australia</span>
