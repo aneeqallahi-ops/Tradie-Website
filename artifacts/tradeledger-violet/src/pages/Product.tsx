@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { BarChart2, Clock, Truck, Briefcase, TrendingUp, Shield, FileText, DollarSign, Users, ArrowRight } from "lucide-react";
+import { TiltCard } from "@/components/effects/TiltCard";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -184,16 +185,18 @@ export default function Product() {
               <FadeIn delay={0.2}>
                 <div className={`order-1 ${i % 2 === 0 ? '' : 'lg:order-2'} relative`}>
                   <div className="absolute inset-0 bg-primary/5 blur-[100px] rounded-full" />
-                  <div className="glass-panel p-8 rounded-3xl min-h-[400px] flex flex-col justify-between border-primary/20 hover:border-primary/50 transition-colors relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 blur-[80px] rounded-full group-hover:bg-primary/40 transition-colors" />
-                    <div className="flex justify-between items-center mb-8 border-b border-white/5 pb-4">
-                      <div className="font-mono text-xs text-white/40 uppercase">Module / {feature.id}</div>
-                      <div className="w-2 h-2 rounded-full bg-white/20 group-hover:bg-primary transition-colors" />
+                  <TiltCard className="w-full">
+                    <div className="glass-panel p-8 rounded-3xl min-h-[400px] flex flex-col justify-between border-primary/20 hover:border-primary/50 transition-colors relative overflow-hidden group">
+                      <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 blur-[80px] rounded-full group-hover:bg-primary/40 transition-colors" />
+                      <div className="flex justify-between items-center mb-8 border-b border-white/5 pb-4">
+                        <div className="font-mono text-xs text-white/40 uppercase">Module / {feature.id}</div>
+                        <div className="w-2 h-2 rounded-full bg-white/20 group-hover:bg-primary transition-colors" />
+                      </div>
+                      <div className="flex-1 flex items-center justify-center">
+                        <feature.icon className="w-32 h-32 text-primary/20 group-hover:text-primary/40 transition-colors" strokeWidth={1} />
+                      </div>
                     </div>
-                    <div className="flex-1 flex items-center justify-center">
-                      <feature.icon className="w-32 h-32 text-primary/20 group-hover:text-primary/40 transition-colors" strokeWidth={1} />
-                    </div>
-                  </div>
+                  </TiltCard>
                 </div>
               </FadeIn>
             </div>

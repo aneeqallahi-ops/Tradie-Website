@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Award, Users, Calendar, MapPin } from "lucide-react";
+import { AnimatedNumber } from "@/components/effects/AnimatedNumber";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -70,19 +71,21 @@ export default function About() {
               <div className="glass-panel p-8 rounded-3xl relative">
                 <div className="flex items-center justify-between mb-10">
                   <div className="font-display text-2xl font-bold text-white uppercase tracking-tighter">GBS<span className="text-primary">.</span> Accountants</div>
-                  <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest border border-white/10 px-2 py-1 rounded-full">est. 2003</span>
+                  <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest border border-white/10 px-2 py-1 rounded-full">est. <AnimatedNumber value={2003} /></span>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   {[
-                    { icon: Calendar, label: "Founded", value: "2003" },
+                    { icon: Calendar, label: "Founded", isNumber: true, value: 2003 },
                     { icon: MapPin, label: "HQ", value: "Sydney, NSW" },
-                    { icon: Users, label: "Tradies", value: "500+" },
+                    { icon: Users, label: "Tradies", isNumber: true, value: 500, suffix: "+" },
                     { icon: Award, label: "Tax Agent", value: "Registered" },
                   ].map((item, i) => (
                     <div key={item.label} className="bg-white/5 border border-white/5 rounded-2xl p-6 group hover:border-primary/50 transition-colors">
                       <item.icon className="w-5 h-5 text-primary mb-4 group-hover:scale-110 transition-transform" />
                       <div className="text-white/40 font-mono text-[10px] uppercase tracking-widest mb-2">{item.label}</div>
-                      <div className="font-display text-xl font-bold text-white uppercase">{item.value}</div>
+                      <div className="font-display text-xl font-bold text-white uppercase">
+                        {item.isNumber ? <><AnimatedNumber value={item.value as number} />{item.suffix}</> : item.value}
+                      </div>
                     </div>
                   ))}
                 </div>

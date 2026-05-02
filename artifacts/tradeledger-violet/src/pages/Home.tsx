@@ -1,7 +1,11 @@
 import { Link } from "wouter";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { useRef, Suspense, lazy } from "react";
 import { ArrowRight, Wallet, Clock, Truck, Shield } from "lucide-react";
+import { AnimatedNumber } from "@/components/effects/AnimatedNumber";
+
+const HeroScene = lazy(() => import("@/components/effects/HeroScene"));
+const StepByStepScene = lazy(() => import("@/components/effects/StepByStepScene"));
 
 function MagneticButton({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
@@ -21,9 +25,6 @@ export default function Home() {
     target: containerRef,
     offset: ["start start", "end end"]
   });
-
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -200]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 200]);
 
   return (
     <div className="bg-background overflow-hidden" ref={containerRef}>
@@ -69,36 +70,35 @@ export default function Home() {
             </motion.div>
           </div>
 
-          <div className="lg:col-span-5 relative">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.8, rotateY: 20 }}
-              animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="glass-panel p-8 rounded-3xl relative"
-            >
-              <div className="absolute -inset-1 bg-gradient-to-r from-primary/50 to-transparent rounded-3xl blur-xl -z-10" />
-              <div className="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
-                <div className="font-mono text-xs text-white/50 uppercase">Live Dashboard</div>
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+          <div className="lg:col-span-5 relative h-[500px]">
+            <Suspense fallback={
+              <div className="w-full h-full flex items-center justify-center">
+                <div className="w-64 h-64 border border-primary/20 rounded-full animate-pulse" />
               </div>
-              
-              <div className="mb-8">
-                <div className="text-white/40 text-xs uppercase tracking-widest mb-2">Net this quarter</div>
-                <div className="font-display text-5xl font-bold text-white">$68,420</div>
-              </div>
-
-              <div className="bg-black/50 rounded-2xl p-4 border border-white/5 flex justify-between items-center">
-                <div>
-                  <div className="text-primary text-xs uppercase tracking-widest mb-1">BAS Due</div>
-                  <div className="font-display text-2xl font-bold text-white">28 Days</div>
-                </div>
-                <div className="text-right">
-                  <div className="text-white/40 text-xs uppercase tracking-widest mb-1">Est. Liability</div>
-                  <div className="font-mono text-xl text-white/90">$4,280</div>
-                </div>
-              </div>
-            </motion.div>
+            }>
+              <HeroScene />
+            </Suspense>
           </div>
+        </div>
+      </section>
+
+      {/* STEP BY STEP SCENE SECTION */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 mb-12 text-center">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="font-display text-4xl md:text-6xl font-bold text-white uppercase tracking-tighter"
+          >
+            Step by step, you will understand<br/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400 neon-text italic">your exact position.</span>
+          </motion.h2>
+        </div>
+        <div className="h-[60vh] md:h-[80vh] w-full">
+          <Suspense fallback={<div className="w-full h-full flex items-center justify-center"><span className="text-primary/50">Loading simulation...</span></div>}>
+            <StepByStepScene />
+          </Suspense>
         </div>
       </section>
 
@@ -107,13 +107,19 @@ export default function Home() {
         <div className="animate-marquee flex gap-16 items-center">
           {[...Array(2)].map((_, i) => (
             <div key={i} className="flex gap-16 items-center">
-              <span className="font-display text-4xl font-bold text-white/20 uppercase">Job Management</span>
+              <span className="font-display text-4xl font-bold text-white/20 uppercase">REAL CPAs</span>
               <span className="text-primary text-2xl">✦</span>
-              <span className="font-display text-4xl font-bold text-white/20 uppercase">Real CPA Backed</span>
+              <span className="font-display text-4xl font-bold text-white/20 uppercase">NOT A CHATBOT</span>
               <span className="text-primary text-2xl">✦</span>
-              <span className="font-display text-4xl font-bold text-white/20 uppercase">Live Tax Dash</span>
+              <span className="font-display text-4xl font-bold text-white/20 uppercase">BAS COUNTDOWN</span>
               <span className="text-primary text-2xl">✦</span>
-              <span className="font-display text-4xl font-bold text-white/20 uppercase">SOPA Compliant</span>
+              <span className="font-display text-4xl font-bold text-white/20 uppercase">ATO BENCHMARKS</span>
+              <span className="text-primary text-2xl">✦</span>
+              <span className="font-display text-4xl font-bold text-white/20 uppercase">12-WEEK LOGBOOK</span>
+              <span className="text-primary text-2xl">✦</span>
+              <span className="font-display text-4xl font-bold text-white/20 uppercase">AUSTRALIAN MADE</span>
+              <span className="text-primary text-2xl">✦</span>
+              <span className="font-display text-4xl font-bold text-white/20 uppercase">EST. <AnimatedNumber value={2003} format={v => Math.round(v).toString()} /></span>
               <span className="text-primary text-2xl">✦</span>
             </div>
           ))}
@@ -124,19 +130,38 @@ export default function Home() {
       <section className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
-            <h2 className="font-display text-4xl md:text-6xl font-bold text-white mb-6 uppercase tracking-tighter">Radically Transparent.</h2>
-            <p className="text-white/50 font-mono max-w-2xl mx-auto">Built by GBS Accountants. We handle the tax so you can handle the tools.</p>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="font-display text-4xl md:text-6xl font-bold text-white mb-6 uppercase tracking-tighter"
+            >
+              Radically Transparent.
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-white/50 font-mono max-w-2xl mx-auto"
+            >
+              Built by GBS Accountants. We handle the tax so you can handle the tools.
+            </motion.p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
-              { title: "What you actually keep", desc: "Live tax-aware P&L. Watch every dollar from invoice to inbox.", icon: Wallet, value: "$68k" },
-              { title: "BAS countdown", desc: "Know your liability weeks before it's due. Lodge in one tap.", icon: Clock, value: "28d" },
-              { title: "Vehicle logbook", desc: "12-week rule, automated from your phone.", icon: Truck, value: "4.8k" },
-              { title: "Real CPA Advisory", desc: "When the ATO calls, you don't pick up. We do.", icon: Shield, value: "24/7" }
+              { title: "What you actually keep", desc: "Live tax-aware P&L. Watch every dollar from invoice to inbox.", icon: Wallet, valuePrefix: "$", value: 68420, format: (v: number) => Math.round(v/1000) + "k" },
+              { title: "BAS countdown", desc: "Know your liability weeks before it's due. Lodge in one tap.", icon: Clock, valuePrefix: "", value: 28, format: (v: number) => Math.round(v) + "d" },
+              { title: "Vehicle logbook", desc: "12-week rule, automated from your phone.", icon: Truck, valuePrefix: "", value: 4800, format: (v: number) => (Math.round(v/100)/10) + "k" },
+              { title: "Real CPA Advisory", desc: "When the ATO calls, you don't pick up. We do.", icon: Shield, valuePrefix: "", value: 24, format: (v: number) => Math.round(v) + "/7" }
             ].map((f, i) => (
               <motion.div 
                 key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
                 whileHover={{ y: -10 }}
                 className="glass-panel p-8 rounded-3xl group relative overflow-hidden"
               >
@@ -144,7 +169,9 @@ export default function Home() {
                 <f.icon className="w-10 h-10 text-primary mb-6" />
                 <h3 className="font-display text-2xl font-bold text-white mb-4">{f.title}</h3>
                 <p className="text-white/50 font-mono text-sm mb-8">{f.desc}</p>
-                <div className="font-display text-4xl font-bold text-white/10 group-hover:text-white/20 transition-colors">{f.value}</div>
+                <div className="font-display text-4xl font-bold text-white/10 group-hover:text-white/20 transition-colors">
+                  {f.valuePrefix}<AnimatedNumber value={f.value} format={f.format} />
+                </div>
               </motion.div>
             ))}
           </div>

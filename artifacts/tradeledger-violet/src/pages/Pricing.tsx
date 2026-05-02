@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { Check, X, ArrowRight } from "lucide-react";
+import { AnimatedNumber } from "@/components/effects/AnimatedNumber";
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -167,9 +168,10 @@ export default function Pricing() {
                   <h3 className="font-display text-2xl font-bold text-white mb-2 uppercase">{tier.name}</h3>
                   <p className="text-white/50 font-mono text-xs mb-6 h-10">{tier.desc}</p>
                   
-                  <div className="mb-8">
-                    <span className="text-5xl font-display font-bold text-white">${annual ? tier.annual : tier.monthly}</span>
-                    <span className="text-white/40 font-mono text-sm">{(annual ? tier.annual : tier.monthly) === 0 ? "forever" : "/mo"}</span>
+                  <div className="mb-8 flex items-baseline">
+                    <span className="text-5xl font-display font-bold text-white">$</span>
+                    <AnimatedNumber className="text-5xl font-display font-bold text-white" value={annual ? tier.annual : tier.monthly} />
+                    <span className="text-white/40 font-mono text-sm ml-1">{(annual ? tier.annual : tier.monthly) === 0 ? "forever" : "/mo"}</span>
                   </div>
 
                   <Link
