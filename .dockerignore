@@ -1,8 +1,8 @@
-# Keep the build context small and force a clean install/build in-image.
+node_modules
 **/node_modules
-**/dist
 .git
+**/dist
+out-tsc
+*.tsbuildinfo
+.cache
 .local
-screenshots
-artifacts/*/.replit-artifact
-*.log

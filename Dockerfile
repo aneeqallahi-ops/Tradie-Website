@@ -1,50 +1,32 @@
-# syntax=docker/dockerfile:1
+# Single-service build for Railway. We control the toolchain explicitly because
+# the auto-builders (Nixpacks/Railpack) guess pnpm 9 from the lockfile version,
+# but this repo's pnpm-workspace.yaml uses pnpm-10 features (`catalog:`
+# specifiers and top-level `overrides`). pnpm 9 fails the frozen install with
+# ERR_PNPM_LOCKFILE_CONFIG_MISMATCH.
+#
+# The whole monorepo deploys as ONE service: `pnpm run build` builds the Vite
+# site and the esbuild API bundle, and the API server serves the built site in
+# production (see artifacts/api-server/src/app.ts). Do NOT let Railway create a
+# service per workspace package.
+FROM node:24
 
-# ---------------------------------------------------------------------------
-# Build stage: install the pnpm workspace and build the site + API.
-# Must be a glibc (Debian) image: pnpm-workspace.yaml strips every native
-# binary except linux-x64-gnu, so Alpine/musl would have no usable binaries.
-# ---------------------------------------------------------------------------
-FROM node:24-bookworm-slim AS build
-
-# pnpm 10 (lockfile is v9.0; repo is built with pnpm 10 on Replit)
+# pnpm 10 (latest) — understands `catalog:` and workspace-yaml `overrides`.
 RUN npm install -g pnpm@10
 
 WORKDIR /app
 
-# Copy the whole workspace (node_modules / dist excluded via .dockerignore)
+# Copy the whole workspace (monorepo: the root build orchestrates all packages).
 COPY . .
 
-# Install with the committed lockfile, then build both artifacts.
-# NODE_ENV=production also keeps Vite from loading the Replit dev-only plugins.
+# --no-frozen-lockfile lets pnpm reconcile the lockfile at build time, so we are
+# not blocked by minor lockfile/config drift between pnpm versions.
+RUN pnpm install --no-frozen-lockfile
+
+# Builds the frontend (Vite) and the API server (esbuild) per the root script.
+RUN pnpm run build
+
 ENV NODE_ENV=production
-RUN pnpm install --frozen-lockfile
-RUN pnpm --filter @workspace/tradeledger-site build
-RUN pnpm --filter @workspace/api-server build
 
-# ---------------------------------------------------------------------------
-# Runtime stage: Node (to run the Express bundle) + the Caddy binary.
-# Caddy fronts the static site and reverse-proxies /api/* to Express.
-# ---------------------------------------------------------------------------
-FROM node:24-bookworm-slim AS runtime
-
-# Grab the static Caddy binary from the official image (no apt repos needed).
-COPY --from=caddy:2 /usr/bin/caddy /usr/bin/caddy
-
-WORKDIR /app
-
-# Internal port the Express server listens on; Caddy proxies to it.
-ENV NODE_ENV=production \
-    API_PORT=8080
-
-# Built static site -> served by Caddy
-COPY --from=build /app/artifacts/tradeledger-site/dist/public /srv
-# Self-contained esbuild bundle of the Express API (incl. pino transports)
-COPY --from=build /app/artifacts/api-server/dist /app/api
-
-COPY Caddyfile /etc/caddy/Caddyfile
-COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
-
-# Railway provides $PORT at runtime; Caddy binds it.
-CMD ["docker-entrypoint.sh"]
+# Railway injects PORT at runtime; the server reads it. startCommand in
+# railway.json also points here.
+CMD ["pnpm", "run", "start"]
