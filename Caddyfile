@@ -1,0 +1,25 @@
+# Single web service for Railway.
+# Caddy binds Railway's $PORT, serves the built static site, and proxies the
+# API to the Express server running in the same container on $API_PORT.
+
+{
+	# Railway terminates TLS at the edge; we only serve plain HTTP internally.
+	auto_https off
+	admin off
+}
+
+:{$PORT} {
+	encode zstd gzip
+
+	# API traffic -> Express (path is preserved; Express mounts at /api).
+	handle /api/* {
+		reverse_proxy localhost:{$API_PORT}
+	}
+
+	# Everything else -> static SPA with history-API fallback.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
