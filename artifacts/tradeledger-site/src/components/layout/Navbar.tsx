@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import GBSLockup from "@/components/brand/GBSLockup";
 import TradieLogo from "@/components/brand/TradieLogo";
+import { PROTOTYPE_URL } from "@/lib/constants";
 
 const navLinks = [
   { href: "/product", label: "Features" },
@@ -74,6 +75,23 @@ export default function Navbar() {
 
           {/* CTA cluster */}
           <div className="hidden lg:flex items-center gap-1.5 flex-shrink-0">
+            <a
+              href={PROTOTYPE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/demo hidden xl:inline-flex items-center gap-1.5 text-[13px] font-medium text-[#001232]/70 hover:text-[#001232] px-3 py-1.5 transition-colors"
+              data-testid="link-nav-demo"
+            >
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-[#CDAB30] opacity-75 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#CDAB30]" />
+              </span>
+              Live demo
+              <ArrowUpRight
+                className="w-3.5 h-3.5 opacity-50 transition-all group-hover/demo:opacity-100 group-hover/demo:translate-x-0.5 group-hover/demo:-translate-y-0.5"
+                strokeWidth={2.5}
+              />
+            </a>
             <Link
               to="/contact"
               className="text-[13px] font-medium text-[#001232]/70 hover:text-[#001232] px-3 py-1.5 transition-colors"
@@ -119,6 +137,20 @@ export default function Navbar() {
                 </Link>
               ))}
               <div className="pt-2 mt-2 border-t border-[#001232]/8 flex flex-col gap-2 px-1">
+                <a
+                  href={PROTOTYPE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 text-center py-3 px-4 rounded-full border border-[#CDAB30]/50 bg-[#CDAB30]/10 text-[#001232] font-medium text-sm"
+                  data-testid="link-mobile-demo"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-[#CDAB30] opacity-75 motion-safe:animate-ping" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#CDAB30]" />
+                  </span>
+                  See the live demo
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
+                </a>
                 <Link
                   to="/contact"
                   className="text-center py-3 px-4 rounded-full border border-[#001232]/10 text-[#001232] font-medium text-sm"
